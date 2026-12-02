@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun_316 import error_nota, es_bateria, leer_json, validar_verdad  # noqa: E402
+from comun_316 import error_nota, es_bateria, inicios_negativos_tolerados, leer_json, validar_verdad  # noqa: E402
 
 CLAVES_NPZ = ("X", "cands", "stems", "esquema", "huellas")
 
@@ -130,7 +130,7 @@ def main():
     esperadas = parse_esperadas(a.esperadas, ap)
     import hibrido as HB
     esq = HB.esquema() if a.rasgos else None
-    problemas, resumen = {}, {}
+    problemas, resumen, avisos = {}, {}, {}
     vistos = {"semilla": {}, "uid": {}}             # identidad -> (banco, canción)
     nombres = [Path(b).resolve().name for b in a.bancos]
     if len(set(nombres)) != len(nombres):
@@ -149,6 +149,9 @@ def main():
             try:
                 v = leer_json(d / "verdad.json")
                 pr += validar_verdad(v)
+                tol = inicios_negativos_tolerados(v)
+                if tol:
+                    avisos[str(d)] = f"{tol} notas de la verdad con inicio en [-5 ms, 0): se tratan como 0 (como pruebas/metricas)"
                 for campo in ("semilla", "uid"):
                     if isinstance(v, dict) and v.get(campo) not in (None, "") and not isinstance(v.get(campo), bool):
                         clave = str(v[campo])
@@ -188,13 +191,13 @@ def main():
     for b in esperadas:
         if b not in nombres:
             problemas.setdefault("(general)", []).append(f"--esperadas menciona el banco {b}, que no se ha revisado")
-    salida = {"bancos": resumen, "problemas": problemas, "esquema": esq}
+    salida = {"bancos": resumen, "problemas": problemas, "avisos": avisos, "esquema": esq}
     if a.json:
         try:
             Path(a.json).write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception as e:
             problemas.setdefault("(general)", []).append(f"no se pudo escribir el informe {a.json}: {e}")
-    print(json.dumps({"bancos": resumen, "n_entradas_con_problemas": len(problemas),
+    print(json.dumps({"bancos": resumen, "n_entradas_con_problemas": len(problemas), "avisos": avisos,
                       "primeros": dict(list(problemas.items())[:5])}, ensure_ascii=False, indent=1))
     sys.exit(1 if problemas else 0)
 

@@ -57,6 +57,13 @@ def test_notas_y_verdad_validas_e_invalidas():
     assert CO.es_bateria("drums") and CO.es_bateria("Drums") and not CO.es_bateria("drums_1")
 
 
+def test_inicio_negativo_minimo_de_la_verdad_se_tolera_y_se_cuenta():
+    v = {"verdad": {"piano": [[-0.0028, 0.85, 60], [0.1, 0.5, 64]]}}
+    assert CO.validar_verdad(v) == [] and CO.inicios_negativos_tolerados(v) == 1
+    assert CO.validar_verdad({"verdad": {"piano": [[-0.02, 0.85, 60]]}})            # más de 5 ms: error
+    assert CO.error_nota([-0.0028, 0.85, 60]) is not None                             # fuera de la verdad no se tolera
+
+
 # ----------------------------------------------------------------------------- verificar_bancos
 def test_audio_silencioso_corto_o_no_finito(tmp_path):
     sf.write(str(tmp_path / "ok.wav"), seno(), SR)

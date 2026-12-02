@@ -1,0 +1,25 @@
+{
+ "bancos": {
+  "ajuste": {
+   "canciones": 24,
+   "correctas": 24,
+   "con_problemas": 0
+  },
+  "sint": {
+   "canciones": 12,
+   "correctas": 12,
+   "con_problemas": 0
+  },
+  "gm": {
+   "canciones": 12,
+   "correctas": 12,
+   "con_problemas": 0
+  }
+ },
+ "problemas": {},
+ "avisos": {
+  "/home/user/bancos/gm/cancion_01": "1 notas de la verdad con inicio en [-5 ms, 0): se tratan como 0 (como pruebas/metricas)",
+  "/home/user/bancos/gm/cancion_07": "1 notas de la verdad con inicio en [-5 ms, 0): se tratan como 0 (como pruebas/metricas)"
+ },
+ "esquema": null
+}
