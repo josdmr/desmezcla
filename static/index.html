@@ -687,6 +687,18 @@ input[type=range] { accent-color: var(--accent); }
 .vt-inst .t { font: 600 13px/1.2 var(--f-body); }
 .velo { background: rgba(10, 14, 16, .6); }
 
+.pista { grid-template-rows: auto auto auto auto; }
+.pista .mini { grid-column: 3; width: 100%; height: 14px; display: block; border-radius: 2px; margin-top: 2px; }
+.roll-tit { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 7px; border-radius: 3px; background: var(--lcd-bg);
+  border: 1px solid #000; font: 600 11.5px/1.2 var(--f-body); color: var(--fg); max-width: 220px; }
+.roll-tit::before { content: "PIANO ROLL"; font: 700 8.5px/1 var(--f-body); letter-spacing: .1em; color: var(--muted); }
+.roll-tit i { width: 8px; height: 8px; border-radius: 2px; background: var(--col, var(--muted)); flex: none; }
+.roll-tit span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editor.en-playlist .roll-tit { display: none; }
+.lcd-ayuda { width: 300px; min-width: 0; }
+.lcd-ayuda span { font: 500 10.5px/1.25 var(--f-body); color: var(--lcd-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1640px) { .lcd-ayuda { width: 210px; } }
+@media (max-width: 1340px) { .lcd-ayuda { display: none; } }
 @media (max-width: 1640px) { .nav button:not([aria-pressed="true"]) span { display: none; } .nav button { padding: 5px 8px; } }
 @media (max-width: 1180px) { .lcd-ver { display: none; } }
 /* panel de la IA en una franja: versión + motores en la misma fila */
@@ -733,6 +745,7 @@ input[type=range] { accent-color: var(--accent); }
     <div class="lcd reloj" title="Posición: tiempo y compás · tiempo"><span class="t" id="reloj">0:00.0</span><span class="c" id="compas">Compás 1 · 1</span></div>
     <div class="lcd lcd-bpm" title="Tempo de la canción"><span id="lcd-bpm">---.--</span><small>BPM</small></div>
     <div class="lcd lcd-ver" title="Versión que se ve y se oye"><span id="lcd-ver">—</span><small>VERSIÓN</small></div>
+    <div class="lcd lcd-ayuda" aria-live="off"><span id="lcd-ayuda">Pasa el ratón por un control para ver qué hace</span><small>AYUDA</small></div>
   </div>
   <nav class="nav" aria-label="Secciones">
     <button type="button" id="nav-canciones" aria-pressed="true" title="Tus canciones convertidas a MIDI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>MIDI Studio</span></button>
@@ -1389,6 +1402,7 @@ input[type=range] { accent-color: var(--accent); }
         <div class="pistas" id="pistas"></div>
         <div class="lienzo" id="lienzo">
           <div class="herramientas">
+            <span class="roll-tit" title="Pista que se edita en el piano roll: elígela en el Channel Rack (clic otra vez para ver todas)"><i></i><span id="roll-titulo">Todas las pistas</span></span>
             <div class="seg" role="group" aria-label="Vista">
               <button type="button" id="vista-roll" aria-pressed="true">Piano roll</button>
               <button type="button" id="vista-pl" aria-pressed="false">Playlist</button>
@@ -1577,6 +1591,16 @@ const fmtDur = s => { const m = Math.floor(s / 60); return `${m}:${String(Math.r
   const pintar = () => { $("#estilo-ayuda").textContent = ayuda[sel.value]; };
   sel.onchange = () => { try { localStorage.setItem("estilo", sel.value); } catch (e) {} pintar(); };
   pintar();
+})();
+
+/* ---------------- barra de ayuda (texto del control bajo el ratón) ---------------- */
+(function () {
+  const caja = $("#lcd-ayuda"), base = caja.textContent;
+  document.addEventListener("mouseover", e => {
+    const el = e.target.closest("[title], [aria-label]");
+    const txt = el ? (el.getAttribute("title") || el.getAttribute("aria-label") || "") : "";
+    caja.textContent = txt.trim() || base;
+  });
 })();
 
 /* ---------------- tema ---------------- */
@@ -2640,7 +2664,7 @@ function pintarPistas() {
     el.style.setProperty("--col", p.color);
     el.tabIndex = 0; el.setAttribute("role", "button");
     const stemMidi = E.datos.stems[p.stem]?.midi;
-    el.innerHTML = `<span class="ico">${ICONOS[p.bateria ? "drums" : (p.stem || "").split("_")[0]] || ICONOS.other}</span><span class="nom"></span><span class="inf"></span><span class="medidor"><i></i></span>
+    el.innerHTML = `<span class="ico">${ICONOS[p.bateria ? "drums" : (p.stem || "").split("_")[0]] || ICONOS.other}</span><span class="nom"></span><span class="inf"></span><canvas class="mini" aria-hidden="true"></canvas><span class="medidor"><i></i></span>
       <span class="ms"><button class="m" type="button" title="Silenciar" aria-pressed="${p.mute}">M</button><button class="s" type="button" title="Solo" aria-pressed="${p.solo}">S</button></span>`;
     el.querySelector(".nom").textContent = p.nombre;
     const rango = p.bateria ? `${new Set(p.notas.map(n => n.p)).size} piezas` :
@@ -2649,14 +2673,38 @@ function pintarPistas() {
     el.title = stemMidi ? "Clic para resaltar. Doble clic: descargar el MIDI de este stem" : "Clic para resaltar";
     el.onclick = e => {
       if (e.target.closest(".ms")) return;
-      E.sel = E.sel === i ? -1 : i; pintarPistas(); pintarEditor(); dibujar();
+      E.sel = E.sel === i ? -1 : i; E.vcentro = null; pintarPistas(); pintarEditor(); pintarTituloRoll(); dibujar();
     };
     el.ondblclick = e => { if (!e.target.closest(".ms") && stemMidi) location.href = stemMidi + "?descargar=1"; };
     el.onkeydown = e => { if (e.key === "Enter") el.onclick(e); };
     el.querySelector(".m").onclick = () => { p.mute = !p.mute; pintarPistas(); dibujar(); };
     el.querySelector(".s").onclick = () => { p.solo = !p.solo; pintarPistas(); dibujar(); };
     cont.appendChild(el);
+    miniatura(el.querySelector(".mini"), p);
   });
+  pintarTituloRoll();
+}
+function miniatura(cvm, p) {
+  const r = cvm.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, dur = E.datos?.duracion || 1;
+  if (!r.width) return;
+  cvm.width = Math.round(r.width * dpr); cvm.height = Math.round(r.height * dpr);
+  const c = cvm.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = "rgba(0,0,0,.28)"; c.fillRect(0, 0, r.width, r.height);
+  if (!p.notas.length) return;
+  let lo = 127, hi = 0; for (const n of p.notas) { lo = Math.min(lo, n.p); hi = Math.max(hi, n.p); }
+  if (hi - lo < 4) { lo -= 2; hi += 2; }
+  c.fillStyle = p.color;
+  for (const n of p.notas) {
+    const x = (n.s / dur) * r.width, w = Math.max(1, ((n.e - n.s) / dur) * r.width);
+    const y = p.bateria ? 1 + ((n.p * 5) % Math.max(1, r.height - 3)) : 1 + (1 - (n.p - lo) / (hi - lo)) * (r.height - 3);
+    c.fillRect(x, y, w, 1.5);
+  }
+}
+function pintarTituloRoll() {
+  const t = $("#roll-titulo"); if (!t) return;
+  const p = E.sel >= 0 ? E.pistas[E.sel] : null;
+  t.textContent = p ? p.nombre : "Todas las pistas";
+  t.parentElement.style.setProperty("--col", p ? p.color : "var(--muted)");
 }
 const suena = (p, haySolo) => !p.mute && (!haySolo || p.solo);
 
@@ -4210,10 +4258,13 @@ function calcularGeo() {
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
   }
   ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const mel = E.pistas.filter(p => !p.bateria).flatMap(p => p.notas);
+  // con una pista elegida en el Channel Rack, el piano roll se ajusta a su rango (las demás quedan de fondo)
+  const elegida = E.sel >= 0 && E.pistas[E.sel] && !E.pistas[E.sel].bateria && E.pistas[E.sel].notas.length ? E.pistas[E.sel] : null;
+  const mel = elegida ? elegida.notas : E.pistas.filter(p => !p.bateria).flatMap(p => p.notas);
   let lo = 48, hi = 72;
   if (mel.length) { lo = Math.min(...mel.map(n => n.p)) - 2; hi = Math.max(...mel.map(n => n.p)) + 2; }
-  if (hi - lo < 24) { const c = (hi + lo) / 2; lo = Math.floor(c - 12); hi = Math.ceil(c + 12); }
+  const minimo = elegida ? 18 : 24;
+  if (hi - lo < minimo) { const c = (hi + lo) / 2; lo = Math.floor(c - minimo / 2); hi = Math.ceil(c + minimo / 2); }
   // zoom vertical: menos teclas visibles, centradas donde diga E.vcentro
   const total = hi - lo + 1, span = Math.max(12, Math.round(total / (E.vzoom || 1)));
   if (span < total) {
@@ -4319,10 +4370,20 @@ function dibujar() {
   c.font = "500 11px " + getComputedStyle(document.body).getPropertyValue("--f-mono");
   c.fillStyle = C.muted; c.textBaseline = "middle";
   const cadaN = Math.max(1, Math.ceil(46 / (bar * E.pxs)));
+  if (E.bucle) {                                   // bucle en la regla
+    const xa = Math.max(KEY_W, tx(E.bucle.ini)), xb = tx(E.bucle.fin);
+    if (xb > xa) { c.save(); c.fillStyle = C.accent; c.globalAlpha = 0.35; c.fillRect(xa, 0, xb - xa, RULER_H - 1); c.restore(); c.fillStyle = C.muted; }
+  }
+  if (beat * E.pxs >= 12) {                          // marcas de tiempo
+    for (let k = Math.floor(t0 / beat); k * beat <= t1; k++) {
+      const x = tx(k * beat); if (x < KEY_W) continue;
+      c.fillRect(Math.round(x), RULER_H - 4, 1, 3);
+    }
+  }
   for (let b = Math.floor(t0 / bar); b * bar <= t1; b++) {
     if (b % cadaN) continue;
     const x = tx(b * bar); if (x < KEY_W - 1) continue;
-    c.fillRect(x, RULER_H - 8, 1, 7); c.fillText(String(b + 1), x + 4, RULER_H / 2);
+    c.fillRect(x, RULER_H - 10, 1, 9); c.fillText(String(b + 1), x + 4, RULER_H / 2 - 1);
   }
 
   // notas

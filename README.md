@@ -38,6 +38,14 @@ Detalles en `LEEME - Windows.txt`. El código del lanzador está en `windows/lan
 
 ## Lo nuevo
 
+### 3.15.2 · Piano roll por canal, vista previa en el Channel Rack y barra de ayuda
+- **Piano roll por canal:** al elegir una pista en el Channel Rack, el piano roll se ajusta a su rango de notas: notas
+  más grandes, con nombre, y las demás pistas de fondo. La ventana muestra su título («Piano roll · Bajo»). Otro clic
+  en la pista vuelve a mostrar todas.
+- **Vista previa en el Channel Rack:** cada canal muestra sus notas en miniatura a lo largo de la canción.
+- **Barra de ayuda:** una pantalla LCD en la barra superior explica el control que está bajo el ratón.
+- **Regla:** marcas de cada tiempo y el bucle resaltado.
+
 ### 3.15.1 · Interfaz con aspecto de estudio (DAW)
 Toda la app pasa a un tema oscuro de estudio, inspirado en FL Studio pero sin usar sus gráficos. El tema claro sigue
 disponible con el botón **Tema**.
