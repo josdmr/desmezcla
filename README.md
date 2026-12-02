@@ -38,6 +38,19 @@ Detalles en `LEEME - Windows.txt`. El código del lanzador está en `windows/lan
 
 ## Lo nuevo
 
+### 3.15.1 · Interfaz con aspecto de estudio (DAW)
+Toda la app pasa a un tema oscuro de estudio, inspirado en FL Studio pero sin usar sus gráficos. El tema claro sigue
+disponible con el botón **Tema**.
+- **Barra superior fija:** transporte (inicio, reproducir, parar) y pantallas LCD de posición, tempo y versión, junto a
+  las secciones de la app.
+- **Explorador a la izquierda:** nueva canción y tus canciones.
+- **Channel Rack:** cada pista con un LED que muestra si suena, su color, Mute y Solo.
+- **Piano roll como ventana principal:** notas con borde y nombre, y carril de velocity siempre visible. Solo se
+  edita en modo «Editar notas».
+- **Playlist:** las partes como clips de pattern con su franja de título y las notas en miniatura.
+- **Sin cambios de comportamiento:** solo cambian el aspecto y la disposición; las funciones y los atajos son los
+  mismos.
+
 ### 3.15 (beta) · Motor de expresión: versión «Expresiva» con glide y vibrato medidos
 **Qué cambia:** glide y vibrato salen de la Corregida y van a una versión aparte, **Expresiva** (`expresion.py`,
 `salida/expresion.json` + `salida/expresion/<nombre> (expresiva).mid`). La Corregida queda limpia (el paso

@@ -6,57 +6,45 @@
 <title>AI MIDI Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: estudio de dos columnas — biblioteca a la izquierda, mesa de edición (transporte + piano roll) a la derecha */
 :root {
-  --bg: #f3f4f8;
-  --panel: #ffffff;
-  --panel-2: #eceef4;
-  --line: #dadde7;
-  --fg: #1a1d28;
-  --muted: #646b80;
-  --accent: #d9771a;          /* cabezal de reproducción / acción principal */
-  --accent-fg: #ffffff;
-  --roll-bg: #f8f9fc;
-  --roll-alt: #eef0f6;
-  --roll-grid: #dfe2eb;
-  --roll-bar: #c3c8d6;
-  --key-white: #ffffff;
-  --key-black: #2a2e3b;
+  /* tema DAW (por defecto): gris pizarra con pantallas LCD, como un estudio de producción */
+  --bg: #20262a; --panel: #363e43; --panel-2: #2b3236; --line: #171c1f; --fg: #dbe3e7; --muted: #95a2aa;
+  --accent: #f29a2e; --accent-fg: #1d1305;
+  --led: #8ee05a; --lcd-bg: #10161a; --lcd-fg: #a6ea7c;
+  --roll-bg: #3b484f; --roll-alt: #333f45; --roll-grid: #2f3a40; --roll-bar: #1f282c;
+  --key-white: #e3e7ea; --key-black: #20272b;
+  --ok: #7fd65a; --warn: #f0b44a; --bad: #f06a5e;
+  --c1: #f07c62; --c2: #6fb2f2; --c3: #e8c45a; --c4: #b496f2; --c5: #5fd2b4;
+  --c6: #f27cb2; --c7: #9fd263; --c8: #8f9ef7; --c9: #f2a463; --c10: #6fcbe0;
+  --c-drums: #b3bcc7;
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 6px 22px rgba(0,0,0,.35);
+  --grad: linear-gradient(#3d464b, #343c41);
+  --grad-btn: linear-gradient(#4c565c, #3c4449);
+  --grad-on: linear-gradient(#5b4a2f, #4a3c26);
+  --f-display: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  --r: 4px;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #dfe3e8; --panel: #f6f7f9; --panel-2: #e8ebf0; --line: #b9bfca; --fg: #1a1d28; --muted: #5a6175;
+  --accent: #d9771a; --accent-fg: #ffffff;
+  --led: #3fa33a; --lcd-bg: #1d2428; --lcd-fg: #a6ea7c;
+  --roll-bg: #f3f5f8; --roll-alt: #e6e9ef; --roll-grid: #dcdfe7; --roll-bar: #b9bfcc;
+  --key-white: #ffffff; --key-black: #2a2e3b;
   --ok: #2f8f5b; --warn: #b7791f; --bad: #c2413a;
   --c1: #e0563f; --c2: #2f7fd1; --c3: #c99012; --c4: #8a5cd6; --c5: #1f9e88;
   --c6: #d44a8c; --c7: #5a8f2a; --c8: #4a63d6; --c9: #b35a1e; --c10: #3a9bb5;
   --c-drums: #5d6478;
-  --shadow: 0 1px 2px rgba(30,35,60,.06), 0 6px 24px rgba(30,35,60,.06);
-  --f-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
-  --f-body: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
-  --f-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
-  --r: 10px;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #12151d; --panel: #1a1e29; --panel-2: #222735; --line: #2c3242; --fg: #e8eaf1; --muted: #8e95a9;
-  --accent: #f2a541; --accent-fg: #1a1206;
-  --roll-bg: #161a24; --roll-alt: #1b2030; --roll-grid: #232939; --roll-bar: #343c52;
-  --key-white: #c9cdd8; --key-black: #1e222d;
-  --ok: #5cc98d; --warn: #e5b04f; --bad: #f07267;
-  --c1: #ff7a63; --c2: #6cb4ff; --c3: #ffcf5c; --c4: #b996ff; --c5: #4fd6bb;
-  --c6: #ff7ab8; --c7: #a5d65c; --c8: #8c9dff; --c9: #ff9f5c; --c10: #6fd0e8;
-  --c-drums: #aab1c4;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.25);
-  color-scheme: dark;
-} }
-:root[data-theme="dark"] {
-  --bg: #12151d; --panel: #1a1e29; --panel-2: #222735; --line: #2c3242; --fg: #e8eaf1; --muted: #8e95a9;
-  --accent: #f2a541; --accent-fg: #1a1206;
-  --roll-bg: #161a24; --roll-alt: #1b2030; --roll-grid: #232939; --roll-bar: #343c52;
-  --key-white: #c9cdd8; --key-black: #1e222d;
-  --ok: #5cc98d; --warn: #e5b04f; --bad: #f07267;
-  --c1: #ff7a63; --c2: #6cb4ff; --c3: #ffcf5c; --c4: #b996ff; --c5: #4fd6bb;
-  --c6: #ff7ab8; --c7: #a5d65c; --c8: #8c9dff; --c9: #ff9f5c; --c10: #6fd0e8;
-  --c-drums: #aab1c4;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.25);
-  color-scheme: dark;
+  --shadow: 0 1px 2px rgba(30,35,60,.08), 0 6px 20px rgba(30,35,60,.08);
+  --grad: linear-gradient(#fbfcfd, #f1f3f6);
+  --grad-btn: linear-gradient(#ffffff, #e6e9ee);
+  --grad-on: linear-gradient(#fde7cf, #f8d8b4);
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -548,22 +536,204 @@ details.opts-avanzadas > summary { cursor: pointer; font-size: 12.5px; color: va
 .msg { font: 12.5px/1.5 var(--f-mono); color: var(--muted); background: var(--panel-2); border-radius: 7px; padding: 10px 12px; max-height: 140px; overflow: auto; white-space: pre-wrap; }
 .error-txt { color: var(--bad); }
 .aviso { font-size: 12.5px; color: var(--muted); }
+
+/* ======================================================================================================
+   Aspecto DAW (3.15): ventanas compactas, barra de herramientas con transporte y pantallas LCD, explorador,
+   Channel Rack, piano roll y playlist. Solo estilo: los ids y la lógica no cambian.
+   ====================================================================================================== */
+body { font-size: 13px; padding: 0; background: var(--bg); }
+h1, h2, h3 { font-family: var(--f-body); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--panel-2); }
+::-webkit-scrollbar-thumb { background: #4f5a60; border: 2px solid var(--panel-2); border-radius: 6px; }
+:root[data-theme="light"] ::-webkit-scrollbar-thumb { background: #b9bfca; }
+
+/* barra de herramientas superior */
+.top {
+  position: sticky; top: 0; z-index: 40; gap: 8px 10px; padding: 6px 10px; margin-bottom: 8px;
+  background: linear-gradient(#3e474d, #2f363b); border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 2px 8px rgba(0,0,0,.3);
+}
+:root[data-theme="light"] .top { background: linear-gradient(#f9fafb, #e6e9ee); box-shadow: 0 1px 4px rgba(30,35,60,.12); }
+.logo { gap: 7px; padding-right: 4px; }
+.logo b { font: 700 14px/1 var(--f-body); letter-spacing: .01em; }
+.top .local { font-size: 11px; padding: 2px 8px; border-radius: 3px; background: var(--panel-2); border-color: var(--line); }
+.btn-tema { border-radius: 3px; padding: 4px 9px; font-size: 12px; background: var(--grad-btn); border: 1px solid var(--line); color: var(--fg); }
+.btn-tema:hover { filter: brightness(1.1); }
+
+.daw-trans { display: flex; align-items: center; gap: 5px; padding: 3px 6px; border-radius: 4px; background: rgba(0,0,0,.18); border: 1px solid var(--line); }
+:root[data-theme="light"] .daw-trans { background: rgba(0,0,0,.05); }
+body:not(.en-proyecto) .daw-trans .btn-ico, body:not(.en-proyecto) .daw-trans .play { opacity: .4; pointer-events: none; }
+.daw-trans .play { width: 30px; height: 26px; border-radius: 3px; background: var(--grad-btn); color: var(--led); border: 1px solid var(--line); }
+.daw-trans .play[aria-label="Pausar"], body.tocando .daw-trans .play { color: var(--accent); }
+.daw-trans .btn-ico { width: 28px; height: 26px; border-radius: 3px; background: var(--grad-btn); border: 1px solid var(--line); color: var(--fg); }
+.lcd {
+  display: flex; flex-direction: column; justify-content: center; min-height: 28px; padding: 2px 8px; border-radius: 3px;
+  background: var(--lcd-bg); border: 1px solid #000; box-shadow: 0 1px 0 rgba(255,255,255,.06), inset 0 1px 3px rgba(0,0,0,.6);
+  color: var(--lcd-fg); font-family: var(--f-mono); font-variant-numeric: tabular-nums; line-height: 1.05;
+}
+.lcd small { font: 600 8px/1 var(--f-body); letter-spacing: .12em; color: #6f8a62; margin-top: 2px; }
+.lcd.reloj .t { font: 500 15px/1 var(--f-mono); color: var(--lcd-fg); }
+.lcd.reloj .c { font-size: 9.5px; color: #84a874; margin-top: 2px; }
+.lcd-bpm span { font-size: 14px; } .lcd-ver span { font-size: 12px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.nav { border-radius: 4px; padding: 2px; gap: 2px; background: rgba(0,0,0,.18); border-color: var(--line); }
+:root[data-theme="light"] .nav { background: rgba(0,0,0,.05); }
+.nav button { border-radius: 3px; padding: 5px 9px; font-size: 12px; color: var(--muted); }
+.nav button svg { width: 15px; height: 15px; }
+.nav button:hover { background: rgba(255,255,255,.06); }
+.nav button[aria-pressed="true"] { background: var(--grad-on); color: var(--fg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+
+/* ventanas */
+.app { padding: 0 8px 8px; gap: 8px; grid-template-columns: 250px minmax(0, 1fr); }
+.side, .main { gap: 8px; }
+.panel { background: var(--grad); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+h2.eyebrow { font: 700 10.5px/1 var(--f-body); letter-spacing: .08em; color: var(--muted); }
+.btn {
+  border-radius: 3px; padding: 6px 10px; font-size: 12.5px; background: var(--grad-btn); border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset;
+}
+.btn:hover { filter: brightness(1.12); border-color: var(--line); }
+.btn.primario { background: linear-gradient(#f6ab48, #df8a20); color: var(--accent-fg); border-color: #8a5410; }
+.btn-peq { padding: 4px 8px; font-size: 12px; border-radius: 3px; }
+.btn[aria-pressed="true"]:not(.primario) { background: var(--grad-on); border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); color: var(--fg); }
+.btn-ico { border-radius: 3px; background: var(--grad-btn); border-color: var(--line); }
+.seg { border-radius: 3px; padding: 1px; background: var(--lcd-bg); border-color: #000; }
+:root[data-theme="light"] .seg { background: #cfd4dc; border-color: var(--line); }
+.seg button { border-radius: 2px; padding: 4px 10px; font-size: 12px; }
+.seg button[aria-pressed="true"] { background: var(--grad-on); color: var(--fg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+select, input[type=text], input[type=number], textarea { border-radius: 3px !important; }
+input[type=range] { accent-color: var(--accent); }
+
+/* explorador (columna izquierda) */
+.side .panel { padding: 0; overflow: hidden; }
+.side .panel > h2.eyebrow { display: flex; align-items: center; gap: 6px; padding: 7px 10px; margin: 0; background: rgba(0,0,0,.2); border-bottom: 1px solid var(--line); color: var(--fg); }
+:root[data-theme="light"] .side .panel > h2.eyebrow { background: rgba(0,0,0,.05); }
+.side .panel > h2.eyebrow::before { content: ""; width: 10px; height: 8px; border-radius: 1px; background: var(--accent); box-shadow: 0 -2px 0 -1px var(--accent); flex: none; }
+.subir { gap: 10px; } .subir > :not(h2) { margin-inline: 10px; } .subir > :last-child { margin-bottom: 10px; }
+.drop { padding: 14px 10px; border-radius: 3px; border-color: #56626a; background: rgba(0,0,0,.12); }
+.drop strong { font: 600 13px/1.2 var(--f-body); }
+.biblio { padding: 0 0 6px; gap: 0; }
+.biblio h2 { padding-inline: 10px; }
+.lista { gap: 0; padding: 4px 0; }
+.lista li button { border-radius: 0; padding: 5px 10px 5px 26px; position: relative; }
+.lista li button::before { content: ""; position: absolute; left: 10px; top: 9px; width: 9px; height: 9px; border-radius: 2px; background: var(--c2); opacity: .8; }
+.lista li button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.lista .n { font-size: 12.5px; } .lista .d { font-size: 11px; }
+.pill { border-radius: 3px; font-size: 10px; }
+
+/* cabecera de canción y pasos */
+.cab { padding: 2px 2px 0; gap: 6px 14px; align-items: center; }
+.cab h1 { font: 700 18px/1.15 var(--f-body); letter-spacing: 0; }
+.chips { margin-top: 3px; font-size: 12px; gap: 4px 14px; }
+.flujo { padding: 2px; border-radius: 4px; }
+.flujo button { padding: 5px 10px; border-radius: 3px; }
+.flujo .n { width: 20px; height: 20px; font-size: 11px; }
+.flujo b { font-size: 12px; } .flujo small { font-size: 10.5px; }
+
+/* panel de la IA y barra del mezclador */
+.ia { padding: 8px 10px; gap: 8px; }
+.ia-tit h2 { font: 700 13px/1.2 var(--f-body); }
+.versiones { margin: 2px 0; }
+.motor { border-radius: 3px; padding: 7px 10px; margin: 2px 0; background: rgba(0,0,0,.14); }
+.transporte { padding: 6px 10px; gap: 8px 16px; }
+.transporte > .t-sep:first-child { display: none; }
+.grupo select { border-radius: 3px; }
+
+/* Channel Rack + piano roll */
+.editor { grid-template-columns: 230px minmax(0, 1fr); border-radius: var(--r); }
+.pistas { background: var(--panel-2); }
+.pistas .cabp { padding: 7px 10px; background: rgba(0,0,0,.2); border-bottom: 1px solid var(--line); }
+.pistas .cabp h2 { color: var(--fg); }
+.pista {
+  grid-template-columns: 10px 22px minmax(0, 1fr) auto; gap: 1px 7px; padding: 4px 8px 4px 7px; margin: 3px 5px 0;
+  border: 1px solid var(--line); border-top-color: var(--line); border-radius: 3px; background: var(--grad-btn);
+}
+.pista:hover { background: var(--grad-btn); filter: brightness(1.1); }
+.pista::before {                    /* LED: verde si suena, apagado si está silenciada */
+  content: ""; grid-row: 1 / 3; grid-column: 1; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--led); box-shadow: 0 0 5px var(--led); align-self: center;
+}
+.pista.apagada::before { background: #26302b; box-shadow: none; }
+.pista .ico { grid-column: 2; width: 22px; height: 22px; border-radius: 3px; background: var(--col); color: #10161a; }
+.pista .ico svg { width: 14px; height: 14px; }
+.pista .nom { grid-column: 3; font-size: 12.5px; font-weight: 600; }
+.pista .inf { grid-column: 3; font-size: 10.5px; }
+.pista .medidor { grid-column: 3; height: 3px; background: #1b2125; }
+.pista .ms { grid-column: 4; gap: 3px; }
+.pista .ms button { width: 20px; height: 18px; border-radius: 2px; background: var(--lcd-bg); border-color: #000; color: var(--muted); font-size: 10px; }
+.pista .ms button[aria-pressed="true"].m { background: #a8392f; color: #fff; }
+.pista .ms button[aria-pressed="true"].s { background: #3f8f2a; color: #fff; }
+.pista.sel { background: var(--grad-on); border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.pista.sel .nom::after { content: " ●"; color: var(--accent); font-size: 9px; vertical-align: 1px; }
+.herramientas { padding: 5px 8px; gap: 5px; background: rgba(0,0,0,.16); }
+.barra-scroll { padding: 4px 8px; background: rgba(0,0,0,.16); }
+.tip { border-radius: 3px; background: var(--lcd-bg); color: var(--fg); border-color: #000; }
+
+/* playlist / mapa */
+.mapa { padding: 8px 10px 10px; gap: 6px; }
+#mapa-cv { border-radius: 2px; }
+.chip-sec, .chip-pt { border-radius: 3px; }
+.chip-sec b { font-size: 12px; }
+
+/* diálogos y otras ventanas */
+.dialogo { border-radius: 5px; }
+.dialogo h2 { font: 700 17px/1.2 var(--f-body); }
+.tarjeta { padding: 18px; }
+.tarjeta h1 { font: 700 20px/1.15 var(--f-body); }
+.sy-cab h1 { font: 700 20px/1.15 var(--f-body); }
+.synth .panel > h2:first-child, .sy-card > h3:first-child { margin: -14px -16px 10px; padding: 7px 14px; background: rgba(0,0,0,.2); border-bottom: 1px solid var(--line); font-size: 12px; letter-spacing: .04em; }
+.cp-nota b, .ap-cifra b, .met .v { font-family: var(--f-mono); }
+.vt-inst .t { font: 600 13px/1.2 var(--f-body); }
+.velo { background: rgba(10, 14, 16, .6); }
+
+@media (max-width: 1640px) { .nav button:not([aria-pressed="true"]) span { display: none; } .nav button { padding: 5px 8px; } }
+@media (max-width: 1180px) { .lcd-ver { display: none; } }
+/* panel de la IA en una franja: versión + motores en la misma fila */
+.ia { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ia > * { flex-basis: 100%; }
+.ia > .versiones { flex: 0 0 auto; margin: 0; }
+.ia > .motor { flex: 1 1 520px; }
+.motor-t { flex: 1 1 240px; } .motor-t b { font-size: 12.5px; } .motor-t span { font-size: 11px; }
+/* el piano roll es la ventana principal */
+@media (min-width: 861px) { .editor { min-height: max(460px, calc(100vh - 230px)); } }
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .top { position: static; }
+  .daw-trans { order: 3; flex-basis: 100%; justify-content: flex-start; flex-wrap: wrap; }
+  .lcd-bpm { display: none; }
+}
+@media (max-width: 640px) { .pista { margin-inline: 4px; } }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="logo">
-    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-      <rect x="2" y="5" width="12" height="4" rx="2" fill="var(--c1)"></rect>
-      <rect x="9" y="12" width="17" height="4" rx="2" fill="var(--c2)"></rect>
-      <rect x="4" y="19" width="9" height="4" rx="2" fill="var(--c3)"></rect>
-      <rect x="16" y="19" width="10" height="4" rx="2" fill="var(--c5)"></rect>
+    <svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true">
+      <rect x="2" y="5" width="12" height="4" rx="1" fill="var(--c1)"></rect>
+      <rect x="9" y="12" width="17" height="4" rx="1" fill="var(--c2)"></rect>
+      <rect x="4" y="19" width="9" height="4" rx="1" fill="var(--c3)"></rect>
+      <rect x="16" y="19" width="10" height="4" rx="1" fill="var(--c5)"></rect>
       <rect x="18" y="3" width="2" height="24" rx="1" fill="var(--accent)"></rect>
     </svg>
     <b>AI MIDI Studio</b>
   </div>
-  <span class="local"><i></i>En tu computadora · nada se sube a internet</span>
+  <div class="daw-trans" id="daw-trans" role="group" aria-label="Transporte">
+    <button class="btn-ico" id="btn-inicio" type="button" title="Volver al inicio (Inicio)" aria-label="Volver al inicio">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"></path></svg>
+    </button>
+    <button class="play" id="btn-play" type="button" title="Reproducir / pausar (espacio)" aria-label="Reproducir">
+      <svg id="ico-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>
+      <svg id="ico-pausa" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg>
+    </button>
+    <button class="btn-ico" id="btn-stop" type="button" title="Parar y volver al principio" aria-label="Parar">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"></rect></svg>
+    </button>
+    <div class="lcd reloj" title="Posición: tiempo y compás · tiempo"><span class="t" id="reloj">0:00.0</span><span class="c" id="compas">Compás 1 · 1</span></div>
+    <div class="lcd lcd-bpm" title="Tempo de la canción"><span id="lcd-bpm">---.--</span><small>BPM</small></div>
+    <div class="lcd lcd-ver" title="Versión que se ve y se oye"><span id="lcd-ver">—</span><small>VERSIÓN</small></div>
+  </div>
   <nav class="nav" aria-label="Secciones">
     <button type="button" id="nav-canciones" aria-pressed="true" title="Tus canciones convertidas a MIDI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>MIDI Studio</span></button>
     <button type="button" id="btn-compositor" aria-pressed="false" title="Compositor IA: genera, evalúa, corrige y varía MIDI con sentido musical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg><span>Compositor IA</span></button>
@@ -574,6 +744,7 @@ details.opts-avanzadas > summary { cursor: pointer; font-size: 12.5px; color: va
     <button type="button" id="btn-aprender" aria-pressed="false" title="La IA aprende de tus correcciones: mira qué aprendió y enséñale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c3 2.5 9 2.5 12 0v-5.5"/></svg><span>Aprendizaje</span><i class="nav-badge" id="apr-badge" hidden></i></button>
   </nav>
   <span class="spacer"></span>
+  <span class="local" title="Todo ocurre en tu computadora: nada se sube a internet"><i></i>Local</span>
   <button class="btn-tema" id="btn-version" type="button" title="Versión y actualizaciones">v…</button>
   <button class="btn-tema" id="btn-tema" type="button" title="Cambiar tema">Tema</button>
   <button class="btn-tema" id="btn-salir" type="button" title="Cerrar Desmezcla">Salir</button>
@@ -689,7 +860,7 @@ details.opts-avanzadas > summary { cursor: pointer; font-size: 12.5px; color: va
     </section>
 
     <section class="panel biblio" aria-labelledby="h-bib">
-      <h2 class="eyebrow" id="h-bib">Tus canciones</h2>
+      <h2 class="eyebrow" id="h-bib">Explorador · tus canciones</h2>
       <ul class="lista" id="lista"></ul>
       <p class="vacio-lista" id="lista-vacia" hidden>Todavía no hay canciones. Sube la primera arriba.</p>
     </section>
@@ -1191,15 +1362,6 @@ details.opts-avanzadas > summary { cursor: pointer; font-size: 12.5px; color: va
       </section>
 
       <div class="panel transporte">
-        <button class="btn-ico" id="btn-inicio" type="button" title="Volver al inicio (Inicio)" aria-label="Volver al inicio">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"></path></svg>
-        </button>
-        <button class="play" id="btn-play" type="button" title="Reproducir / pausar (espacio)" aria-label="Reproducir">
-          <svg id="ico-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>
-          <svg id="ico-pausa" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg>
-        </button>
-        <div class="reloj"><span class="t" id="reloj">0:00.0</span><span class="c" id="compas">Compás 1 · 1</span></div>
-        <span class="t-sep"></span>
         <div class="grupo">
           <span id="snd-l">Sonido del MIDI</span>
           <div class="seg" role="group" aria-labelledby="snd-l">
@@ -1307,7 +1469,7 @@ details.opts-avanzadas > summary { cursor: pointer; font-size: 12.5px; color: va
       </div>
       <section class="panel mapa" id="mapa" aria-labelledby="mapa-h">
         <div class="mapa-cab">
-          <h2 class="eyebrow" id="mapa-h">Mapa de la canción</h2>
+          <h2 class="eyebrow" id="mapa-h">Playlist · partes de la canción</h2>
           <span class="mapa-ayuda">Clic para ir · arrastra un borde para ajustar una parte</span>
           <span class="t-sep"></span>
           <span class="ed-estado" id="sec-estado"></span>
@@ -1419,18 +1581,14 @@ const fmtDur = s => { const m = Math.floor(s / 60); return `${m}:${String(Math.r
 
 /* ---------------- tema ---------------- */
 (function () {
-  let t = null; try { t = localStorage.getItem("tema"); } catch (e) {}
-  if (t) document.documentElement.dataset.theme = t;
+  let t = null; try { t = localStorage.getItem("tema_daw"); } catch (e) {}
+  if (t === "light") document.documentElement.dataset.theme = "light";
   $("#btn-tema").onclick = () => {
-    const oscuroAhora = document.documentElement.dataset.theme
-      ? document.documentElement.dataset.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
-    const nuevo = oscuroAhora ? "light" : "dark";
-    document.documentElement.dataset.theme = nuevo;
-    try { localStorage.setItem("tema", nuevo); } catch (e) {}
+    const nuevo = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    if (nuevo === "light") document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem("tema_daw", nuevo); } catch (e) {}
     leerColores(); dibujar();
   };
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { leerColores(); dibujar(); });
 })();
 
 /* ---------------- estado ---------------- */
@@ -1465,6 +1623,7 @@ function leerColores() {
     C[k] = cs.getPropertyValue("--" + k).trim();
   C.pal = []; for (let i = 1; i <= 10; i++) C.pal.push(cs.getPropertyValue("--c" + i).trim());
   C.drums = cs.getPropertyValue("--c-drums").trim();
+  C.fBody = cs.getPropertyValue("--f-body").trim() || "sans-serif";
 }
 leerColores();
 
@@ -1476,6 +1635,8 @@ function vista(v) {
   if (v !== "v-entrenar" && typeof EN !== "undefined") clearTimeout(EN.sondeo);
   for (const b of document.querySelectorAll(".nav button")) b.setAttribute("aria-pressed", String(b.id === (nav[v] || "nav-canciones")));
   if (v !== "v-proyecto") detener();
+  document.body.classList.toggle("en-proyecto", v === "v-proyecto");
+  if (v !== "v-proyecto") window.scrollTo(0, 0);
 }
 function volverEstudio() { vista(E.datos ? "v-proyecto" : "v-bienvenida"); if (E.datos) { calcularGeo(); dibujar(); } }
 
@@ -1725,6 +1886,12 @@ function prepararMarcas() {
     } else if (c.despues) E.marcas.nuevas.push({ ...c, s: c.despues[0], e: c.despues[1], p: c.despues[2] });
   }
 }
+function pintarLCD() {
+  const tempo = E.datos?.secciones?.tempo || E.datos?.tempo;
+  $("#lcd-bpm").textContent = tempo ? Number(tempo).toFixed(2) : "---.--";
+  const nombres = { orig: "Original", corr: "Corregida", auto: "Notas exactas", son: "Sonido idéntico", exp: "Expresiva", edit: "Tu edición" };
+  $("#lcd-ver").textContent = E.datos ? (nombres[E.modo] || "—") : "—";
+}
 function pintarIA() {
   const c = E.corrData;
   $("#ia").hidden = !c;
@@ -1741,6 +1908,7 @@ function pintarIA() {
   $("#ver-auto").setAttribute("aria-pressed", String(E.modo === "auto")); $("#ver-auto").hidden = !E.auto;
   $("#ver-son").setAttribute("aria-pressed", String(E.modo === "son")); $("#ver-son").hidden = !E.son;
   $("#ver-exp").setAttribute("aria-pressed", String(E.modo === "exp")); $("#ver-exp").hidden = !E.exp;
+  pintarLCD();
   pintarMotor();
   $("#ia-marcas").checked = E.marcasVisibles;
   $("#ia-leyenda").style.visibility = E.modo === "corr" && E.marcasVisibles ? "visible" : "hidden";
@@ -2463,7 +2631,7 @@ $("#ia-rehacer").onclick = async () => {
 function pintarPistas() {
   const cont = $("#pistas"); cont.innerHTML = "";
   const cab = document.createElement("div"); cab.className = "cabp";
-  cab.innerHTML = `<h2 class="eyebrow">Pistas</h2>`;
+  cab.innerHTML = `<h2 class="eyebrow">Channel Rack</h2>`;
   cont.appendChild(cab);
   const haySolo = E.pistas.some(p => p.solo);
   E.pistas.forEach((p, i) => {
@@ -3962,23 +4130,27 @@ function dibujarPlaylist() {
       const dentro = notas.filter(n => n.s >= sc.inicio - 0.02 && n.s < sc.fin - 0.02);
       if (!dentro.length) return;
       const x = px(sc.inicio) + 1.5, x2 = px(sc.fin) - 1.5, cy = y + 3, ch = PL.fila - 7;
+      // clip de pattern: franja de título de color y cuerpo oscuro con las notas en miniatura
+      const cab = Math.min(12, ch / 3);
       c.globalAlpha = activa ? 1 : 0.3;
-      c.fillStyle = p.color; c.globalAlpha *= k === E.secSel ? 0.34 : 0.2; redondo(c, x, cy, x2 - x, ch, 5); c.fill();
+      c.fillStyle = p.color; c.globalAlpha *= k === E.secSel ? 0.42 : 0.26; redondo(c, x, cy, x2 - x, ch, 2); c.fill();
+      c.globalAlpha = activa ? 0.95 : 0.3; c.fillStyle = p.color; c.fillRect(x, cy, x2 - x, cab);
       c.globalAlpha = activa ? 1 : 0.3;
-      c.strokeStyle = p.color; c.lineWidth = k === E.secSel ? 2 : 1; redondo(c, x, cy, x2 - x, ch, 5); c.stroke();
-      c.save(); c.beginPath(); c.rect(x + 2, cy + 2, x2 - x - 4, ch - 4); c.clip();
+      c.strokeStyle = k === E.secSel ? C.accent : "#0b0f12"; c.lineWidth = k === E.secSel ? 2 : 1; redondo(c, x + .5, cy + .5, x2 - x - 1, ch - 1, 2); c.stroke();
+      if (x2 - x > 18) {     // título: letra del pattern (las repetidas comparten letra) o nombre de la parte
+        c.save(); c.beginPath(); c.rect(x + 2, cy, x2 - x - 4, cab); c.clip();
+        c.fillStyle = "#0b0f12"; c.font = "700 9.5px " + fuente; c.textBaseline = "middle";
+        c.fillText(arr ? sc.nombre : (sc.nombre || p.nombre), x + 4, cy + cab / 2 + .5); c.restore();
+      }
+      c.save(); c.beginPath(); c.rect(x + 2, cy + cab + 1, x2 - x - 4, ch - cab - 3); c.clip();
       c.fillStyle = p.color;
-      const ih = ch - 8, esc = (sc.fin - sc.inicio) > 0 ? (x2 - x) / (px(sc.fin) - px(sc.inicio)) : 1;
+      const ih = ch - cab - 6, y0 = cy + cab + 3, esc = (sc.fin - sc.inicio) > 0 ? (x2 - x) / (px(sc.fin) - px(sc.inicio)) : 1;
       for (const n of dentro) {
         const nx = px(n.s), nw = Math.max(1.2, (px(n.e) - px(n.s)) * esc);
-        const ny = p.bateria ? cy + 4 + ((n.p * 7) % ih) : cy + 4 + (1 - (n.p - lo) / (hi - lo)) * (ih - 2);
+        const ny = p.bateria ? y0 + ((n.p * 7) % Math.max(1, ih)) : y0 + (1 - (n.p - lo) / (hi - lo)) * Math.max(1, ih - 2);
         c.fillRect(nx, ny, nw, 2);
       }
       c.restore();
-      if (arr && x2 - x > 18) {     // letra del pattern (las repetidas comparten letra, como en FL)
-        c.globalAlpha = activa ? 0.95 : 0.4; c.fillStyle = C.fg; c.font = "700 10.5px " + fuente;
-        c.fillText(sc.nombre, x + 4, cy + 8);
-      }
       c.globalAlpha = 1;
     });
   });
@@ -4027,7 +4199,7 @@ new ResizeObserver(() => { if (E.vista === "playlist") dibujar(); }).observe(pcv
 
 /* ---------------- piano roll ---------------- */
 const cv = $("#roll"), ctx2 = cv.getContext("2d");
-const KEY_W = 62, RULER_H = 26, DRUM_ROW = 15, CHORD_H = 20, SECC_H = 18, VEL_H = 66;
+const KEY_W = 62, RULER_H = 26, DRUM_ROW = 15, CHORD_H = 20, SECC_H = 18, VEL_H = 66, VEL_LECTURA = 46;
 const secs = () => E.datos?.secciones?.secciones || [];
 let geo = null;
 
@@ -4050,7 +4222,7 @@ function calcularGeo() {
   }
   const drumKeys = [...new Set(E.pistas.filter(p => p.bateria).flatMap(p => p.notas.map(n => n.p)))].sort((a, b) => b - a);
   const drumH = drumKeys.length ? drumKeys.length * DRUM_ROW + 10 : 0;
-  const velH = E.editando ? VEL_H : 0;
+  const velH = E.editando ? VEL_H : (r.height > 300 ? VEL_LECTURA : 0);
   const secH = secs().length ? SECC_H : 0;
   const top = RULER_H + secH + (E.acordes.length ? CHORD_H : 0);
   const rollH = r.height - top - drumH - velH;
@@ -4168,8 +4340,16 @@ function dibujar() {
       c.fillStyle = p.color;
       c.globalAlpha *= 1;
       const a = c.globalAlpha;
-      c.globalAlpha = a * (0.45 + 0.55 * n.v / 127);   // la opacidad muestra la fuerza
-      redondo(c, x, y, w, h, Math.min(3, h / 2)); c.fill();
+      c.globalAlpha = a * (0.55 + 0.45 * n.v / 127);   // la opacidad muestra la fuerza
+      redondo(c, x, y, w, h, Math.min(2, h / 2)); c.fill();
+      if (h >= 4 && w >= 4) {                           // borde oscuro y brillo arriba, como las notas de un DAW
+        c.globalAlpha = a * 0.55; c.strokeStyle = "#0b0f12"; c.lineWidth = 1; redondo(c, x + .5, y + .5, w - 1, h - 1, Math.min(2, h / 2)); c.stroke();
+        c.globalAlpha = a * 0.35; c.fillStyle = "#ffffff"; c.fillRect(x + 1.5, y + 1, w - 3, 1);
+      }
+      if (!p.bateria && h >= 10 && w >= 26) {          // nombre de la nota dentro
+        c.globalAlpha = a * 0.9; c.fillStyle = "#0b0f12"; c.font = "600 " + Math.min(10, h - 2) + "px " + C.fBody;
+        c.textBaseline = "middle"; c.fillText(notaNombre(n.p), x + 3, y + h / 2 + .5);
+      }
       c.globalAlpha = a;
     }
     c.globalAlpha = 1;
@@ -4253,24 +4433,25 @@ function dibujar() {
       c.save(); c.fillStyle = C.accent; c.globalAlpha = 0.12; c.fillRect(x, y, Math.abs(a.mx - a.mx0), Math.abs(a.my - a.my0));
       c.globalAlpha = 0.9; c.strokeStyle = C.accent; c.setLineDash([4, 3]); c.strokeRect(x + .5, y + .5, Math.abs(a.mx - a.mx0), Math.abs(a.my - a.my0)); c.restore();
     }
-    // carril de fuerza (velocity)
-    if (g.velH) {
-      const Y = g.velY, H = g.velH;
-      c.fillStyle = C.panel; c.fillRect(0, Y, g.w, H); c.fillStyle = C.line; c.fillRect(0, Y, g.w, 1);
-      c.fillStyle = C.muted; c.font = "500 9px sans-serif"; c.textBaseline = "middle"; c.fillText("Fuerza", 6, Y + 12);
-      c.fillText("127", KEY_W - 22, Y + 8); c.fillText("1", KEY_W - 12, Y + H - 6);
-      const sel = new Set(E.selec.map(x => x.n));
-      E.pistas.forEach((p, i) => {
-        if (!suena(p, haySolo) || (E.sel >= 0 && i !== E.sel)) return;
-        for (const n of p.notas) {
-          if (n.s < t0 || n.s > t1) continue;
-          const x = tx(n.s), h = (n.v / 127) * (H - 12);
-          c.fillStyle = sel.has(n) ? C.accent : p.color; c.globalAlpha = sel.has(n) ? 1 : 0.75;
-          c.fillRect(x, Y + H - 4 - h, 2, h); c.fillRect(x - 2, Y + H - 4 - h, 6, 2);
-        }
-      });
-      c.globalAlpha = 1;
-    }
+  }
+
+  // carril de fuerza (velocity)
+  if (g.velH) {
+    const Y = g.velY, H = g.velH;
+    c.fillStyle = C.panel; c.fillRect(0, Y, g.w, H); c.fillStyle = C.line; c.fillRect(0, Y, g.w, 1);
+    c.fillStyle = C.muted; c.font = "500 9px sans-serif"; c.textBaseline = "middle"; c.fillText(E.editando ? "Fuerza" : "Velocity", 6, Y + 12);
+    c.fillText("127", KEY_W - 22, Y + 8); c.fillText("1", KEY_W - 12, Y + H - 6);
+    const sel = new Set(E.editando ? E.selec.map(x => x.n) : []);
+    E.pistas.forEach((p, i) => {
+      if (!suena(p, haySolo) || (E.sel >= 0 && i !== E.sel)) return;
+      for (const n of p.notas) {
+        if (n.s < t0 || n.s > t1) continue;
+        const x = tx(n.s), h = (n.v / 127) * (H - 12);
+        c.fillStyle = sel.has(n) ? C.accent : p.color; c.globalAlpha = sel.has(n) ? 1 : 0.75;
+        c.fillRect(x, Y + H - 4 - h, 2, h); c.fillRect(x - 2, Y + H - 4 - h, 6, 2);
+      }
+    });
+    c.globalAlpha = 1;
   }
 
   // cabezal
@@ -4576,6 +4757,7 @@ function reproducir() {
   if (audio.src) { audio.currentTime = E.pos; audio.play().catch(() => {}); }
   programador = setInterval(programar, 25); programar();
   $("#ico-play").hidden = true; $("#ico-pausa").hidden = false; $("#btn-play").setAttribute("aria-label", "Pausar");
+  document.body.classList.add("tocando");
   requestAnimationFrame(animar);
 }
 function programar() {
@@ -4598,6 +4780,7 @@ function pausar() {
   audio.pause();
   if (salidaMidi) { const v = salidaMidi.gain.value; salidaMidi.disconnect(); const comp = AC.createDynamicsCompressor(); salidaMidi = AC.createGain(); salidaMidi.gain.value = v; salidaMidi.connect(comp); comp.connect(AC.destination); }
   $("#ico-play").hidden = false; $("#ico-pausa").hidden = true; $("#btn-play").setAttribute("aria-label", "Reproducir");
+  document.body.classList.remove("tocando");
   dibujar(); actualizarReloj();
 }
 function detener() { pausar(); }
@@ -4636,6 +4819,7 @@ function animar() {
 }
 $("#btn-play").onclick = () => E.tocando ? pausar() : reproducir();
 $("#btn-inicio").onclick = () => { buscar(0); E.x0 = 0; actualizarScroll(); dibujar(); };
+$("#btn-stop").onclick = () => { if (E.tocando) pausar(); $("#btn-inicio").onclick(); };
 document.addEventListener("keydown", e => {
   if ($("#v-proyecto").hidden || e.target.matches("input, select, textarea")) return;
   if (e.code === "Space") { e.preventDefault(); E.tocando ? pausar() : reproducir(); }
