@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from crear_actualizacion import BASE, PATRONES  # noqa: E402
 
-NECESARIOS = ["Desmezcla.exe", "app.py", "VERSION.txt", "windows/instalar.ps1", "requirements.txt"]
+NECESARIOS = ["Desmezcla.exe", "app.py", "VERSION.txt", "windows/instalar.ps1", "windows/desinstalar.ps1", "requirements.txt"]
 
 
 def main():

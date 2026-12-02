@@ -260,6 +260,27 @@ try {
     }
     Copy-Item (Join-Path $Origen "VERSION.txt") -Destination (Join-Path $AppDir "VERSION.txt") -Force -ErrorAction SilentlyContinue
 
+    # 7. Desinstalador: acceso en el menú Inicio y entrada en «Aplicaciones instaladas» (solo para este usuario)
+    $des = Join-Path $Base "desinstalar.ps1"
+    if (Test-Path $des) {
+        $orden = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$des`""
+        $lnk = $ws.CreateShortcut((Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Desinstalar Desmezcla.lnk"))
+        $lnk.TargetPath = "powershell.exe"
+        $lnk.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$des`""
+        $lnk.WorkingDirectory = $env:TEMP
+        $lnk.IconLocation = "$exe,0"
+        $lnk.Description = "Quita Desmezcla de este equipo"
+        $lnk.Save()
+        $clave = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Desmezcla"
+        New-Item -Path $clave -Force | Out-Null
+        $ver = (Get-Content (Join-Path $Origen "VERSION.txt") -ErrorAction SilentlyContinue | Select-Object -First 1)
+        $valores = @{ DisplayName = "Desmezcla"; DisplayVersion = "$ver".Trim(); Publisher = "Desmezcla";
+                      DisplayIcon = "$exe,0"; InstallLocation = $Base; UninstallString = $orden }
+        foreach ($k in $valores.Keys) { New-ItemProperty -Path $clave -Name $k -Value $valores[$k] -PropertyType String -Force | Out-Null }
+        New-ItemProperty -Path $clave -Name "NoModify" -Value 1 -PropertyType DWord -Force | Out-Null
+        New-ItemProperty -Path $clave -Name "NoRepair" -Value 1 -PropertyType DWord -Force | Out-Null
+    }
+
     Mostrar "¡Listo! Abriendo Desmezcla…" 100
     $detalle.Text = "Desde ahora ábrela con el icono Desmezcla del escritorio o del menú Inicio."
     Start-Sleep -Seconds 2

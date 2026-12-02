@@ -36,7 +36,34 @@ abre un instalador con barra de progreso (Python propio, PyTorch —con acelerac
 NVIDIA—, modelo de separación y accesos directos). Después se abre con el icono del escritorio.
 Detalles en `LEEME - Windows.txt`. El código del lanzador está en `windows/lanzador.c`.
 
+## Desinstalar
+
+- **Windows:** Configuración → Aplicaciones → Aplicaciones instaladas → **Desmezcla** → Desinstalar; o el acceso
+  **Desinstalar Desmezcla** del menú Inicio; o, dentro de la app, **Versión → Desinstalar Desmezcla…**.
+- **Mac:** doble clic en **`desinstalar_mac.command`** (en la carpeta del programa) o, dentro de la app,
+  **Versión → Desinstalar Desmezcla…**. Si arrastraste la app al Dock, quítala del Dock.
+
+Se quitan el programa, su Python propio (en Windows, solo si lo instaló Desmezcla dentro de su carpeta), las
+librerías, los registros y los accesos directos. **Tus canciones se conservan** salvo que lo pidas expresamente
+(en Windows, casilla «Borrar también mis canciones»; en Mac, escribir `BORRAR`). No se tocan ffmpeg, Vital ni sus
+presets, ni el Python de python.org en Mac (otras apps pueden usarlo).
+
 ## Lo nuevo
+
+### 3.15.3 · Desinstalador
+
+- **Windows** (`windows/desinstalar.ps1`): ventana de confirmación; cierra Desmezcla, quita `%LOCALAPPDATA%\Desmezcla`,
+  el Python 3.12 propio (solo si Windows lo tiene registrado dentro de esa carpeta), los accesos directos que apuntan a
+  Desmezcla y la entrada de «Aplicaciones instaladas». Se copia a `%TEMP%` para poder borrar la carpeta en la que vive.
+  El instalador crea ahora la entrada de «Aplicaciones instaladas» y el acceso «Desinstalar Desmezcla»; quien
+  actualice desde la app la recibe al abrirla (solo para su usuario, sin permisos de administrador).
+- **Mac** (`desinstalar_mac.command`): pide confirmación en Terminal y borra la carpeta del programa (con `.venv` y
+  `AI MIDI Studio.app`). Se niega si la carpeta no parece una instalación de Desmezcla o es un repositorio git.
+- En la app: **Versión → Desinstalar Desmezcla…** (`POST /api/desinstalar`) abre el desinstalador y cierra la app.
+- Si las canciones estaban guardadas dentro del programa (sin carpeta Música), se mueven al Escritorio
+  («Desmezcla - canciones») en vez de borrarse.
+- Probado: el de Mac, en un HOME simulado en Linux (cancelar, conservar, borrar, carpeta que no es Desmezcla);
+  el de Windows **solo con revisión estática**: aquí no hay PowerShell ni Windows, así que no se ha ejecutado.
 
 ### 3.15.2 · Piano roll por canal, vista previa en el Channel Rack y barra de ayuda
 - **Piano roll por canal:** al elegir una pista en el Channel Rack, el piano roll se ajusta a su rango de notas: notas

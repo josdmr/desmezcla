@@ -716,6 +716,11 @@ input[type=range] { accent-color: var(--accent); }
   .lcd-bpm { display: none; }
 }
 @media (max-width: 640px) { .pista { margin-inline: 4px; } }
+.desinst{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.desinst summary{cursor:pointer;color:var(--muted);font-size:13px}
+.desinst p{font-size:13px;color:var(--muted)}
+.btn.peligro{border-color:var(--bad);color:var(--bad)}
+.btn.peligro:hover{background:var(--bad);color:#fff}
 </style>
 </head>
 <body>
@@ -809,6 +814,13 @@ input[type=range] { accent-color: var(--accent); }
         <button class="btn" type="button" id="rend-limpiar">Liberar espacio</button>
       </div>
     </div>
+    <details class="desinst" id="desinst">
+      <summary>Desinstalar Desmezcla…</summary>
+      <p>Quita el programa, su Python propio y sus librerías de este equipo. La app se cerrará y se abrirá el
+        desinstalador, que te pedirá confirmación y te preguntará si quieres borrar también tus canciones
+        (por defecto se conservan).</p>
+      <div class="acciones"><button class="btn peligro" type="button" id="btn-desinstalar">Abrir el desinstalador</button></div>
+    </details>
     <div class="acciones" style="justify-content:flex-end">
       <button class="btn" type="button" id="act-cerrar">Cerrar</button>
       <button class="btn primario" type="button" id="act-instalar" disabled>Instalar actualización</button>
@@ -4919,6 +4931,17 @@ $("#rend-limpiar").onclick = async () => {
   $("#rend-uso").textContent += ` · liberados ${j.liberado_mb} MB`;
 };
 $("#act-cerrar").onclick = () => { $("#velo-act").hidden = true; };
+$("#btn-desinstalar").onclick = async () => {
+  if (!confirm("Se cerrará Desmezcla y se abrirá el desinstalador (te pedirá confirmación). ¿Continuar?")) return;
+  const msg = $("#act-msg");
+  try {
+    const r = await fetch("/api/desinstalar", { method: "POST" });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { msg.textContent = d.error || "No se pudo abrir el desinstalador."; return; }
+    msg.textContent = "Desmezcla se ha cerrado. Sigue los pasos del desinstalador; ya puedes cerrar esta pestaña.";
+    $("#btn-desinstalar").disabled = true;
+  } catch { msg.textContent = "No se pudo contactar con la app."; }
+};
 function elegirPaquete(f) {
   if (!f) return;
   paqueteAct = f; $("#act-drop-t").textContent = f.name; $("#act-instalar").disabled = false; $("#act-msg").textContent = "";

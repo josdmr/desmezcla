@@ -30,4 +30,7 @@ TARJETA GRÁFICA
   (la separación es varias veces más rápida). Sin NVIDIA funciona igual, más lento.
 
 DESINSTALAR
-  Borra la carpeta %LOCALAPPDATA%\Desmezcla y los accesos directos "Desmezcla".
+  Configuración > Aplicaciones > Aplicaciones instaladas > Desmezcla > Desinstalar,
+  o el acceso "Desinstalar Desmezcla" del menú Inicio, o en la app: Versión > Desinstalar.
+  Quita el programa, su Python propio y los accesos directos. Tus canciones se conservan
+  salvo que marques "Borrar también mis canciones". ffmpeg y Vital no se tocan.

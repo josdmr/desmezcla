@@ -16,7 +16,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 PATRONES = ["*.py", "synth/*.py", "musica/*.py", "pruebas/*.py", "tests/*.py", "herramientas/*.py", "static/*", "modelos/*.joblib", "modelos/*.json", "requirements.txt",
             "VERSION.txt", "README.md", "LEEME - Windows.txt", "*.command",
-            "plantillas/*", "Desmezcla.exe", "windows/instalar.ps1", "windows/desmezcla.ico",
+            "plantillas/*", "Desmezcla.exe", "windows/instalar.ps1", "windows/desinstalar.ps1", "windows/desmezcla.ico",
             "windows/desmezcla.png"]
 
 

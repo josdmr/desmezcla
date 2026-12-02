@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from crear_actualizacion import BASE, PATRONES  # noqa: E402
 
-NECESARIOS = ["instalar_mac.command", "Abrir Desmezcla.command", "mac_app.py", "app.py", "VERSION.txt", "requirements.txt"]
+NECESARIOS = ["instalar_mac.command", "desinstalar_mac.command", "Abrir Desmezcla.command", "mac_app.py", "app.py", "VERSION.txt", "requirements.txt"]
 SOLO_WINDOWS = ("Desmezcla.exe", "LEEME - Windows.txt", "windows/")
 
 

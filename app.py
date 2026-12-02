@@ -290,6 +290,59 @@ def preparar_app_mac():
         traceback.print_exc()
 
 
+def desinstalador() -> Path | None:
+    """Ruta del desinstalador de esta instalación (Windows: junto a Desmezcla.exe; Mac: en la carpeta de la app)."""
+    if sys.platform.startswith("win"):
+        r = BASE.parent / "desinstalar.ps1"
+    elif sys.platform == "darwin":
+        r = BASE / "desinstalar_mac.command"
+    else:
+        return None
+    return r if r.is_file() else None
+
+
+def registrar_desinstalador_windows():
+    """Windows: quien instaló antes de 3.15.3 y actualizó desde la app no tenía entrada en «Aplicaciones instaladas»
+    ni acceso «Desinstalar Desmezcla»: se crea la entrada (solo para este usuario) si falta."""
+    des = desinstalador()
+    if not sys.platform.startswith("win") or des is None or not (BASE.parent / "Desmezcla.exe").is_file():
+        return
+    try:
+        import winreg
+        ruta = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Desmezcla"
+        exe = str(BASE.parent / "Desmezcla.exe")
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, ruta) as k:
+            for nombre, valor in (("DisplayName", "Desmezcla"), ("DisplayVersion", version_actual()), ("Publisher", "Desmezcla"),
+                                  ("DisplayIcon", exe + ",0"), ("InstallLocation", str(BASE.parent)),
+                                  ("UninstallString", f'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "{des}"')):
+                winreg.SetValueEx(k, nombre, 0, winreg.REG_SZ, valor)
+            for nombre in ("NoModify", "NoRepair"):
+                winreg.SetValueEx(k, nombre, 0, winreg.REG_DWORD, 1)
+    except OSError:
+        traceback.print_exc()
+
+
+@app.post("/api/desinstalar")
+def api_desinstalar():
+    """Abre el desinstalador (que pide confirmación) y cierra la app para que pueda borrar sus archivos."""
+    if any(t.get("estado") in ("en_cola", "procesando") for t in trabajos.values()):
+        return jsonify(error="Hay una conversión en marcha. Espera a que termine para desinstalar."), 409
+    des = desinstalador()
+    if des is None:
+        return jsonify(error="Esta instalación no tiene desinstalador (¿la ejecutas desde el código fuente?). "
+                             "Basta con borrar la carpeta del programa."), 404
+    import subprocess
+    if sys.platform.startswith("win"):
+        flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+        subprocess.Popen(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden",
+                          "-File", str(des)], creationflags=flags, close_fds=True, cwd=os.environ.get("TEMP"))
+    else:
+        des.chmod(0o755)
+        subprocess.Popen(["open", "-a", "Terminal", str(des)], start_new_session=True)
+    threading.Timer(1.0, lambda: os._exit(0)).start()
+    return jsonify(ok=True)
+
+
 def vigilar_inactividad():
     """Sin ventana de consola, el servidor se cierra solo si nadie tiene la app abierta (20 min)."""
     while True:
@@ -2708,6 +2761,7 @@ if __name__ == "__main__":
     asegurar_librerias()   # librerías a medias o con otra versión (p. ej. NumPy 2.5 con numba): se reparan solas
     crear_ejemplo_si_vacio()
     preparar_app_mac()
+    registrar_desinstalador_windows()
     try:
         aprend()   # usa los modelos que aprendieron de ti (si los hay)
     except Exception:
