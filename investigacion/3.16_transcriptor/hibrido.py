@@ -423,12 +423,40 @@ def comprobar_particiones(**grupos):
             vistos[o] = nombre
 
 
+def congelar(ruta_modelo):
+    """Manifiesto inmutable del modelo: MD5 del archivo, umbrales, esquema, huellas de dependencias y particiones."""
+    import joblib
+    import platform
+    import sklearn
+    M = joblib.load(ruta_modelo)
+    man = {"modelo": Path(ruta_modelo).name, "md5_modelo": hashlib.md5(Path(ruta_modelo).read_bytes()).hexdigest(),
+           "esquema": M["esquema"], "u_alta": M["u_alta"], "u_baja": M["u_baja"],
+           "dependencias": {str(f.name): (hashlib.md5(f.read_bytes()).hexdigest() if f.exists() else None) for f in archivos_dependencias()},
+           "entreno": M["entreno"], "validacion": M["validacion"], "cobertura_notas_reales": M.get("cobertura_notas_reales"),
+           "candidatas_entreno": M.get("candidatas_entreno"), "candidatas_excluidas_por_ambiguedad": M.get("candidatas_excluidas_por_ambiguedad"),
+           "f1_validacion_por_umbral": M["f1_validacion_por_umbral"], "precision_propuestas_validacion": M["precision_propuestas_validacion"],
+           "referencias_perdidas_validacion": M.get("referencias_perdidas_validacion"),
+           "sklearn": sklearn.__version__, "python": platform.python_version(), "creado": time.strftime("%Y-%m-%d %H:%M:%S")}
+    Path(str(ruta_modelo) + ".manifiesto.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
+    return man
+
+
+def comprobar_congelado(ruta_modelo):
+    man = json.loads(Path(str(ruta_modelo) + ".manifiesto.json").read_text(encoding="utf-8"))
+    if hashlib.md5(Path(ruta_modelo).read_bytes()).hexdigest() != man["md5_modelo"]:
+        raise ValueError("el modelo no coincide con su manifiesto congelado")
+    if man["esquema"] != esquema():
+        raise ValueError("el código o las dependencias cambiaron desde que se congeló el modelo")
+    return man
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("orden", choices=("rasgos", "entrenar", "evaluar")); ap.add_argument("bancos", nargs="*")
     ap.add_argument("--entreno", nargs="*", default=[]); ap.add_argument("--validacion", nargs="*", default=[])
     ap.add_argument("--prueba", nargs="*", default=[]); ap.add_argument("--modelo"); ap.add_argument("--json")
     ap.add_argument("--forzar", action="store_true")
+    ap.add_argument("--notas", help="evaluar: carpeta donde guardar las notas de cada sistema por canción (para desgloses)")
     a = ap.parse_args()
     if a.orden == "rasgos":
         for b in a.bancos:
@@ -442,6 +470,11 @@ def main():
         if not tr or not va:
             ap.error("hacen falta canciones de entrenamiento Y de validación")
         comprobar_particiones(entreno=tr, validacion=va)
+        from collections import Counter
+        cobertura = Counter()
+        for x in tr + va:
+            for r in reparto_verdad(x[0]):
+                cobertura["asignadas" if r[3] is not None else r[4]["razon"]] += 1
         et = [etiquetas(x[0], x[2], x[3]) for x in tr]
         usar = np.concatenate([~ig for _, ig in et])
         X = np.vstack([x[1] for x in tr])[usar]; y = np.concatenate([yy for yy, _ in et])[usar]
@@ -463,10 +496,13 @@ def main():
         u_baja = min(validos) if validos else u_alta
         joblib.dump({"modelo": m, "esquema": esquema(), "u_alta": u_alta, "u_baja": u_baja, "f1_validacion_por_umbral": f1,
                      "precision_propuestas_validacion": prec, "referencias_perdidas_validacion": perdidas, "entreno": [str(x[0]) for x in tr],
-                     "validacion": [str(x[0]) for x in va]}, a.modelo)
+                     "validacion": [str(x[0]) for x in va], "cobertura_notas_reales": dict(cobertura),
+                     "candidatas_entreno": int(len(usar)), "candidatas_excluidas_por_ambiguedad": int((~usar).sum())}, a.modelo)
+        congelar(a.modelo)
         print(f"u_alta {u_alta:.2f} (F1 de AJUSTE en validación {f1[u_alta]:.3f}; no es una estimación de prueba) · u_baja {u_baja:.2f}")
     elif a.orden == "evaluar":
         import joblib
+        comprobar_congelado(a.modelo)
         M = joblib.load(a.modelo); m = M["modelo"]
         if M["esquema"] != esquema():
             raise ValueError("modelo de otro esquema de rasgos")
@@ -494,6 +530,10 @@ def main():
                                    recall_si_se_aceptaran_todas=metricas([x[:3] for x in ac + pr], d)["recall"], ejemplos=pr[:5])
             r["latencia_s"] = {"lecturas_bp_y_propio": float(sum(tiempos.values())), "validador": t_val}
             res[f"{d.parent.name}/{d.name}"] = r
+            if a.notas:
+                dn = Path(a.notas) / d.parent.name; dn.mkdir(parents=True, exist_ok=True)
+                (dn / f"{d.name}.json").write_text(json.dumps({"sistemas": sis, "aceptadas": ac, "propuestas": [x[:5] for x in pr]},
+                                                              ensure_ascii=False), encoding="utf-8")
             print(d.parent.name, d.name, " · ".join(f"{k} F1 {v['f1']:.3f} R {v['recall']:.2f}" for k, v in r.items() if "f1" in v), flush=True)
         if a.json:
             Path(a.json).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
