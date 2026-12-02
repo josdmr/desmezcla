@@ -1,0 +1,698 @@
+{
+ "_metadatos": {
+  "entorno": {
+   "python": "3.13.18",
+   "so": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+   "arquitectura": "x86_64",
+   "procesador": "x86_64",
+   "numpy": "2.3.5",
+   "torch": "2.15.0",
+   "basic-pitch": "0.4.0",
+   "joblib": "1.6.0",
+   "onnxruntime": "1.29.0",
+   "scikit-learn": "1.9.1",
+   "librosa": "0.11.0"
+  },
+  "modelo": {
+   "ruta": "investigacion/3.16_transcriptor/oficial/validador_h316.joblib",
+   "sha256": "3dd52469c8de332d8fcde6c8afd220418e229c2992bdfc7b0cb2c4be0a9cf068",
+   "bytes": 1497940,
+   "modificado": 1796234778.647241,
+   "esquema": "h316-v4-8-2d399dfac74c",
+   "u_alta": 0.35,
+   "u_baja": 0.25
+  },
+  "repeticiones": 3,
+  "semilla": 316
+ },
+ "sint/cancion_300": {
+  "minutos_audio": 1.5703,
+  "duracion_de": "mezcla.wav",
+  "duracion_aproximada": false,
+  "stems": [
+   "bass.wav",
+   "guitar.wav",
+   "other.wav",
+   "piano.wav",
+   "vocals.wav"
+  ],
+  "n_stems": 5,
+  "repeticiones": 3,
+  "ordenes": [
+   [
+    "propio",
+    "hibrido",
+    "basic_pitch"
+   ],
+   [
+    "hibrido",
+    "basic_pitch",
+    "propio"
+   ],
+   [
+    "propio",
+    "hibrido",
+    "basic_pitch"
+   ]
+  ],
+  "sistemas": {
+   "basic_pitch": {
+    "observado_s": {
+     "mediana": 10.855,
+     "min": 10.543,
+     "max": 11.31,
+     "n": 3
+    },
+    "total_hijo_s": {
+     "mediana": 10.476,
+     "min": 10.22,
+     "max": 10.923,
+     "n": 3
+    },
+    "preparacion_s": {
+     "mediana": 2.171,
+     "min": 2.127,
+     "max": 2.295,
+     "n": 3
+    },
+    "inferencia_s": {
+     "mediana": 8.254,
+     "min": 7.94,
+     "max": 8.532,
+     "n": 3
+    },
+    "pipeline_total_s": {
+     "mediana": 8.254,
+     "min": 7.94,
+     "max": 8.532,
+     "n": 3
+    },
+    "memoria_pico_MB": {
+     "mediana": 365.348,
+     "min": 365.289,
+     "max": 365.504,
+     "n": 3
+    },
+    "alcance": "Basic Pitch de producción en cada stem",
+    "pipeline_s_por_minuto_audio": 5.256,
+    "por_minuto_es_aproximado": false,
+    "memoria_metodo": "ru_maxrss (KB, Linux)",
+    "vram": "no disponible (sin GPU en este entorno)",
+    "mediciones": [
+     {
+      "preparacion_s": 2.1270335369999884,
+      "inferencia_s": 8.253859090000333,
+      "pipeline_total_s": 8.253859090000333,
+      "total_hijo_s": 10.475503609999578,
+      "memoria_pico_MB": 365.50390625,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [],
+      "observado_s": 10.855015356999502,
+      "vuelta": 0,
+      "primera_medicion": true
+     },
+     {
+      "preparacion_s": 2.1712722420006685,
+      "inferencia_s": 7.940202122999835,
+      "pipeline_total_s": 7.940202122999835,
+      "total_hijo_s": 10.220054819000325,
+      "memoria_pico_MB": 365.2890625,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [],
+      "observado_s": 10.542598511000506,
+      "vuelta": 1,
+      "primera_medicion": false
+     },
+     {
+      "preparacion_s": 2.294762278000235,
+      "inferencia_s": 8.532130478,
+      "pipeline_total_s": 8.532130478,
+      "total_hijo_s": 10.922859555999821,
+      "memoria_pico_MB": 365.34765625,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [],
+      "observado_s": 11.309658285000296,
+      "vuelta": 2,
+      "primera_medicion": false
+     }
+    ]
+   },
+   "propio": {
+    "observado_s": {
+     "mediana": 12.509,
+     "min": 12.436,
+     "max": 13.329,
+     "n": 3
+    },
+    "total_hijo_s": {
+     "mediana": 12.139,
+     "min": 12.079,
+     "max": 12.871,
+     "n": 3
+    },
+    "preparacion_s": {
+     "mediana": 2.224,
+     "min": 2.134,
+     "max": 2.326,
+     "n": 3
+    },
+    "inferencia_s": {
+     "mediana": 9.922,
+     "min": 9.757,
+     "max": 10.457,
+     "n": 3
+    },
+    "pipeline_total_s": {
+     "mediana": 9.922,
+     "min": 9.757,
+     "max": 10.457,
+     "n": 3
+    },
+    "memoria_pico_MB": {
+     "mediana": 555.273,
+     "min": 554.98,
+     "max": 558.449,
+     "n": 3
+    },
+    "alcance": "tubería propia COMPLETA: incluye la inferencia de Basic Pitch que usa como entrada",
+    "pipeline_s_por_minuto_audio": 6.319,
+    "por_minuto_es_aproximado": false,
+    "memoria_metodo": "ru_maxrss (KB, Linux)",
+    "vram": "no disponible (sin GPU en este entorno)",
+    "mediciones": [
+     {
+      "preparacion_s": 2.3258125490001476,
+      "inferencia_s": 10.456823494999298,
+      "pipeline_total_s": 10.456823494999298,
+      "total_hijo_s": 12.870526947000144,
+      "memoria_pico_MB": 554.98046875,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "linea_base"
+      ],
+      "observado_s": 13.329056470000069,
+      "vuelta": 0,
+      "primera_medicion": true
+     },
+     {
+      "preparacion_s": 2.1339882279999074,
+      "inferencia_s": 9.922018150999975,
+      "pipeline_total_s": 9.922018150999975,
+      "total_hijo_s": 12.139336922000439,
+      "memoria_pico_MB": 555.2734375,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "linea_base"
+      ],
+      "observado_s": 12.508892815000763,
+      "vuelta": 1,
+      "primera_medicion": false
+     },
+     {
+      "preparacion_s": 2.223515640000187,
+      "inferencia_s": 9.757151024999985,
+      "pipeline_total_s": 9.757151024999985,
+      "total_hijo_s": 12.078698451000491,
+      "memoria_pico_MB": 558.44921875,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "linea_base"
+      ],
+      "observado_s": 12.436325519000093,
+      "vuelta": 2,
+      "primera_medicion": false
+     }
+    ]
+   },
+   "hibrido": {
+    "observado_s": {
+     "mediana": 25.3,
+     "min": 24.705,
+     "max": 25.36,
+     "n": 3
+    },
+    "total_hijo_s": {
+     "mediana": 24.676,
+     "min": 24.234,
+     "max": 24.781,
+     "n": 3
+    },
+    "preparacion_s": {
+     "mediana": 2.119,
+     "min": 2.118,
+     "max": 2.256,
+     "n": 3
+    },
+    "inferencia_s": {
+     "mediana": 21.828,
+     "min": 21.606,
+     "max": 22.109,
+     "n": 3
+    },
+    "carga_datos_s": {
+     "mediana": 0.004,
+     "min": 0.004,
+     "max": 0.004,
+     "n": 3
+    },
+    "carga_modelo_s": {
+     "mediana": 0.369,
+     "min": 0.323,
+     "max": 0.387,
+     "n": 3
+    },
+    "validador_s": {
+     "mediana": 0.033,
+     "min": 0.031,
+     "max": 0.037,
+     "n": 3
+    },
+    "decidir_s": {
+     "mediana": 0.007,
+     "min": 0.007,
+     "max": 0.008,
+     "n": 3
+    },
+    "decision_total_s": {
+     "mediana": 0.412,
+     "min": 0.37,
+     "max": 0.432,
+     "n": 3
+    },
+    "pipeline_total_s": {
+     "mediana": 22.26,
+     "min": 21.976,
+     "max": 22.522,
+     "n": 3
+    },
+    "memoria_pico_MB": {
+     "mediana": 653.105,
+     "min": 653.066,
+     "max": 655.012,
+     "n": 3
+    },
+    "alcance": "Basic Pitch + propio (lecturas), candidatas, rasgos H316, validador congelado y decisión",
+    "pipeline_s_por_minuto_audio": 14.176,
+    "por_minuto_es_aproximado": false,
+    "memoria_metodo": "ru_maxrss (KB, Linux)",
+    "vram": "no disponible (sin GPU en este entorno)",
+    "mediciones": [
+     {
+      "preparacion_s": 2.2555321939998976,
+      "inferencia_s": 21.828209069999502,
+      "carga_datos_s": 0.003978357000050892,
+      "carga_modelo_s": 0.38740298700031417,
+      "validador_s": 0.03336994599976606,
+      "decidir_s": 0.007075905999954557,
+      "decision_total_s": 0.4318271960000857,
+      "pipeline_total_s": 22.260036265999588,
+      "total_hijo_s": 24.675695641999482,
+      "memoria_pico_MB": 653.06640625,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "combinador",
+       "hibrido"
+      ],
+      "observado_s": 25.299805650000053,
+      "vuelta": 0,
+      "primera_medicion": true
+     },
+     {
+      "preparacion_s": 2.1179658780001773,
+      "inferencia_s": 21.60640151000007,
+      "carga_datos_s": 0.0035810939998555114,
+      "carga_modelo_s": 0.3227466469998035,
+      "validador_s": 0.03700435799964907,
+      "decidir_s": 0.006757318000381929,
+      "decision_total_s": 0.37008941699969,
+      "pipeline_total_s": 21.97649092699976,
+      "total_hijo_s": 24.233654933999787,
+      "memoria_pico_MB": 655.01171875,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "combinador",
+       "hibrido"
+      ],
+      "observado_s": 24.70461861900003,
+      "vuelta": 1,
+      "primera_medicion": false
+     },
+     {
+      "preparacion_s": 2.1192133260001356,
+      "inferencia_s": 22.109497055999782,
+      "carga_datos_s": 0.004459505000340869,
+      "carga_modelo_s": 0.36898713699974905,
+      "validador_s": 0.031066744999407092,
+      "decidir_s": 0.007617633999871032,
+      "decision_total_s": 0.41213102099936805,
+      "pipeline_total_s": 22.52162807699915,
+      "total_hijo_s": 24.780569363000723,
+      "memoria_pico_MB": 653.10546875,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "combinador",
+       "hibrido"
+      ],
+      "observado_s": 25.3599868400006,
+      "vuelta": 2,
+      "primera_medicion": false
+     }
+    ]
+   }
+  }
+ },
+ "gm/cancion_00": {
+  "minutos_audio": 0.8064,
+  "duracion_de": "mezcla.wav",
+  "duracion_aproximada": false,
+  "stems": [
+   "guitar.wav",
+   "other.wav",
+   "vocals.wav"
+  ],
+  "n_stems": 3,
+  "repeticiones": 3,
+  "ordenes": [
+   [
+    "propio",
+    "hibrido",
+    "basic_pitch"
+   ],
+   [
+    "hibrido",
+    "basic_pitch",
+    "propio"
+   ],
+   [
+    "propio",
+    "hibrido",
+    "basic_pitch"
+   ]
+  ],
+  "sistemas": {
+   "basic_pitch": {
+    "observado_s": {
+     "mediana": 4.906,
+     "min": 4.755,
+     "max": 5.172,
+     "n": 3
+    },
+    "total_hijo_s": {
+     "mediana": 4.539,
+     "min": 4.395,
+     "max": 4.755,
+     "n": 3
+    },
+    "preparacion_s": {
+     "mediana": 1.938,
+     "min": 1.78,
+     "max": 1.999,
+     "n": 3
+    },
+    "inferencia_s": {
+     "mediana": 2.538,
+     "min": 2.517,
+     "max": 2.639,
+     "n": 3
+    },
+    "pipeline_total_s": {
+     "mediana": 2.538,
+     "min": 2.517,
+     "max": 2.639,
+     "n": 3
+    },
+    "memoria_pico_MB": {
+     "mediana": 342.777,
+     "min": 342.777,
+     "max": 342.777,
+     "n": 3
+    },
+    "alcance": "Basic Pitch de producción en cada stem",
+    "pipeline_s_por_minuto_audio": 3.147,
+    "por_minuto_es_aproximado": false,
+    "memoria_metodo": "ru_maxrss (KB, Linux)",
+    "vram": "no disponible (sin GPU en este entorno)",
+    "mediciones": [
+     {
+      "preparacion_s": 1.9989148399999976,
+      "inferencia_s": 2.638641710000229,
+      "pipeline_total_s": 2.638641710000229,
+      "total_hijo_s": 4.755497268999534,
+      "memoria_pico_MB": 342.77734375,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [],
+      "observado_s": 5.171552556000279,
+      "vuelta": 0,
+      "primera_medicion": true
+     },
+     {
+      "preparacion_s": 1.9375430179998148,
+      "inferencia_s": 2.516805991000183,
+      "pipeline_total_s": 2.516805991000183,
+      "total_hijo_s": 4.538898574000086,
+      "memoria_pico_MB": 342.77734375,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [],
+      "observado_s": 4.906070543000169,
+      "vuelta": 1,
+      "primera_medicion": false
+     },
+     {
+      "preparacion_s": 1.7802636810001786,
+      "inferencia_s": 2.5377052800004094,
+      "pipeline_total_s": 2.5377052800004094,
+      "total_hijo_s": 4.395192478999888,
+      "memoria_pico_MB": 342.77734375,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [],
+      "observado_s": 4.75499825100087,
+      "vuelta": 2,
+      "primera_medicion": false
+     }
+    ]
+   },
+   "propio": {
+    "observado_s": {
+     "mediana": 5.519,
+     "min": 5.132,
+     "max": 5.625,
+     "n": 3
+    },
+    "total_hijo_s": {
+     "mediana": 5.116,
+     "min": 4.742,
+     "max": 5.256,
+     "n": 3
+    },
+    "preparacion_s": {
+     "mediana": 1.852,
+     "min": 1.751,
+     "max": 1.985,
+     "n": 3
+    },
+    "inferencia_s": {
+     "mediana": 3.175,
+     "min": 2.909,
+     "max": 3.19,
+     "n": 3
+    },
+    "pipeline_total_s": {
+     "mediana": 3.175,
+     "min": 2.909,
+     "max": 3.19,
+     "n": 3
+    },
+    "memoria_pico_MB": {
+     "mediana": 510.871,
+     "min": 506.711,
+     "max": 511.539,
+     "n": 3
+    },
+    "alcance": "tubería propia COMPLETA: incluye la inferencia de Basic Pitch que usa como entrada",
+    "pipeline_s_por_minuto_audio": 3.937,
+    "por_minuto_es_aproximado": false,
+    "memoria_metodo": "ru_maxrss (KB, Linux)",
+    "vram": "no disponible (sin GPU en este entorno)",
+    "mediciones": [
+     {
+      "preparacion_s": 1.9851459779993093,
+      "inferencia_s": 3.1898294669999814,
+      "pipeline_total_s": 3.1898294669999814,
+      "total_hijo_s": 5.256293427999481,
+      "memoria_pico_MB": 506.7109375,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "linea_base"
+      ],
+      "observado_s": 5.625220550999984,
+      "vuelta": 0,
+      "primera_medicion": true
+     },
+     {
+      "preparacion_s": 1.8519112559997666,
+      "inferencia_s": 3.175162979000561,
+      "pipeline_total_s": 3.175162979000561,
+      "total_hijo_s": 5.1157789620001495,
+      "memoria_pico_MB": 510.87109375,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "linea_base"
+      ],
+      "observado_s": 5.519449779000752,
+      "vuelta": 1,
+      "primera_medicion": false
+     },
+     {
+      "preparacion_s": 1.7514395560001503,
+      "inferencia_s": 2.9085480349995123,
+      "pipeline_total_s": 2.9085480349995123,
+      "total_hijo_s": 4.7422784199998205,
+      "memoria_pico_MB": 511.5390625,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "linea_base"
+      ],
+      "observado_s": 5.131798434999837,
+      "vuelta": 2,
+      "primera_medicion": false
+     }
+    ]
+   },
+   "hibrido": {
+    "observado_s": {
+     "mediana": 9.162,
+     "min": 8.849,
+     "max": 9.328,
+     "n": 3
+    },
+    "total_hijo_s": {
+     "mediana": 8.651,
+     "min": 8.305,
+     "max": 8.845,
+     "n": 3
+    },
+    "preparacion_s": {
+     "mediana": 1.825,
+     "min": 1.69,
+     "max": 1.842,
+     "n": 3
+    },
+    "inferencia_s": {
+     "mediana": 6.299,
+     "min": 6.093,
+     "max": 6.48,
+     "n": 3
+    },
+    "carga_datos_s": {
+     "mediana": 0.002,
+     "min": 0.002,
+     "max": 0.002,
+     "n": 3
+    },
+    "carga_modelo_s": {
+     "mediana": 0.355,
+     "min": 0.353,
+     "max": 0.365,
+     "n": 3
+    },
+    "validador_s": {
+     "mediana": 0.023,
+     "min": 0.019,
+     "max": 0.025,
+     "n": 3
+    },
+    "decidir_s": {
+     "mediana": 0.003,
+     "min": 0.003,
+     "max": 0.003,
+     "n": 3
+    },
+    "decision_total_s": {
+     "mediana": 0.383,
+     "min": 0.378,
+     "max": 0.395,
+     "n": 3
+    },
+    "pipeline_total_s": {
+     "mediana": 6.677,
+     "min": 6.476,
+     "max": 6.876,
+     "n": 3
+    },
+    "memoria_pico_MB": {
+     "mediana": 557.113,
+     "min": 554.703,
+     "max": 558.773,
+     "n": 3
+    },
+    "alcance": "Basic Pitch + propio (lecturas), candidatas, rasgos H316, validador congelado y decisión",
+    "pipeline_s_por_minuto_audio": 8.28,
+    "por_minuto_es_aproximado": false,
+    "memoria_metodo": "ru_maxrss (KB, Linux)",
+    "vram": "no disponible (sin GPU en este entorno)",
+    "mediciones": [
+     {
+      "preparacion_s": 1.6901164329992753,
+      "inferencia_s": 6.093351086000439,
+      "carga_datos_s": 0.0018727329998000641,
+      "carga_modelo_s": 0.35504045499965287,
+      "validador_s": 0.02336359299988544,
+      "decidir_s": 0.0027112729994769325,
+      "decision_total_s": 0.3829880539988153,
+      "pipeline_total_s": 6.476339139999254,
+      "total_hijo_s": 8.304622569999992,
+      "memoria_pico_MB": 557.11328125,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "combinador",
+       "hibrido"
+      ],
+      "observado_s": 8.849452026000108,
+      "vuelta": 0,
+      "primera_medicion": true
+     },
+     {
+      "preparacion_s": 1.8248652780002885,
+      "inferencia_s": 6.2993812089998755,
+      "carga_datos_s": 0.0022188860002643196,
+      "carga_modelo_s": 0.3529917329997261,
+      "validador_s": 0.019353763999788498,
+      "decidir_s": 0.0030851669998810394,
+      "decision_total_s": 0.37764954999965994,
+      "pipeline_total_s": 6.6770307589995355,
+      "total_hijo_s": 8.651095101000465,
+      "memoria_pico_MB": 558.7734375,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "combinador",
+       "hibrido"
+      ],
+      "observado_s": 9.162331954000365,
+      "vuelta": 1,
+      "primera_medicion": false
+     },
+     {
+      "preparacion_s": 1.8422974509994674,
+      "inferencia_s": 6.480390478000118,
+      "carga_datos_s": 0.0022563239999726648,
+      "carga_modelo_s": 0.365297011999246,
+      "validador_s": 0.024892360000194458,
+      "decidir_s": 0.003046931999961089,
+      "decision_total_s": 0.39549262799937424,
+      "pipeline_total_s": 6.875883105999492,
+      "total_hijo_s": 8.84479883199947,
+      "memoria_pico_MB": 554.703125,
+      "memoria_metodo": "ru_maxrss (KB, Linux)",
+      "modulos_otros_sistemas_cargados": [
+       "combinador",
+       "hibrido"
+      ],
+      "observado_s": 9.328399236999758,
+      "vuelta": 2,
+      "primera_medicion": false
+     }
+    ]
+   }
+  }
+ }
+}
