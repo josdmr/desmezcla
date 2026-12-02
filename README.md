@@ -38,6 +38,46 @@ Detalles en `LEEME - Windows.txt`. El código del lanzador está en `windows/lan
 
 ## Lo nuevo
 
+### 3.15 (beta) · Motor de expresión: versión «Expresiva» con glide y vibrato medidos
+**Qué cambia:** glide y vibrato salen de la Corregida y van a una versión aparte, **Expresiva** (`expresion.py`,
+`salida/expresion.json` + `salida/expresion/<nombre> (expresiva).mid`). La Corregida queda limpia (el paso
+«articulaciones» del corrector viene desactivado) y la Expresiva nunca la modifica. Se crea sola al convertir y se puede
+rehacer con el botón **Expresiva** del editor (`POST /api/expresion/<id>`).
+
+**Cómo:** la detección es la de la 3.14 (`articulacion.analizar`, solo líneas de una voz, sin piano ni batería). Lo
+nuevo es la curva: en vez de una forma de modelo (coseno para el glide, senoide para el vibrato), el pitch bend sigue la
+**altura medida en el stem** (YIN con ventana adaptativa, 200 bends/s):
+- **glide:** conserva el sobrepaso (hasta 150 cents fuera del intervalo) y dura hasta que la altura se asienta (±10 cents
+  durante 30 ms);
+- **vibrato:** su entrada real; se cierra en cruces por cero (sin saltos) o, si no los hay, con un coseno de 20 ms;
+- **una curva por canal:** el glide gana, y el vibrato que choca con él se corta con envolvente;
+- **afinación:** el desvío fijo de la grabación se resta (no es expresión).
+
+**Rango de pitch bend:** ±2 sin RPN cuando basta. Si no, el MIDI declara ±12 o ±24 con el RPN 0 estándar antes de la
+primera nota y la pista lleva `compatibilidad_bend` = «NO garantizada». **No se ha comprobado con una importación real
+en FL Studio.**
+
+**Medición** (`herramientas/medir_expresion.py`, 80 frases sintetizadas con verdad exacta). El MIDI exportado se lee con
+un lector independiente (`pruebas/midi_lector.py`) y se compara la altura que sonaría con la tocada; la detección y las
+notas son las mismas en las tres columnas.
+- **Desarrollo:** 20 frases de sierra.
+- **Prueba:** 60 frases de FM, supersaw y pulso con ruido, que no se usaron para elegir ninguna constante.
+
+| Fracción de cuadros bien (mediana del error) | Sin bend | Modelo 3.14 | **Medida 3.15** |
+|---|---|---|---|
+| Prueba · dentro de los glides, a ≤ 50 cents | 0,613 (24,0) | 0,964 (11,3) | **0,994 (3,8)** |
+| Prueba · dentro de los vibratos, a ≤ 25 cents | 0,562 (26,1) | 0,950 (4,1) | **0,997 (2,4)** |
+| Prueba · toda la frase, a ≤ 25 cents | 0,792 | 0,947 | **0,993** |
+| Desarrollo · glides / vibratos | 0,569 / 0,665 | 0,949 / 0,961 | **0,993 / 1,000** |
+
+**Límites:**
+- Son frases limpias de una voz sintetizadas aquí. El glide sintético tiene forma de coseno, la misma del modelo 3.14,
+  así que en glides la ventaja medida viene sobre todo del sobrepaso y del final.
+- El banco de articulaciones de la 3.14 (80 frases, otros timbres) se perdió con el reinicio del entorno, así que estas
+  cifras no son comparables con las de la tabla de la 3.14.
+- No hay medición en canciones reales.
+- El reproductor del navegador no toca el pitch bend: la diferencia se oye en el MIDI exportado.
+
 ### 3.14 (beta) · La velocity ya no quita notas, glide y vibrato, y modelo de notas reentrenado
 **Problema medido en la 3.13:** la velocity nueva entraba en las decisiones sobre qué notas existen: modelo de notas
 (usa `v/127` y la diferencia con las notas de debajo como datos de entrada), reglas con umbrales fijos (`v < 45`,
@@ -97,7 +137,7 @@ parciales k·f0, k = 1..6, y misma envolvente) y un segundo instrumento tiene ot
 (desviación de la forma armónica 5,9 frente a 4,7 dB; nivel propio −16 frente a −21 dB), pero las clases se solapan:
 ninguna protección mejora el balance (la mejor recupera 16 notas a cambio de 87 falsas). No se añadió.
 
-**Articulaciones** (`articulacion.py`, paso «articulaciones» del corrector, activo por defecto en líneas de una voz).
+**Articulaciones** (`articulacion.py`, paso «articulaciones» del corrector; en la 3.14 activo por defecto en líneas de una voz, desde la 3.15 desactivado: glide y vibrato van a la versión Expresiva).
 Tus proyectos de FL no tienen ninguna nota «slide» ni afinación fina (3.688 notas), así que se construyó un banco con
 verdad exacta: 80 frases de bajo y lead sintetizadas por fase continua (φ = 2π∫f0 dt), con glide/portamento, legato,
 staccato, vibrato y scoop. Desarrollo: sierra, cuadrada, triangular; **prueba**: FM, supersaw, sierra con reverb y pulso
