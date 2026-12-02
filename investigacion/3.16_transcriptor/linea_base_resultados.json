@@ -1,0 +1,1788 @@
+{
+ "sint/cancion_300": {
+  "bp": {
+   "f1": 0.28067597354886115,
+   "precision": 0.1806146572104019,
+   "recall": 0.6293245469522241,
+   "falsas": 1733,
+   "faltantes": 225,
+   "notas": 2115,
+   "onset_ms_mediana": 11.243655998463149,
+   "duracion_ms_mediana": 180.62986115337696,
+   "por_instrumento": {
+    "bass": {
+     "notas": 128,
+     "recall": 1.0,
+     "precision_stem": 0.562962962962963,
+     "notas_stem": 135
+    },
+    "guitar": {
+     "notas": 288,
+     "recall": 0.7534722222222222,
+     "precision_stem": 0.447265625,
+     "notas_stem": 512
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.14285714285714285,
+     "precision_stem": 0.0644468313641246,
+     "notas_stem": 931
+    },
+    "vocals": {
+     "notas": 107,
+     "recall": 0.2336448598130841,
+     "precision_stem": 0.02185792349726776,
+     "notas_stem": 183
+    },
+    "piano": {
+     "precision_stem": 0.03672316384180791,
+     "notas_stem": 354
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.5520282186948853,
+   "precision": 0.5939278937381404,
+   "recall": 0.515650741350906,
+   "falsas": 214,
+   "faltantes": 294,
+   "notas": 527,
+   "onset_ms_mediana": 7.655864824229752,
+   "duracion_ms_mediana": 51.86264667675289,
+   "por_instrumento": {
+    "bass": {
+     "notas": 128,
+     "recall": 0.8359375,
+     "precision_stem": 1.0,
+     "notas_stem": 22
+    },
+    "guitar": {
+     "notas": 288,
+     "recall": 0.5451388888888888,
+     "precision_stem": 0.8227848101265823,
+     "notas_stem": 237
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.38095238095238093,
+     "precision_stem": 0.3869346733668342,
+     "notas_stem": 199
+    },
+    "vocals": {
+     "notas": 107,
+     "recall": 0.1588785046728972,
+     "precision_stem": 0.3333333333333333,
+     "notas_stem": 3
+    },
+    "piano": {
+     "precision_stem": 0.2727272727272727,
+     "notas_stem": 66
+    }
+   }
+  },
+  "destruidas_por_propio": 105,
+  "recuperadas_por_propio": 36,
+  "referencia": 607
+ },
+ "sint/cancion_301": {
+  "bp": {
+   "f1": 0.5251677852348994,
+   "precision": 0.3919849718221666,
+   "recall": 0.795425667090216,
+   "falsas": 971,
+   "faltantes": 161,
+   "notas": 1597,
+   "onset_ms_mediana": 7.652773787604872,
+   "duracion_ms_mediana": 76.96859950917911,
+   "por_instrumento": {
+    "bass": {
+     "notas": 256,
+     "recall": 0.9609375,
+     "precision_stem": 0.7061855670103093,
+     "notas_stem": 194
+    },
+    "other": {
+     "notas": 101,
+     "recall": 0.5247524752475248,
+     "precision_stem": 0.4278481012658228,
+     "notas_stem": 790
+    },
+    "piano": {
+     "notas": 352,
+     "recall": 0.7414772727272727,
+     "precision_stem": 0.10256410256410256,
+     "notas_stem": 351
+    },
+    "vocals": {
+     "notas": 78,
+     "recall": 0.8461538461538461
+    },
+    "guitar": {
+     "precision_stem": 0.4389312977099237,
+     "notas_stem": 262
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.7294658242389431,
+   "precision": 0.6656184486373166,
+   "recall": 0.806861499364676,
+   "falsas": 319,
+   "faltantes": 152,
+   "notas": 954,
+   "onset_ms_mediana": 4.833753189124934,
+   "duracion_ms_mediana": 43.404049189000204,
+   "por_instrumento": {
+    "bass": {
+     "notas": 256,
+     "recall": 0.953125,
+     "precision_stem": 0.9565217391304348,
+     "notas_stem": 69
+    },
+    "other": {
+     "notas": 101,
+     "recall": 0.7524752475247525,
+     "precision_stem": 0.6602809706257982,
+     "notas_stem": 783
+    },
+    "piano": {
+     "notas": 352,
+     "recall": 0.7102272727272727,
+     "precision_stem": 0.36764705882352944,
+     "notas_stem": 68
+    },
+    "vocals": {
+     "notas": 78,
+     "recall": 0.8333333333333334
+    },
+    "guitar": {
+     "precision_stem": 0.7941176470588235,
+     "notas_stem": 34
+    }
+   }
+  },
+  "destruidas_por_propio": 72,
+  "recuperadas_por_propio": 81,
+  "referencia": 787
+ },
+ "sint/cancion_302": {
+  "bp": {
+   "f1": 0.39590942293644993,
+   "precision": 0.2917115177610334,
+   "recall": 0.615909090909091,
+   "falsas": 1316,
+   "faltantes": 338,
+   "notas": 1858,
+   "onset_ms_mediana": 9.930544772181804,
+   "duracion_ms_mediana": 72.29024943310591,
+   "por_instrumento": {
+    "bass": {
+     "notas": 288,
+     "recall": 0.90625
+    },
+    "guitar": {
+     "notas": 384,
+     "recall": 0.5260416666666666,
+     "precision_stem": 0.5256410256410257,
+     "notas_stem": 390
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.5595238095238095,
+     "precision_stem": 0.29753265602322204,
+     "notas_stem": 689
+    },
+    "vocals": {
+     "notas": 124,
+     "recall": 0.25806451612903225,
+     "precision_stem": 0.009950248756218905,
+     "notas_stem": 201
+    },
+    "piano": {
+     "precision_stem": 0.22491349480968859,
+     "notas_stem": 578
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.6367980884109916,
+   "precision": 0.6712846347607053,
+   "recall": 0.6056818181818182,
+   "falsas": 261,
+   "faltantes": 347,
+   "notas": 794,
+   "onset_ms_mediana": 4.760767582435932,
+   "duracion_ms_mediana": 44.759076836498934,
+   "por_instrumento": {
+    "bass": {
+     "notas": 288,
+     "recall": 0.7326388888888888
+    },
+    "guitar": {
+     "notas": 384,
+     "recall": 0.6354166666666666,
+     "precision_stem": 0.8802083333333334,
+     "notas_stem": 192
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.5238095238095238,
+     "precision_stem": 0.5673758865248227,
+     "notas_stem": 282
+    },
+    "vocals": {
+     "notas": 124,
+     "recall": 0.27419354838709675,
+     "precision_stem": 0.0,
+     "notas_stem": 5
+    },
+    "piano": {
+     "precision_stem": 0.6476190476190476,
+     "notas_stem": 315
+    }
+   }
+  },
+  "destruidas_por_propio": 124,
+  "recuperadas_por_propio": 115,
+  "referencia": 880
+ },
+ "sint/cancion_303": {
+  "bp": {
+   "f1": 0.28189910979228483,
+   "precision": 0.20042194092827004,
+   "recall": 0.475,
+   "falsas": 1137,
+   "faltantes": 315,
+   "notas": 1422,
+   "onset_ms_mediana": 9.49190062616978,
+   "duracion_ms_mediana": 211.59013605442124,
+   "por_instrumento": {
+    "bass": {
+     "notas": 128,
+     "recall": 0.9609375
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.2619047619047619,
+     "precision_stem": 0.23100616016427106,
+     "notas_stem": 974
+    },
+    "piano": {
+     "notas": 288,
+     "recall": 0.3402777777777778,
+     "precision_stem": 0.18685121107266436,
+     "notas_stem": 289
+    },
+    "vocals": {
+     "notas": 100,
+     "recall": 0.42,
+     "precision_stem": 0.03773584905660377,
+     "notas_stem": 159
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.5669934640522877,
+   "precision": 0.5560897435897436,
+   "recall": 0.5783333333333334,
+   "falsas": 277,
+   "faltantes": 253,
+   "notas": 624,
+   "onset_ms_mediana": 8.040714132913962,
+   "duracion_ms_mediana": 257.87692315515187,
+   "por_instrumento": {
+    "bass": {
+     "notas": 128,
+     "recall": 0.890625
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.6428571428571429,
+     "precision_stem": 0.5861344537815126,
+     "notas_stem": 476
+    },
+    "piano": {
+     "notas": 288,
+     "recall": 0.4895833333333333,
+     "precision_stem": 0.46206896551724136,
+     "notas_stem": 145
+    },
+    "vocals": {
+     "notas": 100,
+     "recall": 0.38,
+     "precision_stem": 0.3333333333333333,
+     "notas_stem": 3
+    }
+   }
+  },
+  "destruidas_por_propio": 73,
+  "recuperadas_por_propio": 135,
+  "referencia": 600
+ },
+ "sint/cancion_304": {
+  "bp": {
+   "f1": 0.5297057190449749,
+   "precision": 0.41586748038360943,
+   "recall": 0.7293577981651376,
+   "falsas": 670,
+   "faltantes": 177,
+   "notas": 1147,
+   "onset_ms_mediana": 10.668346148051455,
+   "duracion_ms_mediana": 61.021920947588626,
+   "por_instrumento": {
+    "bass": {
+     "notas": 128,
+     "recall": 0.9140625,
+     "precision_stem": 0.7105263157894737,
+     "notas_stem": 152
+    },
+    "other": {
+     "notas": 96,
+     "recall": 0.6979166666666666,
+     "precision_stem": 0.46554149085794655,
+     "notas_stem": 711
+    },
+    "piano": {
+     "notas": 352,
+     "recall": 0.6647727272727273
+    },
+    "vocals": {
+     "notas": 78,
+     "recall": 0.7564102564102564
+    },
+    "guitar": {
+     "precision_stem": 0.13380281690140844,
+     "notas_stem": 284
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.7467482785003826,
+   "precision": 0.7473200612557427,
+   "recall": 0.746177370030581,
+   "falsas": 165,
+   "faltantes": 166,
+   "notas": 653,
+   "onset_ms_mediana": 4.94117974364805,
+   "duracion_ms_mediana": 52.90188714993249,
+   "por_instrumento": {
+    "bass": {
+     "notas": 128,
+     "recall": 0.796875,
+     "precision_stem": 0.9354838709677419,
+     "notas_stem": 124
+    },
+    "other": {
+     "notas": 96,
+     "recall": 0.8645833333333334,
+     "precision_stem": 0.7120921305182342,
+     "notas_stem": 521
+    },
+    "piano": {
+     "notas": 352,
+     "recall": 0.7130681818181818
+    },
+    "vocals": {
+     "notas": 78,
+     "recall": 0.6666666666666666
+    },
+    "guitar": {
+     "precision_stem": 0.125,
+     "notas_stem": 8
+    }
+   }
+  },
+  "destruidas_por_propio": 72,
+  "recuperadas_por_propio": 83,
+  "referencia": 654
+ },
+ "sint/cancion_305": {
+  "bp": {
+   "f1": 0.5068778657774073,
+   "precision": 0.37554045707226685,
+   "recall": 0.7794871794871795,
+   "falsas": 1011,
+   "faltantes": 172,
+   "notas": 1619,
+   "onset_ms_mediana": 8.620654955013407,
+   "duracion_ms_mediana": 69.63286410744018,
+   "por_instrumento": {
+    "bass": {
+     "notas": 256,
+     "recall": 0.8828125,
+     "precision_stem": 0.9008264462809917,
+     "notas_stem": 242
+    },
+    "other": {
+     "notas": 99,
+     "recall": 0.7070707070707071,
+     "precision_stem": 0.3610698365527489,
+     "notas_stem": 673
+    },
+    "piano": {
+     "notas": 352,
+     "recall": 0.75,
+     "precision_stem": 0.09969788519637462,
+     "notas_stem": 331
+    },
+    "vocals": {
+     "notas": 73,
+     "recall": 0.6575342465753424,
+     "precision_stem": 0.015151515151515152,
+     "notas_stem": 66
+    },
+    "guitar": {
+     "precision_stem": 0.36807817589576547,
+     "notas_stem": 307
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.7253957329662766,
+   "precision": 0.7830609212481426,
+   "recall": 0.6756410256410257,
+   "falsas": 146,
+   "faltantes": 253,
+   "notas": 673,
+   "onset_ms_mediana": 4.300498670794184,
+   "duracion_ms_mediana": 45.62238382572659,
+   "por_instrumento": {
+    "bass": {
+     "notas": 256,
+     "recall": 0.9453125,
+     "precision_stem": 0.9763779527559056,
+     "notas_stem": 254
+    },
+    "other": {
+     "notas": 99,
+     "recall": 0.8080808080808081,
+     "precision_stem": 0.6646153846153846,
+     "notas_stem": 325
+    },
+    "piano": {
+     "notas": 352,
+     "recall": 0.5,
+     "precision_stem": 0.4423076923076923,
+     "notas_stem": 52
+    },
+    "vocals": {
+     "notas": 73,
+     "recall": 0.3972602739726027
+    },
+    "guitar": {
+     "precision_stem": 0.9523809523809523,
+     "notas_stem": 42
+    }
+   }
+  },
+  "destruidas_por_propio": 140,
+  "recuperadas_por_propio": 59,
+  "referencia": 780
+ },
+ "sint/cancion_306": {
+  "bp": {
+   "f1": 0.4587570621468926,
+   "precision": 0.3386155129274395,
+   "recall": 0.7110332749562172,
+   "falsas": 793,
+   "faltantes": 165,
+   "notas": 1199,
+   "onset_ms_mediana": 7.475152602641089,
+   "duracion_ms_mediana": 65.09166378415787,
+   "por_instrumento": {
+    "bass": {
+     "notas": 96,
+     "recall": 0.9895833333333334
+    },
+    "guitar": {
+     "notas": 320,
+     "recall": 0.6625,
+     "precision_stem": 0.4814159292035398,
+     "notas_stem": 565
+    },
+    "other": {
+     "notas": 130,
+     "recall": 0.7230769230769231,
+     "precision_stem": 0.27631578947368424,
+     "notas_stem": 456
+    },
+    "vocals": {
+     "notas": 25,
+     "recall": 0.2,
+     "precision_stem": 0.0449438202247191,
+     "notas_stem": 178
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.545950864422202,
+   "precision": 0.5681818181818182,
+   "recall": 0.5253940455341506,
+   "falsas": 228,
+   "faltantes": 271,
+   "notas": 528,
+   "onset_ms_mediana": 4.843272364158935,
+   "duracion_ms_mediana": 40.54842177681972,
+   "por_instrumento": {
+    "bass": {
+     "notas": 96,
+     "recall": 0.9895833333333334
+    },
+    "guitar": {
+     "notas": 320,
+     "recall": 0.309375,
+     "precision_stem": 0.6180555555555556,
+     "notas_stem": 288
+    },
+    "other": {
+     "notas": 130,
+     "recall": 0.7923076923076923,
+     "precision_stem": 0.5083333333333333,
+     "notas_stem": 240
+    },
+    "vocals": {
+     "notas": 25,
+     "recall": 0.12
+    }
+   }
+  },
+  "destruidas_por_propio": 133,
+  "recuperadas_por_propio": 27,
+  "referencia": 571
+ },
+ "sint/cancion_307": {
+  "bp": {
+   "f1": 0.46293245469522243,
+   "precision": 0.34205721241631165,
+   "recall": 0.7159235668789808,
+   "falsas": 1081,
+   "faltantes": 223,
+   "notas": 1643,
+   "onset_ms_mediana": 8.836990820022095,
+   "duracion_ms_mediana": 61.465999905602864,
+   "por_instrumento": {
+    "bass": {
+     "notas": 256,
+     "recall": 0.984375
+    },
+    "other": {
+     "notas": 100,
+     "recall": 0.44,
+     "precision_stem": 0.18075801749271136,
+     "notas_stem": 686
+    },
+    "piano": {
+     "notas": 352,
+     "recall": 0.6164772727272727,
+     "precision_stem": 0.2966417910447761,
+     "notas_stem": 536
+    },
+    "vocals": {
+     "notas": 77,
+     "recall": 0.6363636363636364
+    },
+    "guitar": {
+     "precision_stem": 0.66270783847981,
+     "notas_stem": 421
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.6120481927710844,
+   "precision": 0.49224806201550386,
+   "recall": 0.8089171974522293,
+   "falsas": 655,
+   "faltantes": 150,
+   "notas": 1290,
+   "onset_ms_mediana": 4.833332699789139,
+   "duracion_ms_mediana": 40.83819063281169,
+   "por_instrumento": {
+    "bass": {
+     "notas": 256,
+     "recall": 0.9375
+    },
+    "other": {
+     "notas": 100,
+     "recall": 0.62,
+     "precision_stem": 0.45993031358885017,
+     "notas_stem": 287
+    },
+    "piano": {
+     "notas": 352,
+     "recall": 0.7755681818181818,
+     "precision_stem": 0.44020797227036396,
+     "notas_stem": 577
+    },
+    "vocals": {
+     "notas": 77,
+     "recall": 0.7792207792207793
+    },
+    "guitar": {
+     "precision_stem": 0.5845070422535211,
+     "notas_stem": 426
+    }
+   }
+  },
+  "destruidas_por_propio": 67,
+  "recuperadas_por_propio": 140,
+  "referencia": 785
+ },
+ "sint/cancion_308": {
+  "bp": {
+   "f1": 0.5172591447707368,
+   "precision": 0.4152191894127378,
+   "recall": 0.6857923497267759,
+   "falsas": 707,
+   "faltantes": 230,
+   "notas": 1209,
+   "onset_ms_mediana": 6.2014182334291235,
+   "duracion_ms_mediana": 101.28012212707027,
+   "por_instrumento": {
+    "bass": {
+     "notas": 144,
+     "recall": 0.9583333333333334
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.5119047619047619,
+     "precision_stem": 0.44206008583690987,
+     "notas_stem": 699
+    },
+    "piano": {
+     "notas": 384,
+     "recall": 0.703125
+    },
+    "vocals": {
+     "notas": 120,
+     "recall": 0.425,
+     "precision_stem": 0.011560693641618497,
+     "notas_stem": 173
+    },
+    "guitar": {
+     "precision_stem": 0.5667655786350149,
+     "notas_stem": 337
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.7396491228070174,
+   "precision": 0.7604617604617605,
+   "recall": 0.7199453551912568,
+   "falsas": 166,
+   "faltantes": 205,
+   "notas": 693,
+   "onset_ms_mediana": 4.685381984096182,
+   "duracion_ms_mediana": 96.34726890103451,
+   "por_instrumento": {
+    "bass": {
+     "notas": 144,
+     "recall": 0.8263888888888888
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.7380952380952381,
+     "precision_stem": 0.6805251641137856,
+     "notas_stem": 457
+    },
+    "piano": {
+     "notas": 384,
+     "recall": 0.7682291666666666
+    },
+    "vocals": {
+     "notas": 120,
+     "recall": 0.425,
+     "precision_stem": 0.0,
+     "notas_stem": 1
+    },
+    "guitar": {
+     "precision_stem": 0.9191489361702128,
+     "notas_stem": 235
+    }
+   }
+  },
+  "destruidas_por_propio": 52,
+  "recuperadas_por_propio": 77,
+  "referencia": 732
+ },
+ "sint/cancion_309": {
+  "bp": {
+   "f1": 0.4204444444444445,
+   "precision": 0.3115942028985507,
+   "recall": 0.6461748633879781,
+   "falsas": 1045,
+   "faltantes": 259,
+   "notas": 1518,
+   "onset_ms_mediana": 10.136490536552856,
+   "duracion_ms_mediana": 127.01129864309024,
+   "por_instrumento": {
+    "bass": {
+     "notas": 144,
+     "recall": 1.0
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.2857142857142857,
+     "precision_stem": 0.27586206896551724,
+     "notas_stem": 667
+    },
+    "piano": {
+     "notas": 384,
+     "recall": 0.6223958333333334,
+     "precision_stem": 0.24404761904761904,
+     "notas_stem": 504
+    },
+    "vocals": {
+     "notas": 120,
+     "recall": 0.55
+    },
+    "guitar": {
+     "precision_stem": 0.4783861671469741,
+     "notas_stem": 347
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.5987012987012987,
+   "precision": 0.5705445544554455,
+   "recall": 0.6297814207650273,
+   "falsas": 347,
+   "faltantes": 271,
+   "notas": 808,
+   "onset_ms_mediana": 5.032379148076416,
+   "duracion_ms_mediana": 192.89999999999986,
+   "por_instrumento": {
+    "bass": {
+     "notas": 144,
+     "recall": 0.8472222222222222
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.6190476190476191,
+     "precision_stem": 0.5911602209944752,
+     "notas_stem": 362
+    },
+    "piano": {
+     "notas": 384,
+     "recall": 0.6015625,
+     "precision_stem": 0.5213414634146342,
+     "notas_stem": 328
+    },
+    "vocals": {
+     "notas": 120,
+     "recall": 0.4666666666666667
+    },
+    "guitar": {
+     "precision_stem": 0.6440677966101694,
+     "notas_stem": 118
+    }
+   }
+  },
+  "destruidas_por_propio": 117,
+  "recuperadas_por_propio": 105,
+  "referencia": 732
+ },
+ "sint/cancion_310": {
+  "bp": {
+   "f1": 0.4368029739776952,
+   "precision": 0.3254847645429363,
+   "recall": 0.6638418079096046,
+   "falsas": 974,
+   "faltantes": 238,
+   "notas": 1444,
+   "onset_ms_mediana": 6.735848989517734,
+   "duracion_ms_mediana": 169.25610373599298,
+   "por_instrumento": {
+    "bass": {
+     "notas": 128,
+     "recall": 0.9140625,
+     "precision_stem": 0.6625766871165644,
+     "notas_stem": 163
+    },
+    "guitar": {
+     "notas": 368,
+     "recall": 0.5108695652173914,
+     "precision_stem": 0.2634032634032634,
+     "notas_stem": 429
+    },
+    "other": {
+     "notas": 134,
+     "recall": 0.8507462686567164,
+     "precision_stem": 0.3274596182085169,
+     "notas_stem": 681
+    },
+    "vocals": {
+     "notas": 78,
+     "recall": 0.6538461538461539,
+     "precision_stem": 0.15204678362573099,
+     "notas_stem": 171
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.5590551181102362,
+   "precision": 0.6316725978647687,
+   "recall": 0.501412429378531,
+   "falsas": 207,
+   "faltantes": 353,
+   "notas": 562,
+   "onset_ms_mediana": 5.252063288194719,
+   "duracion_ms_mediana": 49.75135251031304,
+   "por_instrumento": {
+    "bass": {
+     "notas": 128,
+     "recall": 0.9296875,
+     "precision_stem": 1.0,
+     "notas_stem": 124
+    },
+    "guitar": {
+     "notas": 368,
+     "recall": 0.27717391304347827,
+     "precision_stem": 0.6582278481012658,
+     "notas_stem": 79
+    },
+    "other": {
+     "notas": 134,
+     "recall": 0.7014925373134329,
+     "precision_stem": 0.46875,
+     "notas_stem": 320
+    },
+    "vocals": {
+     "notas": 78,
+     "recall": 0.5128205128205128,
+     "precision_stem": 0.7435897435897436,
+     "notas_stem": 39
+    }
+   }
+  },
+  "destruidas_por_propio": 162,
+  "recuperadas_por_propio": 47,
+  "referencia": 708
+ },
+ "sint/cancion_311": {
+  "bp": {
+   "f1": 0.5218012866333096,
+   "precision": 0.38040646169880143,
+   "recall": 0.8304891922639362,
+   "falsas": 1189,
+   "faltantes": 149,
+   "notas": 1919,
+   "onset_ms_mediana": 7.28198400397595,
+   "duracion_ms_mediana": 48.552441450620876,
+   "por_instrumento": {
+    "bass": {
+     "notas": 288,
+     "recall": 0.9895833333333334,
+     "precision_stem": 0.9362416107382551,
+     "notas_stem": 298
+    },
+    "guitar": {
+     "notas": 384,
+     "recall": 0.7447916666666666,
+     "precision_stem": 0.34609929078014184,
+     "notas_stem": 705
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.5833333333333334,
+     "precision_stem": 0.2259825327510917,
+     "notas_stem": 916
+    },
+    "vocals": {
+     "notas": 123,
+     "recall": 0.8943089430894309
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.7180746561886051,
+   "precision": 0.6318063958513397,
+   "recall": 0.8316268486916951,
+   "falsas": 426,
+   "faltantes": 148,
+   "notas": 1157,
+   "onset_ms_mediana": 4.4711151197489585,
+   "duracion_ms_mediana": 44.62727508392916,
+   "por_instrumento": {
+    "bass": {
+     "notas": 288,
+     "recall": 0.9131944444444444,
+     "precision_stem": 0.9257950530035336,
+     "notas_stem": 283
+    },
+    "guitar": {
+     "notas": 384,
+     "recall": 0.7682291666666666,
+     "precision_stem": 0.7158273381294964,
+     "notas_stem": 278
+    },
+    "other": {
+     "notas": 84,
+     "recall": 0.9166666666666666,
+     "precision_stem": 0.45302013422818793,
+     "notas_stem": 596
+    },
+    "vocals": {
+     "notas": 123,
+     "recall": 0.7804878048780488
+    }
+   }
+  },
+  "destruidas_por_propio": 79,
+  "recuperadas_por_propio": 80,
+  "referencia": 879
+ },
+ "gm/cancion_00": {
+  "bp": {
+   "f1": 0.6258503401360545,
+   "precision": 0.5401174168297456,
+   "recall": 0.7439353099730458,
+   "falsas": 235,
+   "faltantes": 95,
+   "notas": 511,
+   "onset_ms_mediana": 8.891381714017044,
+   "duracion_ms_mediana": 60.689342403625446,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 0.975
+    },
+    "guitar": {
+     "notas": 200,
+     "recall": 0.745,
+     "precision_stem": 0.28378378378378377,
+     "notas_stem": 74
+    },
+    "other": {
+     "notas": 16,
+     "recall": 0.5625,
+     "precision_stem": 0.6920980926430518,
+     "notas_stem": 367
+    },
+    "piano": {
+     "notas": 80,
+     "recall": 0.8875
+    },
+    "vocals": {
+     "notas": 35,
+     "recall": 0.22857142857142856,
+     "precision_stem": 0.014285714285714285,
+     "notas_stem": 70
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.768595041322314,
+   "precision": 0.7859154929577464,
+   "recall": 0.7520215633423181,
+   "falsas": 76,
+   "faltantes": 92,
+   "notas": 355,
+   "onset_ms_mediana": 7.775362759616655,
+   "duracion_ms_mediana": 61.69999999999965,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 0.975
+    },
+    "guitar": {
+     "notas": 200,
+     "recall": 0.805,
+     "precision_stem": 0.8333333333333334,
+     "notas_stem": 6
+    },
+    "other": {
+     "notas": 16,
+     "recall": 0.25,
+     "precision_stem": 0.7942028985507247,
+     "notas_stem": 345
+    },
+    "piano": {
+     "notas": 80,
+     "recall": 0.775
+    },
+    "vocals": {
+     "notas": 35,
+     "recall": 0.37142857142857144,
+     "precision_stem": 0.0,
+     "notas_stem": 4
+    }
+   }
+  },
+  "destruidas_por_propio": 34,
+  "recuperadas_por_propio": 37,
+  "referencia": 371
+ },
+ "gm/cancion_01": {
+  "bp": {
+   "f1": 0.648764769065521,
+   "precision": 0.5956607495069034,
+   "recall": 0.7122641509433962,
+   "falsas": 205,
+   "faltantes": 122,
+   "notas": 507,
+   "onset_ms_mediana": 10.058728855081078,
+   "duracion_ms_mediana": 77.92696382035346,
+   "por_instrumento": {
+    "bass": {
+     "notas": 80,
+     "recall": 0.9375,
+     "precision_stem": 0.4375,
+     "notas_stem": 48
+    },
+    "guitar": {
+     "notas": 200,
+     "recall": 0.58,
+     "precision_stem": 0.5853658536585366,
+     "notas_stem": 82
+    },
+    "other": {
+     "notas": 64,
+     "recall": 0.8125,
+     "precision_stem": 0.6180371352785146,
+     "notas_stem": 377
+    },
+    "piano": {
+     "notas": 80,
+     "recall": 0.7375
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.6683608640406606,
+   "precision": 0.7245179063360881,
+   "recall": 0.6202830188679245,
+   "falsas": 100,
+   "faltantes": 161,
+   "notas": 363,
+   "onset_ms_mediana": 6.7434340688059535,
+   "duracion_ms_mediana": 239.7074626865674,
+   "por_instrumento": {
+    "bass": {
+     "notas": 80,
+     "recall": 0.4375,
+     "precision_stem": 1.0,
+     "notas_stem": 16
+    },
+    "guitar": {
+     "notas": 200,
+     "recall": 0.57,
+     "precision_stem": 0.9333333333333333,
+     "notas_stem": 15
+    },
+    "other": {
+     "notas": 64,
+     "recall": 0.84375,
+     "precision_stem": 0.7018072289156626,
+     "notas_stem": 332
+    },
+    "piano": {
+     "notas": 80,
+     "recall": 0.75
+    }
+   }
+  },
+  "destruidas_por_propio": 81,
+  "recuperadas_por_propio": 42,
+  "referencia": 424
+ },
+ "gm/cancion_02": {
+  "bp": {
+   "f1": 0.5101214574898786,
+   "precision": 0.3795180722891566,
+   "recall": 0.7777777777777778,
+   "falsas": 309,
+   "faltantes": 54,
+   "notas": 498,
+   "onset_ms_mediana": 9.240086759340294,
+   "duracion_ms_mediana": 120.69172579273868,
+   "por_instrumento": {
+    "bass": {
+     "notas": 80,
+     "recall": 0.95
+    },
+    "guitar": {
+     "notas": 80,
+     "recall": 0.7625,
+     "precision_stem": 0.6042780748663101,
+     "notas_stem": 187
+    },
+    "other": {
+     "notas": 49,
+     "recall": 0.5918367346938775,
+     "precision_stem": 0.25555555555555554,
+     "notas_stem": 270
+    },
+    "vocals": {
+     "notas": 34,
+     "recall": 0.6764705882352942,
+     "precision_stem": 0.17073170731707318,
+     "notas_stem": 41
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.6129541864139021,
+   "precision": 0.49743589743589745,
+   "recall": 0.7983539094650206,
+   "falsas": 196,
+   "faltantes": 49,
+   "notas": 390,
+   "onset_ms_mediana": 6.463598920569996,
+   "duracion_ms_mediana": 105.00869565217474,
+   "por_instrumento": {
+    "bass": {
+     "notas": 80,
+     "recall": 0.9125
+    },
+    "guitar": {
+     "notas": 80,
+     "recall": 0.7375,
+     "precision_stem": 0.6708074534161491,
+     "notas_stem": 161
+    },
+    "other": {
+     "notas": 49,
+     "recall": 0.7755102040816326,
+     "precision_stem": 0.3696682464454976,
+     "notas_stem": 211
+    },
+    "vocals": {
+     "notas": 34,
+     "recall": 0.7058823529411765,
+     "precision_stem": 0.4444444444444444,
+     "notas_stem": 18
+    }
+   }
+  },
+  "destruidas_por_propio": 17,
+  "recuperadas_por_propio": 22,
+  "referencia": 243
+ },
+ "gm/cancion_03": {
+  "bp": {
+   "f1": 0.515185601799775,
+   "precision": 0.4186471663619744,
+   "recall": 0.6695906432748538,
+   "falsas": 318,
+   "faltantes": 113,
+   "notas": 547,
+   "onset_ms_mediana": 11.175949466568413,
+   "duracion_ms_mediana": 79.43934240362881,
+   "por_instrumento": {
+    "bass": {
+     "notas": 80,
+     "recall": 0.925,
+     "precision_stem": 0.8131868131868132,
+     "notas_stem": 91
+    },
+    "guitar": {
+     "notas": 200,
+     "recall": 0.53,
+     "precision_stem": 0.6813186813186813,
+     "notas_stem": 182
+    },
+    "other": {
+     "notas": 62,
+     "recall": 0.7903225806451613,
+     "precision_stem": 0.11313868613138686,
+     "notas_stem": 274
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.6937394247038917,
+   "precision": 0.8232931726907631,
+   "recall": 0.5994152046783626,
+   "falsas": 44,
+   "faltantes": 137,
+   "notas": 249,
+   "onset_ms_mediana": 8.533069524876424,
+   "duracion_ms_mediana": 78.56663508457684,
+   "por_instrumento": {
+    "bass": {
+     "notas": 80,
+     "recall": 0.9375,
+     "precision_stem": 0.9615384615384616,
+     "notas_stem": 78
+    },
+    "guitar": {
+     "notas": 200,
+     "recall": 0.405,
+     "precision_stem": 0.875,
+     "notas_stem": 80
+    },
+    "other": {
+     "notas": 62,
+     "recall": 0.7903225806451613,
+     "precision_stem": 0.6593406593406593,
+     "notas_stem": 91
+    }
+   }
+  },
+  "destruidas_por_propio": 58,
+  "recuperadas_por_propio": 34,
+  "referencia": 342
+ },
+ "gm/cancion_04": {
+  "bp": {
+   "f1": 0.6939443535188217,
+   "precision": 0.6217008797653959,
+   "recall": 0.7851851851851852,
+   "falsas": 129,
+   "faltantes": 58,
+   "notas": 341,
+   "onset_ms_mediana": 19.678020971840127,
+   "duracion_ms_mediana": 79.02239920358411,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 0.9,
+     "precision_stem": 0.5,
+     "notas_stem": 54
+    },
+    "guitar": {
+     "notas": 200,
+     "recall": 0.87
+    },
+    "other": {
+     "notas": 30,
+     "recall": 0.06666666666666667,
+     "precision_stem": 0.6445993031358885,
+     "notas_stem": 287
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.8588007736943907,
+   "precision": 0.8987854251012146,
+   "recall": 0.8222222222222222,
+   "falsas": 25,
+   "faltantes": 48,
+   "notas": 247,
+   "onset_ms_mediana": 15.478188007875815,
+   "duracion_ms_mediana": 83.53780487804929,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 0.9,
+     "precision_stem": 0.8275862068965517,
+     "notas_stem": 29
+    },
+    "guitar": {
+     "notas": 200,
+     "recall": 0.925
+    },
+    "other": {
+     "notas": 30,
+     "recall": 0.03333333333333333,
+     "precision_stem": 0.908256880733945,
+     "notas_stem": 218
+    }
+   }
+  },
+  "destruidas_por_propio": 14,
+  "recuperadas_por_propio": 24,
+  "referencia": 270
+ },
+ "gm/cancion_05": {
+  "bp": {
+   "f1": 0.360655737704918,
+   "precision": 0.24765478424015008,
+   "recall": 0.6633165829145728,
+   "falsas": 401,
+   "faltantes": 67,
+   "notas": 533,
+   "onset_ms_mediana": 11.58990411718285,
+   "duracion_ms_mediana": 242.86717518385626,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 0.975,
+     "precision_stem": 0.6078431372549019,
+     "notas_stem": 51
+    },
+    "guitar": {
+     "notas": 80,
+     "recall": 0.6875,
+     "precision_stem": 0.34959349593495936,
+     "notas_stem": 246
+    },
+    "other": {
+     "notas": 46,
+     "recall": 0.5217391304347826,
+     "precision_stem": 0.07,
+     "notas_stem": 200
+    },
+    "vocals": {
+     "notas": 33,
+     "recall": 0.42424242424242425,
+     "precision_stem": 0.027777777777777776,
+     "notas_stem": 36
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.6000000000000001,
+   "precision": 0.612565445026178,
+   "recall": 0.5879396984924623,
+   "falsas": 74,
+   "faltantes": 82,
+   "notas": 191,
+   "onset_ms_mediana": 7.015384615384868,
+   "duracion_ms_mediana": 142.261538461538,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 0.975,
+     "precision_stem": 0.967741935483871,
+     "notas_stem": 31
+    },
+    "guitar": {
+     "notas": 80,
+     "recall": 0.5375,
+     "precision_stem": 0.6363636363636364,
+     "notas_stem": 99
+    },
+    "other": {
+     "notas": 46,
+     "recall": 0.5217391304347826,
+     "precision_stem": 0.39344262295081966,
+     "notas_stem": 61
+    },
+    "vocals": {
+     "notas": 33,
+     "recall": 0.3333333333333333
+    }
+   }
+  },
+  "destruidas_por_propio": 29,
+  "recuperadas_por_propio": 14,
+  "referencia": 199
+ },
+ "gm/cancion_06": {
+  "bp": {
+   "f1": 0.5633802816901409,
+   "precision": 0.4069767441860465,
+   "recall": 0.9150326797385621,
+   "falsas": 204,
+   "faltantes": 13,
+   "notas": 344,
+   "onset_ms_mediana": 7.93538262816762,
+   "duracion_ms_mediana": 62.81530080926068,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 1.0
+    },
+    "guitar": {
+     "notas": 80,
+     "recall": 0.875,
+     "precision_stem": 0.5285714285714286,
+     "notas_stem": 140
+    },
+    "other": {
+     "notas": 33,
+     "recall": 0.9090909090909091,
+     "precision_stem": 0.3235294117647059,
+     "notas_stem": 204
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.6701846965699209,
+   "precision": 0.5619469026548672,
+   "recall": 0.8300653594771242,
+   "falsas": 99,
+   "faltantes": 26,
+   "notas": 226,
+   "onset_ms_mediana": 4.930784567332314,
+   "duracion_ms_mediana": 55.99447933651547,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 1.0
+    },
+    "guitar": {
+     "notas": 80,
+     "recall": 0.6875,
+     "precision_stem": 0.6373626373626373,
+     "notas_stem": 91
+    },
+    "other": {
+     "notas": 33,
+     "recall": 0.9696969696969697,
+     "precision_stem": 0.5111111111111111,
+     "notas_stem": 135
+    }
+   }
+  },
+  "destruidas_por_propio": 20,
+  "recuperadas_por_propio": 7,
+  "referencia": 153
+ },
+ "gm/cancion_07": {
+  "bp": {
+   "f1": 0.5429718875502009,
+   "precision": 0.41370869033047736,
+   "recall": 0.7897196261682243,
+   "falsas": 479,
+   "faltantes": 90,
+   "notas": 817,
+   "onset_ms_mediana": 15.584419744671951,
+   "duracion_ms_mediana": 204.45351473922966,
+   "por_instrumento": {
+    "bass": {
+     "notas": 80,
+     "recall": 0.975,
+     "precision_stem": 0.55,
+     "notas_stem": 80
+    },
+    "guitar": {
+     "notas": 200,
+     "recall": 0.715
+    },
+    "other": {
+     "notas": 30,
+     "recall": 0.9,
+     "precision_stem": 0.5023696682464455,
+     "notas_stem": 422
+    },
+    "piano": {
+     "notas": 80,
+     "recall": 0.8375,
+     "precision_stem": 0.2932330827067669,
+     "notas_stem": 266
+    },
+    "vocals": {
+     "notas": 38,
+     "recall": 0.6052631578947368,
+     "precision_stem": 0.08163265306122448,
+     "notas_stem": 49
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.7152173913043479,
+   "precision": 0.6686991869918699,
+   "recall": 0.7686915887850467,
+   "falsas": 163,
+   "faltantes": 99,
+   "notas": 492,
+   "onset_ms_mediana": 9.698957038764888,
+   "duracion_ms_mediana": 241.83616461291456,
+   "por_instrumento": {
+    "bass": {
+     "notas": 80,
+     "recall": 0.9375,
+     "precision_stem": 1.0,
+     "notas_stem": 29
+    },
+    "guitar": {
+     "notas": 200,
+     "recall": 0.665
+    },
+    "other": {
+     "notas": 30,
+     "recall": 1.0,
+     "precision_stem": 0.7950819672131147,
+     "notas_stem": 244
+    },
+    "piano": {
+     "notas": 80,
+     "recall": 0.9,
+     "precision_stem": 0.48095238095238096,
+     "notas_stem": 210
+    },
+    "vocals": {
+     "notas": 38,
+     "recall": 0.5,
+     "precision_stem": 0.5555555555555556,
+     "notas_stem": 9
+    }
+   }
+  },
+  "destruidas_por_propio": 51,
+  "recuperadas_por_propio": 42,
+  "referencia": 428
+ },
+ "gm/cancion_08": {
+  "bp": {
+   "f1": 0.5991440798858774,
+   "precision": 0.4772727272727273,
+   "recall": 0.8045977011494253,
+   "falsas": 230,
+   "faltantes": 51,
+   "notas": 440,
+   "onset_ms_mediana": 14.029931972789456,
+   "duracion_ms_mediana": 70.52217861144351,
+   "por_instrumento": {
+    "bass": {
+     "notas": 80,
+     "recall": 0.9625,
+     "precision_stem": 0.7297297297297297,
+     "notas_stem": 74
+    },
+    "other": {
+     "notas": 61,
+     "recall": 0.6557377049180327,
+     "precision_stem": 0.4161490683229814,
+     "notas_stem": 322
+    },
+    "piano": {
+     "notas": 120,
+     "recall": 0.775
+    },
+    "guitar": {
+     "precision_stem": 0.5,
+     "notas_stem": 44
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.7923809523809524,
+   "precision": 0.7878787878787878,
+   "recall": 0.7969348659003831,
+   "falsas": 56,
+   "faltantes": 53,
+   "notas": 264,
+   "onset_ms_mediana": 6.451738954552866,
+   "duracion_ms_mediana": 55.56480653608165,
+   "por_instrumento": {
+    "bass": {
+     "notas": 80,
+     "recall": 0.8625,
+     "precision_stem": 0.9565217391304348,
+     "notas_stem": 46
+    },
+    "other": {
+     "notas": 61,
+     "recall": 0.6885245901639344,
+     "precision_stem": 0.7427184466019418,
+     "notas_stem": 206
+    },
+    "piano": {
+     "notas": 120,
+     "recall": 0.8083333333333333
+    },
+    "guitar": {
+     "precision_stem": 0.9166666666666666,
+     "notas_stem": 12
+    }
+   }
+  },
+  "destruidas_por_propio": 23,
+  "recuperadas_por_propio": 21,
+  "referencia": 261
+ },
+ "gm/cancion_09": {
+  "bp": {
+   "f1": 0.5437616387337056,
+   "precision": 0.3967391304347826,
+   "recall": 0.863905325443787,
+   "falsas": 222,
+   "faltantes": 23,
+   "notas": 368,
+   "onset_ms_mediana": 7.756155942166387,
+   "duracion_ms_mediana": 106.64454399645999,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 0.9,
+     "precision_stem": 0.85,
+     "notas_stem": 40
+    },
+    "other": {
+     "notas": 15,
+     "recall": 0.9333333333333333,
+     "precision_stem": 0.49019607843137253,
+     "notas_stem": 153
+    },
+    "piano": {
+     "notas": 80,
+     "recall": 0.875,
+     "precision_stem": 0.17985611510791366,
+     "notas_stem": 139
+    },
+    "vocals": {
+     "notas": 34,
+     "recall": 0.7647058823529411,
+     "precision_stem": 0.3333333333333333,
+     "notas_stem": 36
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.71313672922252,
+   "precision": 0.6519607843137255,
+   "recall": 0.7869822485207101,
+   "falsas": 71,
+   "faltantes": 36,
+   "notas": 204,
+   "onset_ms_mediana": 5.505862485226665,
+   "duracion_ms_mediana": 75.01768340703663,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 0.95,
+     "precision_stem": 1.0,
+     "notas_stem": 40
+    },
+    "other": {
+     "notas": 15,
+     "recall": 0.9333333333333333,
+     "precision_stem": 0.5833333333333334,
+     "notas_stem": 96
+    },
+    "piano": {
+     "notas": 80,
+     "recall": 0.65,
+     "precision_stem": 0.525,
+     "notas_stem": 40
+    },
+    "vocals": {
+     "notas": 34,
+     "recall": 0.8529411764705882,
+     "precision_stem": 0.5714285714285714,
+     "notas_stem": 28
+    }
+   }
+  },
+  "destruidas_por_propio": 25,
+  "recuperadas_por_propio": 12,
+  "referencia": 169
+ },
+ "gm/cancion_10": {
+  "bp": {
+   "f1": 0.5774647887323944,
+   "precision": 0.4617117117117117,
+   "recall": 0.7706766917293233,
+   "falsas": 239,
+   "faltantes": 61,
+   "notas": 444,
+   "onset_ms_mediana": 7.050782516445864,
+   "duracion_ms_mediana": 78.91557803488158,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 0.975
+    },
+    "guitar": {
+     "notas": 80,
+     "recall": 0.8375,
+     "precision_stem": 0.7602739726027398,
+     "notas_stem": 146
+    },
+    "other": {
+     "notas": 66,
+     "recall": 0.45454545454545453,
+     "precision_stem": 0.31543624161073824,
+     "notas_stem": 298
+    },
+    "piano": {
+     "notas": 80,
+     "recall": 0.8625
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.6825127334465194,
+   "precision": 0.6222910216718266,
+   "recall": 0.7556390977443609,
+   "falsas": 122,
+   "faltantes": 65,
+   "notas": 323,
+   "onset_ms_mediana": 6.304379764902723,
+   "duracion_ms_mediana": 87.7,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 0.925
+    },
+    "guitar": {
+     "notas": 80,
+     "recall": 0.8125,
+     "precision_stem": 0.8514851485148515,
+     "notas_stem": 101
+    },
+    "other": {
+     "notas": 66,
+     "recall": 0.6515151515151515,
+     "precision_stem": 0.5180180180180181,
+     "notas_stem": 222
+    },
+    "piano": {
+     "notas": 80,
+     "recall": 0.7
+    }
+   }
+  },
+  "destruidas_por_propio": 28,
+  "recuperadas_por_propio": 24,
+  "referencia": 266
+ },
+ "gm/cancion_11": {
+  "bp": {
+   "f1": 0.7162977867203218,
+   "precision": 0.5836065573770491,
+   "recall": 0.9270833333333334,
+   "falsas": 127,
+   "faltantes": 14,
+   "notas": 305,
+   "onset_ms_mediana": 9.181749004759432,
+   "duracion_ms_mediana": 40.86883876357561,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 1.0
+    },
+    "other": {
+     "notas": 32,
+     "recall": 0.90625,
+     "precision_stem": 0.6307692307692307,
+     "notas_stem": 260
+    },
+    "piano": {
+     "notas": 120,
+     "recall": 0.9083333333333333
+    },
+    "guitar": {
+     "precision_stem": 0.3111111111111111,
+     "notas_stem": 45
+    }
+   }
+  },
+  "propio": {
+   "f1": 0.7792207792207793,
+   "precision": 0.6666666666666666,
+   "recall": 0.9375,
+   "falsas": 90,
+   "faltantes": 12,
+   "notas": 270,
+   "onset_ms_mediana": 4.893666283063425,
+   "duracion_ms_mediana": 29.28947368421042,
+   "por_instrumento": {
+    "bass": {
+     "notas": 40,
+     "recall": 0.925
+    },
+    "other": {
+     "notas": 32,
+     "recall": 0.875,
+     "precision_stem": 0.6814516129032258,
+     "notas_stem": 248
+    },
+    "piano": {
+     "notas": 120,
+     "recall": 0.9583333333333334
+    },
+    "guitar": {
+     "precision_stem": 0.5,
+     "notas_stem": 22
+    }
+   }
+  },
+  "destruidas_por_propio": 8,
+  "recuperadas_por_propio": 10,
+  "referencia": 192
+ }
+}
