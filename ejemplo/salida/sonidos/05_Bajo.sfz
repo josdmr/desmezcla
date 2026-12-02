@@ -1,0 +1,10 @@
+// Bajo - sonidos sacados del stem por Desmezcla
+<control>
+default_path=05_Bajo/
+
+<group> ampeg_release=0.18
+<region> sample=C2.wav lokey=0 hikey=38 pitch_keycenter=36 tune=-17 loop_mode=loop_continuous loop_start=23418 loop_end=32180
+<region> sample=F2.wav lokey=39 hikey=42 pitch_keycenter=41 tune=-5 loop_mode=loop_continuous loop_start=38876 loop_end=47232
+<region> sample=G2.wav lokey=43 hikey=44 pitch_keycenter=43 tune=-7
+<region> sample=A2.wav lokey=45 hikey=49 pitch_keycenter=45 tune=-8 loop_mode=loop_continuous loop_start=94432 loop_end=103252
+<region> sample=F3.wav lokey=50 hikey=127 pitch_keycenter=53 tune=50 loop_mode=loop_continuous loop_start=13732 loop_end=22342

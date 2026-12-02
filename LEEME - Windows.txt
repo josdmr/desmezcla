@@ -1,0 +1,33 @@
+DESMEZCLA PARA WINDOWS 10 / 11
+==============================
+
+INSTALAR (una sola vez)
+  1. Descomprime el .zip (clic derecho > Extraer todo...).
+  2. Abre la carpeta y haz doble clic en  Desmezcla.exe
+     - Si Windows dice "Windows protegió tu PC": pulsa "Más información" y luego
+       "Ejecutar de todas formas". Sale porque el programa no está firmado con un
+       certificado de pago, no porque tenga nada malo.
+  3. Se abre una ventana con una barra de progreso. Tarda 10-20 minutos la primera vez
+     (descarga unos 3 GB: Python, PyTorch y el modelo de separación). No hace falta
+     tocar nada. Al terminar se abre Desmezcla en tu navegador.
+
+USAR
+  Doble clic en el icono "Desmezcla" del escritorio (o búscalo en el menú Inicio).
+  La app se abre en tu navegador. Para cerrarla, pulsa "Salir" arriba a la derecha
+  (si solo cierras la pestaña, se cierra sola a los 20 minutos).
+
+DÓNDE QUEDA TODO
+  Programa:          %LOCALAPPDATA%\Desmezcla
+  Tus canciones:     Música\Desmezcla
+  Registro (errores): %LOCALAPPDATA%\Desmezcla\desmezcla.log  e  instalacion.log
+
+ACTUALIZAR
+  Descomprime la versión nueva y haz doble clic en su Desmezcla.exe: detecta que es
+  nueva y la instala encima. Tus canciones no se tocan.
+
+TARJETA GRÁFICA
+  Si tienes una NVIDIA, el instalador la detecta y usa la versión con aceleración
+  (la separación es varias veces más rápida). Sin NVIDIA funciona igual, más lento.
+
+DESINSTALAR
+  Borra la carpeta %LOCALAPPDATA%\Desmezcla y los accesos directos "Desmezcla".

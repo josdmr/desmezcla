@@ -1,0 +1,54 @@
+{
+ "secciones": [
+  {
+   "nombre": "Drop",
+   "tipo": "Drop",
+   "letra": "A",
+   "color": "#F5A524",
+   "inicio": 0.038,
+   "fin": 9.641,
+   "compas_inicio": 1,
+   "compas_fin": 4,
+   "energia": 0.903,
+   "suenan": [
+    "bass",
+    "drums",
+    "other",
+    "piano"
+   ]
+  },
+  {
+   "nombre": "Coro",
+   "tipo": "Coro",
+   "letra": "B",
+   "color": "#F05D7A",
+   "inicio": 9.641,
+   "fin": 20.2,
+   "compas_inicio": 5,
+   "compas_fin": 9,
+   "energia": 0.473,
+   "suenan": [
+    "bass",
+    "drums",
+    "other",
+    "piano",
+    "vocals"
+   ]
+  }
+ ],
+ "compases": [
+  0.0375,
+  2.4385,
+  4.8395,
+  7.2405,
+  9.6415,
+  12.0425,
+  14.4435,
+  16.8444,
+  19.2454,
+  20.2
+ ],
+ "duracion_compas": 2.40099,
+ "tempo": 99.959,
+ "automatico": true
+}

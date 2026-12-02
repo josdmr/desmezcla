@@ -1,0 +1,504 @@
+{
+ "origen": "correccion.json",
+ "pistas": [
+  {
+   "pista": 0,
+   "nombre": "Voz",
+   "stem": "vocals",
+   "bateria": false,
+   "carpeta": "01_Voz",
+   "muestras": [
+    {
+     "archivo": "01_Voz/C4.wav",
+     "raiz": 60,
+     "cents": 3,
+     "lo": 0,
+     "hi": 61,
+     "bucle": null,
+     "limpia": true
+    },
+    {
+     "archivo": "01_Voz/D4.wav",
+     "raiz": 62,
+     "cents": 2,
+     "lo": 62,
+     "hi": 63,
+     "bucle": [
+      45030,
+      53887
+     ],
+     "limpia": true
+    },
+    {
+     "archivo": "01_Voz/E4.wav",
+     "raiz": 64,
+     "cents": 2,
+     "lo": 64,
+     "hi": 65,
+     "bucle": [
+      26308,
+      35153
+     ],
+     "limpia": true
+    },
+    {
+     "archivo": "01_Voz/G4.wav",
+     "raiz": 67,
+     "cents": 1,
+     "lo": 66,
+     "hi": 127,
+     "bucle": [
+      25915,
+      34705
+     ],
+     "limpia": true
+    }
+   ],
+   "sf2": "01_Voz.sf2",
+   "sfz": "01_Voz.sfz",
+   "secciones": {}
+  },
+  {
+   "pista": 1,
+   "nombre": "Acordes",
+   "stem": "other",
+   "bateria": false,
+   "carpeta": "02_Acordes",
+   "muestras": [
+    {
+     "archivo": "02_Acordes/A4.wav",
+     "raiz": 69,
+     "cents": 50,
+     "lo": 0,
+     "hi": 70,
+     "bucle": [
+      57152,
+      65973
+     ],
+     "limpia": false
+    },
+    {
+     "archivo": "02_Acordes/C5.wav",
+     "raiz": 72,
+     "cents": 16,
+     "lo": 71,
+     "hi": 73,
+     "bucle": [
+      57243,
+      66099
+     ],
+     "limpia": false
+    },
+    {
+     "archivo": "02_Acordes/D5.wav",
+     "raiz": 74,
+     "cents": -50,
+     "lo": 74,
+     "hi": 75,
+     "bucle": [
+      53587,
+      62354
+     ],
+     "limpia": false
+    },
+    {
+     "archivo": "02_Acordes/E5.wav",
+     "raiz": 76,
+     "cents": -50,
+     "lo": 76,
+     "hi": 77,
+     "bucle": [
+      56315,
+      65153
+     ],
+     "limpia": false
+    },
+    {
+     "archivo": "02_Acordes/G5.wav",
+     "raiz": 79,
+     "cents": -50,
+     "lo": 78,
+     "hi": 80,
+     "bucle": [
+      42226,
+      51055
+     ],
+     "limpia": false
+    },
+    {
+     "archivo": "02_Acordes/A5.wav",
+     "raiz": 81,
+     "cents": -50,
+     "lo": 81,
+     "hi": 82,
+     "bucle": [
+      27338,
+      36173
+     ],
+     "limpia": false
+    },
+    {
+     "archivo": "02_Acordes/B5.wav",
+     "raiz": 83,
+     "cents": -50,
+     "lo": 83,
+     "hi": 127,
+     "bucle": [
+      40136,
+      48972
+     ],
+     "limpia": false
+    }
+   ],
+   "sf2": "02_Acordes.sf2",
+   "sfz": "02_Acordes.sfz",
+   "secciones": {
+    "0": {
+     "muestras": [
+      {
+       "archivo": "02_Acordes/s01_A4.wav",
+       "raiz": 69,
+       "cents": 50,
+       "lo": 0,
+       "hi": 71,
+       "bucle": [
+        57152,
+        65973
+       ],
+       "limpia": false
+      },
+      {
+       "archivo": "02_Acordes/s01_D5.wav",
+       "raiz": 74,
+       "cents": -50,
+       "lo": 72,
+       "hi": 75,
+       "bucle": [
+        48070,
+        56810
+       ],
+       "limpia": false
+      },
+      {
+       "archivo": "02_Acordes/s01_E5.wav",
+       "raiz": 76,
+       "cents": -50,
+       "lo": 76,
+       "hi": 78,
+       "bucle": [
+        58378,
+        67236
+       ],
+       "limpia": false
+      },
+      {
+       "archivo": "02_Acordes/s01_A5.wav",
+       "raiz": 81,
+       "cents": -50,
+       "lo": 79,
+       "hi": 127,
+       "bucle": [
+        27338,
+        36173
+       ],
+       "limpia": false
+      }
+     ],
+     "inicio": 0.038,
+     "fin": 9.641,
+     "nombre": "Drop",
+     "parecido": [
+      0.709,
+      0.725
+     ]
+    },
+    "1": {
+     "muestras": [
+      {
+       "archivo": "02_Acordes/s02_C5.wav",
+       "raiz": 72,
+       "cents": -50,
+       "lo": 0,
+       "hi": 73,
+       "bucle": [
+        55378,
+        64266
+       ],
+       "limpia": false
+      },
+      {
+       "archivo": "02_Acordes/s02_D5.wav",
+       "raiz": 74,
+       "cents": -50,
+       "lo": 74,
+       "hi": 76,
+       "bucle": [
+        53587,
+        62354
+       ],
+       "limpia": false
+      },
+      {
+       "archivo": "02_Acordes/s02_G5.wav",
+       "raiz": 79,
+       "cents": -50,
+       "lo": 77,
+       "hi": 81,
+       "bucle": [
+        42226,
+        51055
+       ],
+       "limpia": false
+      },
+      {
+       "archivo": "02_Acordes/s02_B5.wav",
+       "raiz": 83,
+       "cents": -50,
+       "lo": 82,
+       "hi": 127,
+       "bucle": [
+        40136,
+        48972
+       ],
+       "limpia": false
+      }
+     ],
+     "inicio": 9.641,
+     "fin": 20.2,
+     "nombre": "Coro",
+     "parecido": [
+      0.6,
+      0.641
+     ]
+    }
+   }
+  },
+  {
+   "pista": 2,
+   "nombre": "Arpegio / rítmica",
+   "stem": "guitar",
+   "bateria": false,
+   "carpeta": "03_Arpegio__rítmica",
+   "muestras": [
+    {
+     "archivo": "03_Arpegio__rítmica/A5.wav",
+     "raiz": 81,
+     "cents": -50,
+     "lo": 0,
+     "hi": 127,
+     "bucle": [
+      42471,
+      51299
+     ],
+     "limpia": false
+    }
+   ],
+   "sf2": "03_Arpegio__rítmica.sf2",
+   "sfz": "03_Arpegio__rítmica.sfz",
+   "secciones": {}
+  },
+  {
+   "pista": 3,
+   "nombre": "Piano",
+   "stem": "piano",
+   "bateria": false,
+   "carpeta": "04_Piano",
+   "muestras": [
+    {
+     "archivo": "04_Piano/C3.wav",
+     "raiz": 48,
+     "cents": 32,
+     "lo": 0,
+     "hi": 50,
+     "bucle": [
+      15126,
+      23872
+     ],
+     "limpia": false
+    },
+    {
+     "archivo": "04_Piano/E3.wav",
+     "raiz": 52,
+     "cents": 50,
+     "lo": 51,
+     "hi": 53,
+     "bucle": [
+      14978,
+      23872
+     ],
+     "limpia": false
+    },
+    {
+     "archivo": "04_Piano/G3.wav",
+     "raiz": 55,
+     "cents": 42,
+     "lo": 54,
+     "hi": 56,
+     "bucle": null,
+     "limpia": false
+    },
+    {
+     "archivo": "04_Piano/A3.wav",
+     "raiz": 57,
+     "cents": 50,
+     "lo": 57,
+     "hi": 58,
+     "bucle": [
+      14617,
+      23411
+     ],
+     "limpia": false
+    },
+    {
+     "archivo": "04_Piano/B3.wav",
+     "raiz": 59,
+     "cents": 50,
+     "lo": 59,
+     "hi": 60,
+     "bucle": null,
+     "limpia": false
+    },
+    {
+     "archivo": "04_Piano/D4.wav",
+     "raiz": 62,
+     "cents": -50,
+     "lo": 61,
+     "hi": 63,
+     "bucle": null,
+     "limpia": false
+    },
+    {
+     "archivo": "04_Piano/E4.wav",
+     "raiz": 64,
+     "cents": -50,
+     "lo": 64,
+     "hi": 127,
+     "bucle": [
+      15038,
+      23858
+     ],
+     "limpia": false
+    }
+   ],
+   "sf2": "04_Piano.sf2",
+   "sfz": "04_Piano.sfz",
+   "secciones": {}
+  },
+  {
+   "pista": 4,
+   "nombre": "Bajo",
+   "stem": "bass",
+   "bateria": false,
+   "carpeta": "05_Bajo",
+   "muestras": [
+    {
+     "archivo": "05_Bajo/C2.wav",
+     "raiz": 36,
+     "cents": 17,
+     "lo": 0,
+     "hi": 38,
+     "bucle": [
+      23418,
+      32180
+     ],
+     "limpia": true
+    },
+    {
+     "archivo": "05_Bajo/F2.wav",
+     "raiz": 41,
+     "cents": 5,
+     "lo": 39,
+     "hi": 42,
+     "bucle": [
+      38876,
+      47232
+     ],
+     "limpia": false
+    },
+    {
+     "archivo": "05_Bajo/G2.wav",
+     "raiz": 43,
+     "cents": 7,
+     "lo": 43,
+     "hi": 44,
+     "bucle": null,
+     "limpia": true
+    },
+    {
+     "archivo": "05_Bajo/A2.wav",
+     "raiz": 45,
+     "cents": 8,
+     "lo": 45,
+     "hi": 49,
+     "bucle": [
+      94432,
+      103252
+     ],
+     "limpia": true
+    },
+    {
+     "archivo": "05_Bajo/F3.wav",
+     "raiz": 53,
+     "cents": -50,
+     "lo": 50,
+     "hi": 127,
+     "bucle": [
+      13732,
+      22342
+     ],
+     "limpia": true
+    }
+   ],
+   "sf2": "05_Bajo.sf2",
+   "sfz": "05_Bajo.sfz",
+   "secciones": {}
+  },
+  {
+   "pista": 5,
+   "nombre": "Batería",
+   "stem": "drums",
+   "bateria": true,
+   "carpeta": "06_Batería",
+   "muestras": [
+    {
+     "archivo": "06_Batería/bombo.wav",
+     "raiz": 36,
+     "cents": 0,
+     "lo": 36,
+     "hi": 36,
+     "bucle": null,
+     "pieza": "bombo"
+    },
+    {
+     "archivo": "06_Batería/caja.wav",
+     "raiz": 38,
+     "cents": 0,
+     "lo": 38,
+     "hi": 38,
+     "bucle": null,
+     "pieza": "caja"
+    },
+    {
+     "archivo": "06_Batería/hihat_cerrado.wav",
+     "raiz": 42,
+     "cents": 0,
+     "lo": 42,
+     "hi": 42,
+     "bucle": null,
+     "pieza": "hihat_cerrado"
+    },
+    {
+     "archivo": "06_Batería/tom_3.wav",
+     "raiz": 45,
+     "cents": 0,
+     "lo": 45,
+     "hi": 45,
+     "bucle": null,
+     "pieza": "tom_3"
+    }
+   ],
+   "sf2": "06_Batería.sf2",
+   "sfz": "06_Batería.sfz"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+fl20_base.flp.b64.txt (el .flp codificado en base64): proyecto guardado por FL Studio 20.8.4, tomado de los archivos de prueba del
+proyecto PyFLP (https://github.com/demberto/PyFLP), licencia GNU GPL v3.
+Desmezcla lo usa solo como referencia de los bloques que FL espera (datos del proyecto, pistas
+del Playlist y mezclador); los canales, patterns, notas y el arreglo se escriben de nuevo.

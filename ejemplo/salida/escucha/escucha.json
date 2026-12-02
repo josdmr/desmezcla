@@ -1,0 +1,84 @@
+{
+ "secciones": [
+  {
+   "nombre": "Drop",
+   "inicio": 0.038,
+   "fin": 9.641,
+   "parecido": 0.929,
+   "stems": {
+    "bass": {
+     "antes": 0.903,
+     "despues": 0.903
+    },
+    "other": {
+     "antes": 0.716,
+     "despues": 0.716
+    },
+    "piano": {
+     "antes": 0.973,
+     "despues": 0.973
+    },
+    "vocals": {
+     "antes": 0.721,
+     "despues": 0.721
+    }
+   }
+  },
+  {
+   "nombre": "Coro",
+   "inicio": 9.641,
+   "fin": 20.2,
+   "parecido": 0.941,
+   "stems": {
+    "bass": {
+     "antes": 0.906,
+     "despues": 0.906
+    },
+    "other": {
+     "antes": 0.705,
+     "despues": 0.705
+    },
+    "piano": {
+     "antes": 0.971,
+     "despues": 0.971
+    },
+    "vocals": {
+     "antes": 0.938,
+     "despues": 0.938
+    }
+   }
+  }
+ ],
+ "stems": {
+  "bass": {
+   "antes": 0.904,
+   "despues": 0.904,
+   "borradas": 0,
+   "añadidas": 0
+  },
+  "other": {
+   "antes": 0.71,
+   "despues": 0.71,
+   "borradas": 0,
+   "añadidas": 0
+  },
+  "piano": {
+   "antes": 0.972,
+   "despues": 0.972,
+   "borradas": 0,
+   "añadidas": 0
+  },
+  "vocals": {
+   "antes": 0.937,
+   "despues": 0.937,
+   "borradas": 0,
+   "añadidas": 0
+  }
+ },
+ "borradas": 0,
+ "añadidas": 0,
+ "velocidades": 170,
+ "sonidos_seccion": 2,
+ "parecido": 0.935,
+ "audio": "escucha/reconstruccion.wav"
+}

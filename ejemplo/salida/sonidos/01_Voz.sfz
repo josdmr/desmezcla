@@ -1,0 +1,9 @@
+// Voz - sonidos sacados del stem por Desmezcla
+<control>
+default_path=01_Voz/
+
+<group> ampeg_release=0.18
+<region> sample=C4.wav lokey=0 hikey=61 pitch_keycenter=60 tune=-3
+<region> sample=D4.wav lokey=62 hikey=63 pitch_keycenter=62 tune=-2 loop_mode=loop_continuous loop_start=45030 loop_end=53887
+<region> sample=E4.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-2 loop_mode=loop_continuous loop_start=26308 loop_end=35153
+<region> sample=G4.wav lokey=66 hikey=127 pitch_keycenter=67 tune=-1 loop_mode=loop_continuous loop_start=25915 loop_end=34705

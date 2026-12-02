@@ -1,0 +1,12 @@
+// Piano - sonidos sacados del stem por Desmezcla
+<control>
+default_path=04_Piano/
+
+<group> ampeg_release=0.18
+<region> sample=C3.wav lokey=0 hikey=50 pitch_keycenter=48 tune=-32 loop_mode=loop_continuous loop_start=15126 loop_end=23872
+<region> sample=E3.wav lokey=51 hikey=53 pitch_keycenter=52 tune=-50 loop_mode=loop_continuous loop_start=14978 loop_end=23872
+<region> sample=G3.wav lokey=54 hikey=56 pitch_keycenter=55 tune=-42
+<region> sample=A3.wav lokey=57 hikey=58 pitch_keycenter=57 tune=-50 loop_mode=loop_continuous loop_start=14617 loop_end=23411
+<region> sample=B3.wav lokey=59 hikey=60 pitch_keycenter=59 tune=-50
+<region> sample=D4.wav lokey=61 hikey=63 pitch_keycenter=62 tune=50
+<region> sample=E4.wav lokey=64 hikey=127 pitch_keycenter=64 tune=50 loop_mode=loop_continuous loop_start=15038 loop_end=23858

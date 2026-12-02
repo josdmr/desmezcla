@@ -1,0 +1,9 @@
+// Batería - sonidos sacados del stem por Desmezcla
+<control>
+default_path=06_Batería/
+
+<group> loop_mode=one_shot ampeg_release=1
+<region> sample=bombo.wav lokey=36 hikey=36 pitch_keycenter=36
+<region> sample=caja.wav lokey=38 hikey=38 pitch_keycenter=38
+<region> sample=hihat_cerrado.wav lokey=42 hikey=42 pitch_keycenter=42 group=1 off_by=1
+<region> sample=tom_3.wav lokey=45 hikey=45 pitch_keycenter=45

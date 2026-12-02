@@ -1,0 +1,6 @@
+// Arpegio / rítmica - sonidos sacados del stem por Desmezcla
+<control>
+default_path=03_Arpegio__rítmica/
+
+<group> ampeg_release=0.18
+<region> sample=A5.wav lokey=0 hikey=127 pitch_keycenter=81 tune=50 loop_mode=loop_continuous loop_start=42471 loop_end=51299
