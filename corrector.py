@@ -47,7 +47,8 @@ ESCALA_MENOR = [0, 2, 3, 5, 7, 8, 10, 11]  # natural + sensible (armónica)
 OPCIONES_POR_DEFECTO = {
     "limpieza": True, "fantasmas": True, "sin_sonido": True, "fugas": True, "faltantes": False,
     "semitonos": True, "octavas": False, "ritmo": True, "cuantizar": 0.0, "modelo": True, "duplicados": True,
-    "intensidad": "prudente", "reparto": True, "duraciones": True, "apagador": False, "articulaciones": True,  # agresiva puntúa más en el banco sintético, pero en canciones reales borra demasiada voz
+    "intensidad": "prudente", "reparto": True, "duraciones": True, "apagador": False,  # agresiva puntúa más en el banco sintético, pero en canciones reales borra demasiada voz
+    "articulaciones": False,  # 3.15: glide y vibrato van a la versión Expresiva (expresion.py); la corregida queda limpia
 }
 
 DESCRIPCION = {

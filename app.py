@@ -410,13 +410,14 @@ def api_proyecto(id_):
     if sj.exists():
         res["secciones"] = json.loads(sj.read_text())
     res["versiones"] = {}
-    for ver in ("autocorregido", "sonido"):
+    for ver in ("autocorregido", "sonido", "expresion"):
         vj = sal / f"{ver}.json"
         if vj.exists():
             try:
                 vd = json.loads(vj.read_text())
                 mid = Path(vd.get("midi", ""))
                 res["versiones"][ver] = {"pistas": vd["pistas"], "resumen": vd.get("resumen", {}), "segundos": vd.get("segundos"),
+                                         "aviso": vd.get("aviso"),
                                          "midi_url": f"/archivos/{id_}/salida/{ver}/{mid.name}" if mid.name else None}
             except (ValueError, KeyError):
                 pass
@@ -985,7 +986,7 @@ def api_exportar_fl(id_):
 # original: lo que transcribió (resumen) · corregido: la transcripción corregida, que el motor de autocorrección
 # NUNCA modifica · autocorregido / sonido: lo que propone el motor (notas exactas / sonido idéntico) · editado: tuyo
 ARCHIVOS_VERSION = {"original": "resumen.json", "corregido": "correccion.json", "autocorregido": "autocorregido.json",
-                    "sonido": "sonido.json", "editado": "edicion.json"}
+                    "sonido": "sonido.json", "editado": "edicion.json", "expresion": "expresion.json"}
 
 
 # --------------------------------------------------------------------------- espectrograma alineado al piano roll
@@ -1447,6 +1448,20 @@ def api_autocorregir(id_):
                                     autocorreccion.estadisticas(informe, objetivo))
         except Exception:
             pass
+    return api_proyecto(id_)
+
+
+@app.post("/api/expresion/<id_>")
+def api_expresion(id_):
+    """Motor de expresión (3.15): crea o rehace la versión «Expresiva» a partir de la corregida, que no cambia."""
+    carpeta = PROYECTOS / id_
+    sal = carpeta / "salida"
+    meta = leer_meta(carpeta) if carpeta.is_dir() else None
+    if not meta or not (sal / "correccion.json").exists():
+        abort(404)
+    import expresion
+    with cola:
+        expresion.crear(sal, meta["nombre"])
     return api_proyecto(id_)
 
 

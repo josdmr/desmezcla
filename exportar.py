@@ -103,9 +103,14 @@ def _pista_meta(mido, tempo, compas, tonalidad, secciones, nombre, desfase=0.0):
     return t
 
 
-def _volcar(track, eventos, tempo):
-    """eventos: [(segundos, mensaje)] -> tiempos delta en ticks (tempo constante)."""
-    eventos.sort(key=lambda x: (x[0], 0 if getattr(x[1], "type", "") == "note_off" else 1))
+def _volcar(track, eventos, tempo, bend_antes=False):
+    """eventos: [(segundos, mensaje)] -> tiempos delta en ticks (tempo constante). bend_antes (versión Expresiva):
+    en el mismo instante, el pitch bend va antes del note_on, así la nota ya empieza con su altura."""
+    if bend_antes:
+        orden = {"note_off": 0, "control_change": 1, "pitchwheel": 2}
+        eventos.sort(key=lambda x: (x[0], orden.get(getattr(x[1], "type", ""), 3)))
+    else:
+        eventos.sort(key=lambda x: (x[0], 0 if getattr(x[1], "type", "") == "note_off" else 1))
     ultimo = 0
     for seg, msg in eventos:
         tick = int(round(max(0.0, seg) * tempo / 60 * PPQ))
@@ -136,6 +141,17 @@ def _pista_notas(mido, p, canal, tempo, desfase=0.0):
             continue
         eventos.append((s, mido.Message("note_on", channel=canal, note=alt, velocity=max(1, min(127, v)))))
         eventos.append((e, mido.Message("note_off", channel=canal, note=alt, velocity=0)))
+    if p.get("expresion") and canal != 9:
+        # versión Expresiva (expresion.py): curva medida ya convertida a bends para su rango. Si no es ±2 se declara
+        # con el RPN 0 (CC101=0, CC100=0, CC6=semitonos, CC38=0) y se cierra (127/127) en el instante 0.
+        rango = int(p.get("rango_bend") or 2)
+        if rango != 2:
+            eventos[1:1] = [(0.0, mido.Message("control_change", channel=canal, control=cc, value=val))
+                            for cc, val in ((101, 0), (100, 0), (6, rango), (38, 0), (101, 127), (100, 127))]
+        for tb, valor in p.get("bends") or []:
+            eventos.append((float(tb) + desfase, mido.Message("pitchwheel", channel=canal, pitch=int(np.clip(valor, -8192, 8191)))))
+        _volcar(t, eventos, tempo, bend_antes=True)
+        return t
     import articulacion
     es_voz = p.get("papel") == "voz" or str(p.get("stem", "")).startswith("vocals")
     arts = articulacion.vigentes(p.get("articulaciones") or [], p["notas"]) if p.get("articulaciones") and not es_voz else []
@@ -257,7 +273,7 @@ def desfase_compas(secciones: list, tempo: float, compas=(4, 4)) -> float:
 def datos_proyecto(sal: Path, version: str = "corregido"):
     """(pistas, tempo, tonalidad, secciones, compás) de un proyecto."""
     archivo = {"editado": "edicion.json", "corregido": "correccion.json", "original": "resumen.json",
-               "autocorregido": "autocorregido.json", "sonido": "sonido.json"}.get(version, "correccion.json")
+               "autocorregido": "autocorregido.json", "sonido": "sonido.json", "expresion": "expresion.json"}.get(version, "correccion.json")
     if not (sal / archivo).exists():
         archivo = "correccion.json" if (sal / "correccion.json").exists() else "resumen.json"
     datos = json.loads((sal / archivo).read_text())
@@ -282,7 +298,7 @@ def datos_proyecto(sal: Path, version: str = "corregido"):
         try:
             import pretty_midi
             bends = {ins.name: [(b.time, b.pitch) for b in ins.pitch_bends] for ins in pretty_midi.PrettyMIDI(str(m)).instruments}
-            datos["pistas"] = [{**p, "bends": bends.get(p["nombre"], [])} for p in datos["pistas"]]
+            datos["pistas"] = [p if p.get("expresion") else {**p, "bends": bends.get(p["nombre"], [])} for p in datos["pistas"]]
         except Exception:
             pass
     return datos["pistas"], tempo, ton, secciones, compas, archivo

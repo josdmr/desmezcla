@@ -804,6 +804,13 @@ def convertir(entrada: Path, salida: Path, modelo: str = "htdemucs_6s", disposit
         velocidad_final(salida, objetivo)
     except Exception as e:  # noqa: BLE001 - el MIDI ya existe con la velocity de decisión
         print("No se pudo poner la velocity musical:", e)
+    if corregir_ia and (salida / "correccion.json").exists():
+        try:      # versión Expresiva (glide y vibrato medidos como pitch bend); la corregida no cambia
+            import expresion
+            avisar(0.998, "Midiendo glides y vibratos (versión Expresiva)...")
+            expresion.crear(salida, Path(entrada).stem)
+        except Exception as e:  # noqa: BLE001
+            print("No se pudo crear la versión Expresiva:", e)
     avisar(1.0, "Listo")
     return resumen
 

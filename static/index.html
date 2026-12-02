@@ -1129,6 +1129,7 @@ details.opts-avanzadas > summary { cursor: pointer; font-size: 12.5px; color: va
             <button type="button" id="ver-corr" aria-pressed="true" title="La transcripción corregida por la IA. La autocorrección nunca la modifica">Corregida</button>
             <button type="button" id="ver-auto" aria-pressed="false" hidden title="Autocorrección con objetivo «notas exactas»">Notas exactas</button>
             <button type="button" id="ver-son" aria-pressed="false" hidden title="Autocorrección con objetivo «sonido idéntico»">Sonido idéntico</button>
+            <button type="button" id="ver-exp" aria-pressed="false" hidden title="Glide y vibrato medidos en el stem, como pitch bend. Parte de la corregida, que no cambia">Expresiva</button>
             <button type="button" id="ver-edit" aria-pressed="false" hidden title="Tus cambios">Tu edición</button>
           </div>
         </div>
@@ -1136,6 +1137,7 @@ details.opts-avanzadas > summary { cursor: pointer; font-size: 12.5px; color: va
           <div class="motor-t"><b>Autocorrección IA</b><span>Toca el MIDI con los sonidos de cada stem, lo compara con el original y corrige. Crea una versión nueva; la corregida no cambia.</span></div>
           <button class="btn" type="button" id="motor-notas" title="Prioriza las notas: no cambia alturas ni inicios. Solo aplica un cambio si las pruebas con partitura demuestran que mejora (hoy ninguno lo ha demostrado, así que analiza y explica, pero deja las notas como están)">Notas exactas</button>
           <button class="btn primario" type="button" id="motor-sonido" title="Prioriza que suene igual que el stem: ajusta inicio, final y fuerza de cada nota (y el ataque y release de cada instrumento). Puede alejarse de las notas escritas">Sonido idéntico</button>
+          <button class="btn" type="button" id="motor-exp" title="Mide glides y vibratos en el stem de cada línea de una voz y crea la versión Expresiva (pitch bend). Si un glide pasa de 2 semitonos declara el rango con RPN: compruébalo en tu instrumento">Expresiva</button>
           <p class="motor-msg" id="motor-msg"></p>
         </div>
         <details class="ia-mas" id="ia-mas"><summary>Detalles: corrección, escucha y transcriptor</summary>
@@ -1670,11 +1672,12 @@ function cargarProyecto(d, mantener = false) {
   E.ed = d.edicion ? construirPistas(d.edicion.pistas, previas) : null;
   E.auto = d.versiones?.autocorregido ? construirPistas(d.versiones.autocorregido.pistas, previas) : null;
   E.son = d.versiones?.sonido ? construirPistas(d.versiones.sonido.pistas, previas) : null;
+  E.exp = d.versiones?.expresion ? construirPistas(d.versiones.expresion.pistas, previas) : null;
   E.sucio = false; E.deshacer = []; E.selNota = null; E.selec = [];
   if (!mantener) E.editando = false;
   if (!mantener) E.modo = E.ed ? "edit" : E.corrData ? "corr" : "orig";
   if (E.modo === "edit" && !E.ed) E.modo = E.corrData ? "corr" : "orig";
-  if ((E.modo === "auto" && !E.auto) || (E.modo === "son" && !E.son)) E.modo = E.corrData ? "corr" : "orig";
+  if ((E.modo === "auto" && !E.auto) || (E.modo === "son" && !E.son) || (E.modo === "exp" && !E.exp)) E.modo = E.corrData ? "corr" : "orig";
   E.pistas = pistasDeModo(E.modo);
   prepararMarcas();
   vista("v-proyecto");
@@ -1737,6 +1740,7 @@ function pintarIA() {
   $("#ver-edit").hidden = !E.ed;
   $("#ver-auto").setAttribute("aria-pressed", String(E.modo === "auto")); $("#ver-auto").hidden = !E.auto;
   $("#ver-son").setAttribute("aria-pressed", String(E.modo === "son")); $("#ver-son").hidden = !E.son;
+  $("#ver-exp").setAttribute("aria-pressed", String(E.modo === "exp")); $("#ver-exp").hidden = !E.exp;
   pintarMotor();
   $("#ia-marcas").checked = E.marcasVisibles;
   $("#ia-leyenda").style.visibility = E.modo === "corr" && E.marcasVisibles ? "visible" : "hidden";
@@ -1799,16 +1803,16 @@ function pintarIA() {
   if (c.cambios.length > 600) { const li = document.createElement("li"); li.className = "vacio"; li.textContent = `Y ${c.cambios.length - 600} cambios más.`; ul.appendChild(li); }
 }
 function pistasDeModo(m) {
-  return m === "edit" && E.ed ? E.ed : m === "auto" && E.auto ? E.auto : m === "son" && E.son ? E.son
+  return m === "edit" && E.ed ? E.ed : m === "auto" && E.auto ? E.auto : m === "son" && E.son ? E.son : m === "exp" && E.exp ? E.exp
     : m === "corr" && E.corrData ? E.corr : E.orig;
 }
 // nombre de la versión para el servidor (descargas y exportación)
 function versionDeModo(m = E.modo) {
   return m === "edit" && E.datos?.edicion ? "editado" : m === "orig" ? "original" : m === "auto" && E.auto ? "autocorregido"
-    : m === "son" && E.son ? "sonido" : "corregido";
+    : m === "son" && E.son ? "sonido" : m === "exp" && E.exp ? "expresion" : "corregido";
 }
 function verModo(m) {
-  if (E.modo === m || (m === "corr" && !E.corrData) || (m === "edit" && !E.ed) || (m === "auto" && !E.auto) || (m === "son" && !E.son)) return;
+  if (E.modo === m || (m === "corr" && !E.corrData) || (m === "edit" && !E.ed) || (m === "auto" && !E.auto) || (m === "son" && !E.son) || (m === "exp" && !E.exp)) return;
   const ib = E.tocando; if (ib) pausar();
   const previas = E.pistas;
   E.modo = m; E.pistas = pistasDeModo(m);
@@ -1826,6 +1830,7 @@ $("#ver-corr").onclick = () => verModo("corr");
 $("#ver-edit").onclick = () => verModo("edit");
 $("#ver-auto").onclick = () => verModo("auto");
 $("#ver-son").onclick = () => verModo("son");
+$("#ver-exp").onclick = () => verModo("exp");
 
 function actualizarDescargas() {
   const d = E.datos;
@@ -2343,6 +2348,25 @@ async function lanzarMotor(objetivo) {
 }
 $("#motor-notas").onclick = () => lanzarMotor("notas");
 $("#motor-sonido").onclick = () => lanzarMotor("sonido");
+$("#motor-exp").onclick = async () => {
+  if (E.sucio && !confirm("Tienes cambios sin guardar en el editor. La versión Expresiva parte de la corregida. ¿Seguir?")) return;
+  const b = $("#motor-exp"), txt = b.textContent;
+  b.disabled = true; b.textContent = "Midiendo glides y vibratos…";
+  $("#motor-msg").textContent = "Mide la altura en el stem de cada línea de una voz. La corregida no cambia.";
+  try {
+    const r = await fetch(`/api/expresion/${E.actual}`, { method: "POST" });
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    if (d.versiones?.expresion) {
+      E.modo = "exp"; cargarProyecto(d, true);
+      const rs = Object.values(d.versiones.expresion.resumen || {});
+      const g = rs.reduce((a, x) => a + x.glides, 0), v = rs.reduce((a, x) => a + x.vibratos, 0), rpn = rs.filter(x => x.rango_bend !== 2).length;
+      $("#motor-msg").textContent = rs.length ? `Expresiva: ${g} glides y ${v} vibratos en ${rs.length} pista(s).` + (rpn ? ` ${rpn} pista(s) usan un rango de pitch bend mayor de ±2 (RPN): compatibilidad NO garantizada; compruébalo en el instrumento.` : "")
+        : "No se encontró glide ni vibrato en las líneas de una voz: la Expresiva es igual que la corregida.";
+    }
+  } catch (e) { $("#motor-msg").textContent = "No se pudo crear la versión Expresiva. Mira el registro de Desmezcla."; }
+  b.textContent = txt; b.disabled = false;
+};
 function pintarMotor() {
   const v = E.datos?.versiones || {}, partes = [];
   for (const [clave, nombre] of [["sonido", "Sonido idéntico"], ["autocorregido", "Notas exactas"]]) {
