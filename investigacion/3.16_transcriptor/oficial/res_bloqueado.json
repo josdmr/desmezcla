@@ -1,0 +1,2402 @@
+{
+ "sint/cancion_300": {
+  "basic_pitch": {
+   "tp": 382,
+   "fp": 1733,
+   "fn": 225,
+   "n_ref": 607,
+   "n_est": 2115,
+   "precision": 0.1806146572104019,
+   "recall": 0.6293245469522241,
+   "f1": 0.28067597354886115,
+   "errores_octava": 63,
+   "duplicados": 685,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 313,
+   "fp": 214,
+   "fn": 294,
+   "n_ref": 607,
+   "n_est": 527,
+   "precision": 0.5939278937381404,
+   "recall": 0.515650741350906,
+   "f1": 0.5520282186948853,
+   "errores_octava": 38,
+   "duplicados": 64,
+   "conserva_de_bp": 0.725130890052356,
+   "destruidas_de_bp": 105,
+   "recuperadas_sobre_bp": 36
+  },
+  "hibrido": {
+   "tp": 333,
+   "fp": 107,
+   "fn": 274,
+   "n_ref": 607,
+   "n_est": 440,
+   "precision": 0.7568181818181818,
+   "recall": 0.5485996705107083,
+   "f1": 0.6361031518624641,
+   "errores_octava": 17,
+   "duplicados": 4,
+   "conserva_de_bp": 0.7643979057591623,
+   "destruidas_de_bp": 90,
+   "recuperadas_sobre_bp": 41
+  },
+  "propuestas": {
+   "n": 70,
+   "referencias_nuevas": 21,
+   "referencias_perdidas": 0,
+   "precision": 0.3,
+   "recall_si_se_aceptaran_todas": 0.5831960461285008,
+   "ejemplos": [
+    [
+     37.84970022675737,
+     38.60434875283447,
+     66,
+     "other",
+     0.3498214468706963,
+     "solo Basic Pitch; pico +5.7 dB aprox."
+    ],
+    [
+     51.2232,
+     51.2929,
+     76,
+     "other",
+     0.34889905528620535,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+19.4 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.6 dB aprox."
+    ],
+    [
+     6.2346,
+     6.435779138321996,
+     50,
+     "other",
+     0.3486415112985381,
+     "la dan las dos redes; también aparece en otro stem; pico +3.6 dB aprox."
+    ],
+    [
+     40.172979591836736,
+     40.8207,
+     76,
+     "other",
+     0.34466393210986046,
+     "la dan las dos redes; coincide con un armónico de otra nota (+2.3 dB aprox.); pico +5.1 dB aprox."
+    ],
+    [
+     56.611368707482995,
+     57.748,
+     64,
+     "guitar",
+     0.3435636785734615,
+     "la dan las dos redes; coincide con un armónico de otra nota (+14.1 dB aprox.); también aparece en otro stem; pico +4.2 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 18.020857572555542,
+   "validador": 0.036341190338134766
+  }
+ },
+ "sint/cancion_301": {
+  "basic_pitch": {
+   "tp": 626,
+   "fp": 971,
+   "fn": 161,
+   "n_ref": 787,
+   "n_est": 1597,
+   "precision": 0.3919849718221666,
+   "recall": 0.795425667090216,
+   "f1": 0.5251677852348994,
+   "errores_octava": 65,
+   "duplicados": 815,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 635,
+   "fp": 319,
+   "fn": 152,
+   "n_ref": 787,
+   "n_est": 954,
+   "precision": 0.6656184486373166,
+   "recall": 0.806861499364676,
+   "f1": 0.7294658242389431,
+   "errores_octava": 34,
+   "duplicados": 88,
+   "conserva_de_bp": 0.8849840255591054,
+   "destruidas_de_bp": 72,
+   "recuperadas_sobre_bp": 81
+  },
+  "hibrido": {
+   "tp": 574,
+   "fp": 49,
+   "fn": 213,
+   "n_ref": 787,
+   "n_est": 623,
+   "precision": 0.9213483146067416,
+   "recall": 0.7293519695044473,
+   "f1": 0.8141843971631206,
+   "errores_octava": 11,
+   "duplicados": 3,
+   "conserva_de_bp": 0.853035143769968,
+   "destruidas_de_bp": 92,
+   "recuperadas_sobre_bp": 40
+  },
+  "propuestas": {
+   "n": 60,
+   "referencias_nuevas": 29,
+   "referencias_perdidas": 0,
+   "precision": 0.48333333333333334,
+   "recall_si_se_aceptaran_todas": 0.7662007623888183,
+   "ejemplos": [
+    [
+     46.7766,
+     46.9972,
+     80,
+     "other",
+     0.3469241018804133,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+14.8 dB aprox.); pico +4.6 dB aprox."
+    ],
+    [
+     58.7349,
+     59.09718775510204,
+     47,
+     "other",
+     0.3467882967074603,
+     "la dan las dos redes; posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico +3.1 dB aprox."
+    ],
+    [
+     44.9887,
+     45.5227,
+     71,
+     "other",
+     0.3465220286774137,
+     "solo el transcriptor propio; posible capa de octava de otra nota del mismo stem; pico +5.5 dB aprox."
+    ],
+    [
+     42.7131,
+     42.9569,
+     78,
+     "other",
+     0.3451364374764265,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+15.8 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +4.9 dB aprox."
+    ],
+    [
+     40.91601814058957,
+     41.693886621315194,
+     62,
+     "other",
+     0.3449040004059833,
+     "solo Basic Pitch; pico +4.8 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 13.474608898162842,
+   "validador": 0.03536725044250488
+  }
+ },
+ "sint/cancion_302": {
+  "basic_pitch": {
+   "tp": 542,
+   "fp": 1316,
+   "fn": 338,
+   "n_ref": 880,
+   "n_est": 1858,
+   "precision": 0.2917115177610334,
+   "recall": 0.615909090909091,
+   "f1": 0.39590942293644993,
+   "errores_octava": 101,
+   "duplicados": 435,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 533,
+   "fp": 261,
+   "fn": 347,
+   "n_ref": 880,
+   "n_est": 794,
+   "precision": 0.6712846347607053,
+   "recall": 0.6056818181818182,
+   "f1": 0.6367980884109916,
+   "errores_octava": 48,
+   "duplicados": 99,
+   "conserva_de_bp": 0.7712177121771218,
+   "destruidas_de_bp": 124,
+   "recuperadas_sobre_bp": 115
+  },
+  "hibrido": {
+   "tp": 508,
+   "fp": 59,
+   "fn": 372,
+   "n_ref": 880,
+   "n_est": 567,
+   "precision": 0.8959435626102292,
+   "recall": 0.5772727272727273,
+   "f1": 0.7021423635107118,
+   "errores_octava": 10,
+   "duplicados": 0,
+   "conserva_de_bp": 0.8099630996309963,
+   "destruidas_de_bp": 103,
+   "recuperadas_sobre_bp": 69
+  },
+  "propuestas": {
+   "n": 85,
+   "referencias_nuevas": 42,
+   "referencias_perdidas": 0,
+   "precision": 0.49411764705882355,
+   "recall_si_se_aceptaran_todas": 0.625,
+   "ejemplos": [
+    [
+     17.5543,
+     17.7749,
+     78,
+     "piano",
+     0.3495468434434794,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+3.3 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.1 dB aprox."
+    ],
+    [
+     14.219599546485261,
+     14.884,
+     54,
+     "piano",
+     0.34891605674062426,
+     "la dan las dos redes; coincide con un armónico de otra nota (+8.9 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +3.4 dB aprox."
+    ],
+    [
+     50.6659,
+     51.0955,
+     73,
+     "piano",
+     0.347125455179148,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+9.0 dB aprox.); posible capa de octava de otra nota del mismo stem; pico -0.4 dB aprox."
+    ],
+    [
+     39.114,
+     39.3462,
+     75,
+     "guitar",
+     0.3461017632296768,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+13.5 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +3.1 dB aprox."
+    ],
+    [
+     30.00782993197279,
+     30.2092,
+     58,
+     "other",
+     0.3460263288571401,
+     "la dan las dos redes; pico +5.7 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 13.058997631072998,
+   "validador": 0.028092622756958008
+  }
+ },
+ "sint/cancion_303": {
+  "basic_pitch": {
+   "tp": 285,
+   "fp": 1137,
+   "fn": 315,
+   "n_ref": 600,
+   "n_est": 1422,
+   "precision": 0.20042194092827004,
+   "recall": 0.475,
+   "f1": 0.28189910979228483,
+   "errores_octava": 58,
+   "duplicados": 250,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 347,
+   "fp": 277,
+   "fn": 253,
+   "n_ref": 600,
+   "n_est": 624,
+   "precision": 0.5560897435897436,
+   "recall": 0.5783333333333334,
+   "f1": 0.5669934640522877,
+   "errores_octava": 27,
+   "duplicados": 59,
+   "conserva_de_bp": 0.743859649122807,
+   "destruidas_de_bp": 73,
+   "recuperadas_sobre_bp": 135
+  },
+  "hibrido": {
+   "tp": 307,
+   "fp": 113,
+   "fn": 293,
+   "n_ref": 600,
+   "n_est": 420,
+   "precision": 0.7309523809523809,
+   "recall": 0.5116666666666667,
+   "f1": 0.6019607843137255,
+   "errores_octava": 18,
+   "duplicados": 6,
+   "conserva_de_bp": 0.7298245614035088,
+   "destruidas_de_bp": 77,
+   "recuperadas_sobre_bp": 99
+  },
+  "propuestas": {
+   "n": 93,
+   "referencias_nuevas": 30,
+   "referencias_perdidas": 0,
+   "precision": 0.3225806451612903,
+   "recall_si_se_aceptaran_todas": 0.5616666666666666,
+   "ejemplos": [
+    [
+     31.331367346938773,
+     31.412637188208617,
+     65,
+     "other",
+     0.34993228048936165,
+     "solo Basic Pitch; posible capa de octava de otra nota del mismo stem; pico +4.7 dB aprox."
+    ],
+    [
+     50.039,
+     50.9098,
+     81,
+     "other",
+     0.34969093805234847,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+17.9 dB aprox.); posible capa de octava de otra nota del mismo stem; pico -2.2 dB aprox."
+    ],
+    [
+     54.9965,
+     55.182057596371884,
+     65,
+     "other",
+     0.34891034370649976,
+     "la dan las dos redes; posible capa de octava de otra nota del mismo stem; pico +3.5 dB aprox."
+    ],
+    [
+     46.56231882086168,
+     46.829348299319726,
+     67,
+     "piano",
+     0.34720583458789755,
+     "solo Basic Pitch; pico -3.9 dB aprox."
+    ],
+    [
+     6.8615,
+     7.190427664399093,
+     77,
+     "other",
+     0.3461468824665266,
+     "la dan las dos redes; coincide con un armónico de otra nota (+4.5 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +2.6 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 10.647217750549316,
+   "validador": 0.023091793060302734
+  }
+ },
+ "sint/cancion_304": {
+  "basic_pitch": {
+   "tp": 477,
+   "fp": 670,
+   "fn": 177,
+   "n_ref": 654,
+   "n_est": 1147,
+   "precision": 0.41586748038360943,
+   "recall": 0.7293577981651376,
+   "f1": 0.5297057190449749,
+   "errores_octava": 43,
+   "duplicados": 193,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 488,
+   "fp": 165,
+   "fn": 166,
+   "n_ref": 654,
+   "n_est": 653,
+   "precision": 0.7473200612557427,
+   "recall": 0.746177370030581,
+   "f1": 0.7467482785003826,
+   "errores_octava": 19,
+   "duplicados": 36,
+   "conserva_de_bp": 0.8490566037735849,
+   "destruidas_de_bp": 72,
+   "recuperadas_sobre_bp": 83
+  },
+  "hibrido": {
+   "tp": 515,
+   "fp": 59,
+   "fn": 139,
+   "n_ref": 654,
+   "n_est": 574,
+   "precision": 0.8972125435540069,
+   "recall": 0.7874617737003058,
+   "f1": 0.8387622149837133,
+   "errores_octava": 9,
+   "duplicados": 0,
+   "conserva_de_bp": 0.9203354297693921,
+   "destruidas_de_bp": 38,
+   "recuperadas_sobre_bp": 76
+  },
+  "propuestas": {
+   "n": 64,
+   "referencias_nuevas": 19,
+   "referencias_perdidas": 0,
+   "precision": 0.296875,
+   "recall_si_se_aceptaran_todas": 0.8165137614678899,
+   "ejemplos": [
+    [
+     26.940228117913833,
+     27.172427664399095,
+     62,
+     "other",
+     0.34834260795743316,
+     "solo Basic Pitch; pico -0.4 dB aprox."
+    ],
+    [
+     74.8727,
+     75.372,
+     68,
+     "other",
+     0.347073795263355,
+     "la dan las dos redes; pico +5.5 dB aprox."
+    ],
+    [
+     57.4462,
+     57.957,
+     60,
+     "bass",
+     0.34576805450642156,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+15.4 dB aprox.); también aparece en otro stem; pico +3.6 dB aprox."
+    ],
+    [
+     62.30410929705216,
+     63.5878,
+     55,
+     "other",
+     0.3416906304454434,
+     "la dan las dos redes; coincide con un armónico de otra nota (-2.5 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +1.5 dB aprox."
+    ],
+    [
+     71.8425,
+     72.3185,
+     67,
+     "other",
+     0.3410771765971042,
+     "la dan las dos redes; coincide con un armónico de otra nota (-2.2 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.5 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 10.678184509277344,
+   "validador": 0.023456811904907227
+  }
+ },
+ "sint/cancion_305": {
+  "basic_pitch": {
+   "tp": 608,
+   "fp": 1011,
+   "fn": 172,
+   "n_ref": 780,
+   "n_est": 1619,
+   "precision": 0.37554045707226685,
+   "recall": 0.7794871794871795,
+   "f1": 0.5068778657774073,
+   "errores_octava": 51,
+   "duplicados": 599,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 527,
+   "fp": 146,
+   "fn": 253,
+   "n_ref": 780,
+   "n_est": 673,
+   "precision": 0.7830609212481426,
+   "recall": 0.6756410256410257,
+   "f1": 0.7253957329662766,
+   "errores_octava": 22,
+   "duplicados": 64,
+   "conserva_de_bp": 0.7697368421052632,
+   "destruidas_de_bp": 140,
+   "recuperadas_sobre_bp": 59
+  },
+  "hibrido": {
+   "tp": 520,
+   "fp": 31,
+   "fn": 260,
+   "n_ref": 780,
+   "n_est": 551,
+   "precision": 0.9437386569872959,
+   "recall": 0.6666666666666666,
+   "f1": 0.7813673929376409,
+   "errores_octava": 10,
+   "duplicados": 1,
+   "conserva_de_bp": 0.7615131578947368,
+   "destruidas_de_bp": 145,
+   "recuperadas_sobre_bp": 57
+  },
+  "propuestas": {
+   "n": 57,
+   "referencias_nuevas": 29,
+   "referencias_perdidas": 0,
+   "precision": 0.5087719298245614,
+   "recall_si_se_aceptaran_todas": 0.7038461538461539,
+   "ejemplos": [
+    [
+     54.41579909297052,
+     54.63638866213152,
+     65,
+     "other",
+     0.3446444994298432,
+     "la dan las dos redes; pico +5.6 dB aprox."
+    ],
+    [
+     0.4063,
+     0.6269,
+     67,
+     "other",
+     0.3419699101323419,
+     "la dan las dos redes; pico -6.0 dB aprox."
+    ],
+    [
+     47.80587029478458,
+     48.200609523809526,
+     60,
+     "piano",
+     0.34011864823735594,
+     "solo Basic Pitch; coincide con un armónico de otra nota (-6.0 dB aprox.); también aparece en otro stem; pico +4.9 dB aprox."
+    ],
+    [
+     35.59479682539683,
+     36.4089,
+     52,
+     "other",
+     0.33945263322610497,
+     "la dan las dos redes; posible capa de octava de otra nota del mismo stem; pico +5.9 dB aprox."
+    ],
+    [
+     16.554488888888887,
+     16.78668843537415,
+     67,
+     "other",
+     0.33914986430294697,
+     "solo Basic Pitch; coincide con un armónico de otra nota (+2.3 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.8 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 13.57385516166687,
+   "validador": 0.02548694610595703
+  }
+ },
+ "sint/cancion_306": {
+  "basic_pitch": {
+   "tp": 406,
+   "fp": 793,
+   "fn": 165,
+   "n_ref": 571,
+   "n_est": 1199,
+   "precision": 0.3386155129274395,
+   "recall": 0.7110332749562172,
+   "f1": 0.4587570621468926,
+   "errores_octava": 42,
+   "duplicados": 218,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 300,
+   "fp": 228,
+   "fn": 271,
+   "n_ref": 571,
+   "n_est": 528,
+   "precision": 0.5681818181818182,
+   "recall": 0.5253940455341506,
+   "f1": 0.545950864422202,
+   "errores_octava": 43,
+   "duplicados": 43,
+   "conserva_de_bp": 0.6724137931034483,
+   "destruidas_de_bp": 133,
+   "recuperadas_sobre_bp": 27
+  },
+  "hibrido": {
+   "tp": 313,
+   "fp": 105,
+   "fn": 258,
+   "n_ref": 571,
+   "n_est": 418,
+   "precision": 0.7488038277511961,
+   "recall": 0.5481611208406305,
+   "f1": 0.6329625884732052,
+   "errores_octava": 29,
+   "duplicados": 2,
+   "conserva_de_bp": 0.729064039408867,
+   "destruidas_de_bp": 110,
+   "recuperadas_sobre_bp": 17
+  },
+  "propuestas": {
+   "n": 46,
+   "referencias_nuevas": 22,
+   "referencias_perdidas": 0,
+   "precision": 0.4782608695652174,
+   "recall_si_se_aceptaran_todas": 0.5866900175131349,
+   "ejemplos": [
+    [
+     42.2023,
+     42.6667,
+     82,
+     "guitar",
+     0.3498145814349511,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+15.4 dB aprox.); también aparece en otro stem; pico +5.3 dB aprox."
+    ],
+    [
+     78.5763,
+     79.3542,
+     78,
+     "other",
+     0.34900679753814867,
+     "solo el transcriptor propio; pico +5.6 dB aprox."
+    ],
+    [
+     54.9152,
+     55.6815,
+     61,
+     "guitar",
+     0.348066362262033,
+     "la dan las dos redes; coincide con un armónico de otra nota (+7.9 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.1 dB aprox."
+    ],
+    [
+     65.84772018140589,
+     66.18440952380952,
+     78,
+     "guitar",
+     0.34706693104773184,
+     "solo Basic Pitch; coincide con un armónico de otra nota (+23.6 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +6.4 dB aprox."
+    ],
+    [
+     65.0971,
+     65.92899002267573,
+     78,
+     "other",
+     0.3453569805617741,
+     "la dan las dos redes; también aparece en otro stem; pico -2.2 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 9.66179609298706,
+   "validador": 0.01928400993347168
+  }
+ },
+ "sint/cancion_307": {
+  "basic_pitch": {
+   "tp": 562,
+   "fp": 1081,
+   "fn": 223,
+   "n_ref": 785,
+   "n_est": 1643,
+   "precision": 0.34205721241631165,
+   "recall": 0.7159235668789808,
+   "f1": 0.46293245469522243,
+   "errores_octava": 69,
+   "duplicados": 417,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 635,
+   "fp": 655,
+   "fn": 150,
+   "n_ref": 785,
+   "n_est": 1290,
+   "precision": 0.49224806201550386,
+   "recall": 0.8089171974522293,
+   "f1": 0.6120481927710844,
+   "errores_octava": 32,
+   "duplicados": 241,
+   "conserva_de_bp": 0.8807829181494662,
+   "destruidas_de_bp": 67,
+   "recuperadas_sobre_bp": 140
+  },
+  "hibrido": {
+   "tp": 517,
+   "fp": 117,
+   "fn": 268,
+   "n_ref": 785,
+   "n_est": 634,
+   "precision": 0.8154574132492114,
+   "recall": 0.6585987261146496,
+   "f1": 0.7286821705426357,
+   "errores_octava": 9,
+   "duplicados": 1,
+   "conserva_de_bp": 0.8042704626334519,
+   "destruidas_de_bp": 110,
+   "recuperadas_sobre_bp": 65
+  },
+  "propuestas": {
+   "n": 110,
+   "referencias_nuevas": 42,
+   "referencias_perdidas": 0,
+   "precision": 0.38181818181818183,
+   "recall_si_se_aceptaran_todas": 0.7121019108280254,
+   "ejemplos": [
+    [
+     50.5266,
+     51.1536,
+     63,
+     "piano",
+     0.34918701562853405,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+2.9 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +2.2 dB aprox."
+    ],
+    [
+     10.1587,
+     10.6231,
+     62,
+     "guitar",
+     0.3491078931451747,
+     "la dan las dos redes; posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico +5.0 dB aprox."
+    ],
+    [
+     69.4741,
+     70.101,
+     79,
+     "other",
+     0.3485749334041553,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (-5.7 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.6 dB aprox."
+    ],
+    [
+     33.785,
+     34.108719727891156,
+     53,
+     "guitar",
+     0.3462342831237355,
+     "la dan las dos redes; pico +4.4 dB aprox."
+    ],
+    [
+     4.4118,
+     5.062,
+     79,
+     "other",
+     0.34558332765924826,
+     "la dan las dos redes; posible capa de octava de otra nota del mismo stem; pico +3.9 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 12.080278635025024,
+   "validador": 0.035308837890625
+  }
+ },
+ "sint/cancion_308": {
+  "basic_pitch": {
+   "tp": 502,
+   "fp": 707,
+   "fn": 230,
+   "n_ref": 732,
+   "n_est": 1209,
+   "precision": 0.4152191894127378,
+   "recall": 0.6857923497267759,
+   "f1": 0.5172591447707368,
+   "errores_octava": 61,
+   "duplicados": 156,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 527,
+   "fp": 166,
+   "fn": 205,
+   "n_ref": 732,
+   "n_est": 693,
+   "precision": 0.7604617604617605,
+   "recall": 0.7199453551912568,
+   "f1": 0.7396491228070174,
+   "errores_octava": 30,
+   "duplicados": 83,
+   "conserva_de_bp": 0.896414342629482,
+   "destruidas_de_bp": 52,
+   "recuperadas_sobre_bp": 77
+  },
+  "hibrido": {
+   "tp": 476,
+   "fp": 40,
+   "fn": 256,
+   "n_ref": 732,
+   "n_est": 516,
+   "precision": 0.9224806201550387,
+   "recall": 0.6502732240437158,
+   "f1": 0.7628205128205127,
+   "errores_octava": 7,
+   "duplicados": 2,
+   "conserva_de_bp": 0.852589641434263,
+   "destruidas_de_bp": 74,
+   "recuperadas_sobre_bp": 48
+  },
+  "propuestas": {
+   "n": 44,
+   "referencias_nuevas": 25,
+   "referencias_perdidas": 0,
+   "precision": 0.5681818181818182,
+   "recall_si_se_aceptaran_todas": 0.6844262295081968,
+   "ejemplos": [
+    [
+     53.2666,
+     53.4756,
+     69,
+     "other",
+     0.3487217882177704,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+3.6 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +6.0 dB aprox."
+    ],
+    [
+     15.3136,
+     15.9173,
+     67,
+     "guitar",
+     0.34755558930876695,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+6.6 dB aprox.); también aparece en otro stem; pico +5.3 dB aprox."
+    ],
+    [
+     70.2055,
+     70.31,
+     75,
+     "other",
+     0.3475230206592809,
+     "solo el transcriptor propio; pico -5.1 dB aprox."
+    ],
+    [
+     23.696,
+     24.4738,
+     74,
+     "other",
+     0.3472348317812697,
+     "la dan las dos redes; coincide con un armónico de otra nota (+7.4 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +6.0 dB aprox."
+    ],
+    [
+     17.146597732426304,
+     17.4382,
+     65,
+     "other",
+     0.3455820478660771,
+     "la dan las dos redes; pico +4.0 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 9.858104467391968,
+   "validador": 0.03676605224609375
+  }
+ },
+ "sint/cancion_309": {
+  "basic_pitch": {
+   "tp": 473,
+   "fp": 1045,
+   "fn": 259,
+   "n_ref": 732,
+   "n_est": 1518,
+   "precision": 0.3115942028985507,
+   "recall": 0.6461748633879781,
+   "f1": 0.4204444444444445,
+   "errores_octava": 69,
+   "duplicados": 505,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 461,
+   "fp": 347,
+   "fn": 271,
+   "n_ref": 732,
+   "n_est": 808,
+   "precision": 0.5705445544554455,
+   "recall": 0.6297814207650273,
+   "f1": 0.5987012987012987,
+   "errores_octava": 32,
+   "duplicados": 154,
+   "conserva_de_bp": 0.7526427061310782,
+   "destruidas_de_bp": 117,
+   "recuperadas_sobre_bp": 105
+  },
+  "hibrido": {
+   "tp": 430,
+   "fp": 112,
+   "fn": 302,
+   "n_ref": 732,
+   "n_est": 542,
+   "precision": 0.7933579335793358,
+   "recall": 0.587431693989071,
+   "f1": 0.6750392464678179,
+   "errores_octava": 9,
+   "duplicados": 2,
+   "conserva_de_bp": 0.7420718816067653,
+   "destruidas_de_bp": 122,
+   "recuperadas_sobre_bp": 79
+  },
+  "propuestas": {
+   "n": 97,
+   "referencias_nuevas": 35,
+   "referencias_perdidas": 0,
+   "precision": 0.36082474226804123,
+   "recall_si_se_aceptaran_todas": 0.6352459016393442,
+   "ejemplos": [
+    [
+     64.4934,
+     65.9911,
+     76,
+     "other",
+     0.34875569358653347,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+13.7 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +3.3 dB aprox."
+    ],
+    [
+     30.7548,
+     30.9986,
+     69,
+     "other",
+     0.3487430818719432,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+5.1 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.8 dB aprox."
+    ],
+    [
+     40.056879818594105,
+     40.172979591836736,
+     60,
+     "guitar",
+     0.3478675722097886,
+     "solo Basic Pitch; coincide con un armónico de otra nota (-6.6 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.3 dB aprox."
+    ],
+    [
+     67.043547845805,
+     67.92719002267575,
+     60,
+     "other",
+     0.3470408137559267,
+     "solo Basic Pitch; pico +4.6 dB aprox."
+    ],
+    [
+     62.0089,
+     62.2643,
+     76,
+     "guitar",
+     0.3468333220603095,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+10.9 dB aprox.); posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico -0.3 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 10.642215490341187,
+   "validador": 0.02542257308959961
+  }
+ },
+ "sint/cancion_310": {
+  "basic_pitch": {
+   "tp": 470,
+   "fp": 974,
+   "fn": 238,
+   "n_ref": 708,
+   "n_est": 1444,
+   "precision": 0.3254847645429363,
+   "recall": 0.6638418079096046,
+   "f1": 0.4368029739776952,
+   "errores_octava": 83,
+   "duplicados": 253,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 355,
+   "fp": 207,
+   "fn": 353,
+   "n_ref": 708,
+   "n_est": 562,
+   "precision": 0.6316725978647687,
+   "recall": 0.501412429378531,
+   "f1": 0.5590551181102362,
+   "errores_octava": 29,
+   "duplicados": 41,
+   "conserva_de_bp": 0.6553191489361702,
+   "destruidas_de_bp": 162,
+   "recuperadas_sobre_bp": 47
+  },
+  "hibrido": {
+   "tp": 382,
+   "fp": 76,
+   "fn": 326,
+   "n_ref": 708,
+   "n_est": 458,
+   "precision": 0.834061135371179,
+   "recall": 0.53954802259887,
+   "f1": 0.6552315608919381,
+   "errores_octava": 28,
+   "duplicados": 3,
+   "conserva_de_bp": 0.7340425531914894,
+   "destruidas_de_bp": 125,
+   "recuperadas_sobre_bp": 37
+  },
+  "propuestas": {
+   "n": 67,
+   "referencias_nuevas": 30,
+   "referencias_perdidas": 0,
+   "precision": 0.44776119402985076,
+   "recall_si_se_aceptaran_todas": 0.5819209039548022,
+   "ejemplos": [
+    [
+     16.008819954648526,
+     16.159749659863945,
+     65,
+     "other",
+     0.34845429376064313,
+     "la dan las dos redes; pico +4.0 dB aprox."
+    ],
+    [
+     69.61192063492064,
+     69.716410430839,
+     73,
+     "other",
+     0.3479950533983996,
+     "solo Basic Pitch; posible capa de octava de otra nota del mismo stem; pico +2.8 dB aprox."
+    ],
+    [
+     34.9576,
+     35.1434,
+     80,
+     "other",
+     0.3470841182330802,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+19.8 dB aprox.); posible capa de octava de otra nota del mismo stem; pico -0.1 dB aprox."
+    ],
+    [
+     64.0987,
+     65.0855,
+     73,
+     "guitar",
+     0.34408469673902564,
+     "la dan las dos redes; posible capa de octava de otra nota del mismo stem; pico +5.5 dB aprox."
+    ],
+    [
+     67.56728072562359,
+     67.63694058956916,
+     92,
+     "other",
+     0.3318800575385213,
+     "solo Basic Pitch; coincide con un armónico de otra nota (+4.0 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +1.9 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 18.613091230392456,
+   "validador": 0.02262735366821289
+  }
+ },
+ "sint/cancion_311": {
+  "basic_pitch": {
+   "tp": 730,
+   "fp": 1189,
+   "fn": 149,
+   "n_ref": 879,
+   "n_est": 1919,
+   "precision": 0.38040646169880143,
+   "recall": 0.8304891922639362,
+   "f1": 0.5218012866333096,
+   "errores_octava": 48,
+   "duplicados": 500,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 731,
+   "fp": 426,
+   "fn": 148,
+   "n_ref": 879,
+   "n_est": 1157,
+   "precision": 0.6318063958513397,
+   "recall": 0.8316268486916951,
+   "f1": 0.7180746561886051,
+   "errores_octava": 55,
+   "duplicados": 182,
+   "conserva_de_bp": 0.8917808219178082,
+   "destruidas_de_bp": 79,
+   "recuperadas_sobre_bp": 80
+  },
+  "hibrido": {
+   "tp": 741,
+   "fp": 119,
+   "fn": 138,
+   "n_ref": 879,
+   "n_est": 860,
+   "precision": 0.8616279069767442,
+   "recall": 0.8430034129692833,
+   "f1": 0.8522139160437032,
+   "errores_octava": 29,
+   "duplicados": 6,
+   "conserva_de_bp": 0.915068493150685,
+   "destruidas_de_bp": 62,
+   "recuperadas_sobre_bp": 73
+  },
+  "propuestas": {
+   "n": 59,
+   "referencias_nuevas": 15,
+   "referencias_perdidas": 0,
+   "precision": 0.2542372881355932,
+   "recall_si_se_aceptaran_todas": 0.8600682593856656,
+   "ejemplos": [
+    [
+     97.2023074829932,
+     97.4125709750567,
+     72,
+     "other",
+     0.34765424040547216,
+     "solo Basic Pitch; coincide con un armónico de otra nota (-12.7 dB aprox.); pico +6.0 dB aprox."
+    ],
+    [
+     110.2251,
+     110.8521,
+     82,
+     "guitar",
+     0.34688376862962067,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+10.6 dB aprox.); posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico +5.6 dB aprox."
+    ],
+    [
+     98.5223,
+     99.126,
+     72,
+     "other",
+     0.3462483361296527,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (-16.6 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.4 dB aprox."
+    ],
+    [
+     31.38941723356009,
+     31.470687074829932,
+     77,
+     "guitar",
+     0.34569640805628954,
+     "solo Basic Pitch; coincide con un armónico de otra nota (+3.7 dB aprox.); posible capa de octava de otra nota del mismo stem; pico -3.6 dB aprox."
+    ],
+    [
+     81.1886,
+     81.5253,
+     67,
+     "other",
+     0.3450910152100409,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (-6.3 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +4.0 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 14.183514833450317,
+   "validador": 0.03758835792541504
+  }
+ },
+ "gm/cancion_00": {
+  "basic_pitch": {
+   "tp": 276,
+   "fp": 235,
+   "fn": 95,
+   "n_ref": 371,
+   "n_est": 511,
+   "precision": 0.5401174168297456,
+   "recall": 0.7439353099730458,
+   "f1": 0.6258503401360545,
+   "errores_octava": 14,
+   "duplicados": 38,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 279,
+   "fp": 76,
+   "fn": 92,
+   "n_ref": 371,
+   "n_est": 355,
+   "precision": 0.7859154929577464,
+   "recall": 0.7520215633423181,
+   "f1": 0.768595041322314,
+   "errores_octava": 13,
+   "duplicados": 6,
+   "conserva_de_bp": 0.8768115942028986,
+   "destruidas_de_bp": 34,
+   "recuperadas_sobre_bp": 37
+  },
+  "hibrido": {
+   "tp": 262,
+   "fp": 35,
+   "fn": 109,
+   "n_ref": 371,
+   "n_est": 297,
+   "precision": 0.8821548821548821,
+   "recall": 0.706199460916442,
+   "f1": 0.7844311377245509,
+   "errores_octava": 9,
+   "duplicados": 1,
+   "conserva_de_bp": 0.8514492753623188,
+   "destruidas_de_bp": 41,
+   "recuperadas_sobre_bp": 27
+  },
+  "propuestas": {
+   "n": 24,
+   "referencias_nuevas": 12,
+   "referencias_perdidas": 0,
+   "precision": 0.5,
+   "recall_si_se_aceptaran_todas": 0.738544474393531,
+   "ejemplos": [
+    [
+     22.00341995464853,
+     22.66518866213152,
+     54,
+     "other",
+     0.3469772483870158,
+     "solo Basic Pitch; coincide con un armónico de otra nota (+7.9 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +4.5 dB aprox."
+    ],
+    [
+     1.9969,
+     2.4033,
+     57,
+     "other",
+     0.3464254288116389,
+     "solo el transcriptor propio; posible capa de octava de otra nota del mismo stem; pico +4.9 dB aprox."
+    ],
+    [
+     22.66518866213152,
+     23.011,
+     61,
+     "other",
+     0.34028496476924375,
+     "la dan las dos redes; coincide con un armónico de otra nota (+15.0 dB aprox.); pico +3.3 dB aprox."
+    ],
+    [
+     1.6602,
+     2.0085,
+     73,
+     "other",
+     0.3368899858956985,
+     "la dan las dos redes; coincide con un armónico de otra nota (+16.9 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.2 dB aprox."
+    ],
+    [
+     16.0218,
+     16.6371,
+     69,
+     "other",
+     0.33484567579450436,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+13.5 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +3.8 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 5.480078935623169,
+   "validador": 0.013739347457885742
+  }
+ },
+ "gm/cancion_01": {
+  "basic_pitch": {
+   "tp": 302,
+   "fp": 205,
+   "fn": 122,
+   "n_ref": 424,
+   "n_est": 507,
+   "precision": 0.5956607495069034,
+   "recall": 0.7122641509433962,
+   "f1": 0.648764769065521,
+   "errores_octava": 45,
+   "duplicados": 72,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 263,
+   "fp": 100,
+   "fn": 161,
+   "n_ref": 424,
+   "n_est": 363,
+   "precision": 0.7245179063360881,
+   "recall": 0.6202830188679245,
+   "f1": 0.6683608640406606,
+   "errores_octava": 22,
+   "duplicados": 5,
+   "conserva_de_bp": 0.7317880794701986,
+   "destruidas_de_bp": 81,
+   "recuperadas_sobre_bp": 42
+  },
+  "hibrido": {
+   "tp": 262,
+   "fp": 24,
+   "fn": 162,
+   "n_ref": 424,
+   "n_est": 286,
+   "precision": 0.916083916083916,
+   "recall": 0.6179245283018868,
+   "f1": 0.7380281690140845,
+   "errores_octava": 10,
+   "duplicados": 1,
+   "conserva_de_bp": 0.7814569536423841,
+   "destruidas_de_bp": 66,
+   "recuperadas_sobre_bp": 26
+  },
+  "propuestas": {
+   "n": 41,
+   "referencias_nuevas": 26,
+   "referencias_perdidas": 0,
+   "precision": 0.6341463414634146,
+   "recall_si_se_aceptaran_todas": 0.6792452830188679,
+   "ejemplos": [
+    [
+     13.4327,
+     13.684256689342403,
+     50,
+     "other",
+     0.3452509197615952,
+     "la dan las dos redes; posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico +2.5 dB aprox."
+    ],
+    [
+     2.2407,
+     2.694798639455782,
+     67,
+     "other",
+     0.3425580493393465,
+     "la dan las dos redes; coincide con un armónico de otra nota (+0.1 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.6 dB aprox."
+    ],
+    [
+     13.695866666666667,
+     14.057059863945579,
+     86,
+     "other",
+     0.34056959213809856,
+     "solo Basic Pitch; coincide con un armónico de otra nota (+6.6 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +6.0 dB aprox."
+    ],
+    [
+     14.3267,
+     15.0117,
+     55,
+     "other",
+     0.3384315383483536,
+     "la dan las dos redes; coincide con un armónico de otra nota (-2.5 dB aprox.); posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico +3.5 dB aprox."
+    ],
+    [
+     12.999268027210885,
+     13.24307755102041,
+     50,
+     "other",
+     0.3374564501498974,
+     "solo Basic Pitch; posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico +3.2 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 4.5007524490356445,
+   "validador": 0.025330543518066406
+  }
+ },
+ "gm/cancion_02": {
+  "basic_pitch": {
+   "tp": 189,
+   "fp": 309,
+   "fn": 54,
+   "n_ref": 243,
+   "n_est": 498,
+   "precision": 0.3795180722891566,
+   "recall": 0.7777777777777778,
+   "f1": 0.5101214574898786,
+   "errores_octava": 18,
+   "duplicados": 102,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 194,
+   "fp": 196,
+   "fn": 49,
+   "n_ref": 243,
+   "n_est": 390,
+   "precision": 0.49743589743589745,
+   "recall": 0.7983539094650206,
+   "f1": 0.6129541864139021,
+   "errores_octava": 17,
+   "duplicados": 68,
+   "conserva_de_bp": 0.91005291005291,
+   "destruidas_de_bp": 17,
+   "recuperadas_sobre_bp": 22
+  },
+  "hibrido": {
+   "tp": 167,
+   "fp": 44,
+   "fn": 76,
+   "n_ref": 243,
+   "n_est": 211,
+   "precision": 0.7914691943127962,
+   "recall": 0.6872427983539094,
+   "f1": 0.7356828193832599,
+   "errores_octava": 6,
+   "duplicados": 0,
+   "conserva_de_bp": 0.8095238095238095,
+   "destruidas_de_bp": 36,
+   "recuperadas_sobre_bp": 14
+  },
+  "propuestas": {
+   "n": 42,
+   "referencias_nuevas": 15,
+   "referencias_perdidas": 0,
+   "precision": 0.35714285714285715,
+   "recall_si_se_aceptaran_todas": 0.7489711934156379,
+   "ejemplos": [
+    [
+     4.9459,
+     5.2245,
+     74,
+     "other",
+     0.3466484667645256,
+     "solo el transcriptor propio; pico +5.7 dB aprox."
+    ],
+    [
+     11.2036,
+     11.4939,
+     60,
+     "guitar",
+     0.34379578614764295,
+     "solo el transcriptor propio; posible capa de octava de otra nota del mismo stem; pico -0.0 dB aprox."
+    ],
+    [
+     6.0024,
+     6.4087,
+     62,
+     "vocals",
+     0.3422353439041285,
+     "la dan las dos redes; también aparece en otro stem; pico +4.8 dB aprox."
+    ],
+    [
+     6.0024,
+     6.2578,
+     74,
+     "other",
+     0.34197854723312504,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (-13.8 dB aprox.); posible capa de octava de otra nota del mismo stem; pico -1.0 dB aprox."
+    ],
+    [
+     14.6054,
+     14.8724,
+     78,
+     "other",
+     0.3394783961854182,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (-4.8 dB aprox.); pico +5.7 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 4.936538219451904,
+   "validador": 0.018517255783081055
+  }
+ },
+ "gm/cancion_03": {
+  "basic_pitch": {
+   "tp": 229,
+   "fp": 318,
+   "fn": 113,
+   "n_ref": 342,
+   "n_est": 547,
+   "precision": 0.4186471663619744,
+   "recall": 0.6695906432748538,
+   "f1": 0.515185601799775,
+   "errores_octava": 24,
+   "duplicados": 60,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 205,
+   "fp": 44,
+   "fn": 137,
+   "n_ref": 342,
+   "n_est": 249,
+   "precision": 0.8232931726907631,
+   "recall": 0.5994152046783626,
+   "f1": 0.6937394247038917,
+   "errores_octava": 10,
+   "duplicados": 19,
+   "conserva_de_bp": 0.7467248908296943,
+   "destruidas_de_bp": 58,
+   "recuperadas_sobre_bp": 34
+  },
+  "hibrido": {
+   "tp": 173,
+   "fp": 21,
+   "fn": 169,
+   "n_ref": 342,
+   "n_est": 194,
+   "precision": 0.8917525773195877,
+   "recall": 0.5058479532163743,
+   "f1": 0.6455223880597016,
+   "errores_octava": 9,
+   "duplicados": 2,
+   "conserva_de_bp": 0.6943231441048034,
+   "destruidas_de_bp": 70,
+   "recuperadas_sobre_bp": 14
+  },
+  "propuestas": {
+   "n": 35,
+   "referencias_nuevas": 28,
+   "referencias_perdidas": 0,
+   "precision": 0.8,
+   "recall_si_se_aceptaran_todas": 0.5877192982456141,
+   "ejemplos": [
+    [
+     23.15280770975057,
+     23.489497052154196,
+     70,
+     "other",
+     0.3470432377390559,
+     "la dan las dos redes; pico +4.5 dB aprox."
+    ],
+    [
+     13.463667120181405,
+     13.777136507936508,
+     74,
+     "guitar",
+     0.3393198306779159,
+     "solo Basic Pitch; también aparece en otro stem; pico +4.4 dB aprox."
+    ],
+    [
+     15.10195782312925,
+     15.6154,
+     79,
+     "other",
+     0.335576781709551,
+     "la dan las dos redes; coincide con un armónico de otra nota (-4.8 dB aprox.); posible capa de octava de otra nota del mismo stem; pico -1.0 dB aprox."
+    ],
+    [
+     18.146339682539683,
+     18.4715,
+     69,
+     "guitar",
+     0.3339820376402515,
+     "la dan las dos redes; coincide con un armónico de otra nota (-12.5 dB aprox.); posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico +5.6 dB aprox."
+    ],
+    [
+     14.3848,
+     14.6982,
+     82,
+     "guitar",
+     0.3334128039823293,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+1.2 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.0 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 5.315930604934692,
+   "validador": 0.010921001434326172
+  }
+ },
+ "gm/cancion_04": {
+  "basic_pitch": {
+   "tp": 212,
+   "fp": 129,
+   "fn": 58,
+   "n_ref": 270,
+   "n_est": 341,
+   "precision": 0.6217008797653959,
+   "recall": 0.7851851851851852,
+   "f1": 0.6939443535188217,
+   "errores_octava": 21,
+   "duplicados": 11,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 222,
+   "fp": 25,
+   "fn": 48,
+   "n_ref": 270,
+   "n_est": 247,
+   "precision": 0.8987854251012146,
+   "recall": 0.8222222222222222,
+   "f1": 0.8588007736943907,
+   "errores_octava": 8,
+   "duplicados": 3,
+   "conserva_de_bp": 0.9339622641509434,
+   "destruidas_de_bp": 14,
+   "recuperadas_sobre_bp": 24
+  },
+  "hibrido": {
+   "tp": 216,
+   "fp": 5,
+   "fn": 54,
+   "n_ref": 270,
+   "n_est": 221,
+   "precision": 0.9773755656108597,
+   "recall": 0.8,
+   "f1": 0.8798370672097761,
+   "errores_octava": 4,
+   "duplicados": 1,
+   "conserva_de_bp": 0.9339622641509434,
+   "destruidas_de_bp": 14,
+   "recuperadas_sobre_bp": 18
+  },
+  "propuestas": {
+   "n": 13,
+   "referencias_nuevas": 9,
+   "referencias_perdidas": 0,
+   "precision": 0.6923076923076923,
+   "recall_si_se_aceptaran_todas": 0.8333333333333334,
+   "ejemplos": [
+    [
+     11.012678004535148,
+     11.268097505668935,
+     67,
+     "other",
+     0.3450990761515959,
+     "la dan las dos redes; coincide con un armónico de otra nota (-23.8 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.6 dB aprox."
+    ],
+    [
+     13.2122,
+     13.6998,
+     68,
+     "other",
+     0.34233267049542915,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (-4.5 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +4.9 dB aprox."
+    ],
+    [
+     9.764,
+     10.2516,
+     62,
+     "bass",
+     0.3375556916583754,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+12.4 dB aprox.); pico +4.9 dB aprox."
+    ],
+    [
+     1.0101,
+     1.2655,
+     67,
+     "other",
+     0.33329220006231425,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+1.7 dB aprox.); pico +5.2 dB aprox."
+    ],
+    [
+     2.4497,
+     2.7180185941043082,
+     67,
+     "other",
+     0.30977482403239975,
+     "la dan las dos redes; coincide con un armónico de otra nota (+3.7 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.6 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 3.1101112365722656,
+   "validador": 0.009579658508300781
+  }
+ },
+ "gm/cancion_05": {
+  "basic_pitch": {
+   "tp": 132,
+   "fp": 401,
+   "fn": 67,
+   "n_ref": 199,
+   "n_est": 533,
+   "precision": 0.24765478424015008,
+   "recall": 0.6633165829145728,
+   "f1": 0.360655737704918,
+   "errores_octava": 17,
+   "duplicados": 81,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 117,
+   "fp": 74,
+   "fn": 82,
+   "n_ref": 199,
+   "n_est": 191,
+   "precision": 0.612565445026178,
+   "recall": 0.5879396984924623,
+   "f1": 0.6000000000000001,
+   "errores_octava": 10,
+   "duplicados": 22,
+   "conserva_de_bp": 0.7803030303030303,
+   "destruidas_de_bp": 29,
+   "recuperadas_sobre_bp": 14
+  },
+  "hibrido": {
+   "tp": 106,
+   "fp": 36,
+   "fn": 93,
+   "n_ref": 199,
+   "n_est": 142,
+   "precision": 0.7464788732394366,
+   "recall": 0.5326633165829145,
+   "f1": 0.6217008797653959,
+   "errores_octava": 7,
+   "duplicados": 1,
+   "conserva_de_bp": 0.75,
+   "destruidas_de_bp": 33,
+   "recuperadas_sobre_bp": 7
+  },
+  "propuestas": {
+   "n": 29,
+   "referencias_nuevas": 10,
+   "referencias_perdidas": 0,
+   "precision": 0.3448275862068966,
+   "recall_si_se_aceptaran_todas": 0.5829145728643216,
+   "ejemplos": [
+    [
+     4.925198185941043,
+     5.4360371882086165,
+     60,
+     "other",
+     0.3438308351968494,
+     "solo Basic Pitch; posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico +5.1 dB aprox."
+    ],
+    [
+     3.4598,
+     4.0403,
+     65,
+     "guitar",
+     0.33532821464056006,
+     "la dan las dos redes; coincide con un armónico de otra nota (+12.7 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +4.8 dB aprox."
+    ],
+    [
+     8.9513,
+     10.0078,
+     79,
+     "guitar",
+     0.3350126554119617,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+1.3 dB aprox.); pico +5.7 dB aprox."
+    ],
+    [
+     16.159749659863945,
+     16.71702857142857,
+     67,
+     "other",
+     0.32799871890740184,
+     "solo Basic Pitch; también aparece en otro stem; pico +5.7 dB aprox."
+    ],
+    [
+     9.4505,
+     10.467009070294786,
+     67,
+     "other",
+     0.3264061588715427,
+     "la dan las dos redes; pico +3.8 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 6.697738885879517,
+   "validador": 0.015696287155151367
+  }
+ },
+ "gm/cancion_06": {
+  "basic_pitch": {
+   "tp": 140,
+   "fp": 204,
+   "fn": 13,
+   "n_ref": 153,
+   "n_est": 344,
+   "precision": 0.4069767441860465,
+   "recall": 0.9150326797385621,
+   "f1": 0.5633802816901409,
+   "errores_octava": 2,
+   "duplicados": 64,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 127,
+   "fp": 99,
+   "fn": 26,
+   "n_ref": 153,
+   "n_est": 226,
+   "precision": 0.5619469026548672,
+   "recall": 0.8300653594771242,
+   "f1": 0.6701846965699209,
+   "errores_octava": 3,
+   "duplicados": 31,
+   "conserva_de_bp": 0.8571428571428571,
+   "destruidas_de_bp": 20,
+   "recuperadas_sobre_bp": 7
+  },
+  "hibrido": {
+   "tp": 118,
+   "fp": 38,
+   "fn": 35,
+   "n_ref": 153,
+   "n_est": 156,
+   "precision": 0.7564102564102564,
+   "recall": 0.7712418300653595,
+   "f1": 0.7637540453074434,
+   "errores_octava": 2,
+   "duplicados": 2,
+   "conserva_de_bp": 0.8285714285714286,
+   "destruidas_de_bp": 24,
+   "recuperadas_sobre_bp": 2
+  },
+  "propuestas": {
+   "n": 26,
+   "referencias_nuevas": 10,
+   "referencias_perdidas": 0,
+   "precision": 0.38461538461538464,
+   "recall_si_se_aceptaran_todas": 0.8366013071895425,
+   "ejemplos": [
+    [
+     19.0868,
+     19.586,
+     59,
+     "guitar",
+     0.3458395106508927,
+     "la dan las dos redes; coincide con un armónico de otra nota (+3.5 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +4.9 dB aprox."
+    ],
+    [
+     8.7307,
+     9.2183,
+     59,
+     "other",
+     0.3415516366882442,
+     "la dan las dos redes; coincide con un armónico de otra nota (+11.9 dB aprox.); posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico +5.0 dB aprox."
+    ],
+    [
+     9.8104,
+     10.4374,
+     64,
+     "guitar",
+     0.3360410359457167,
+     "la dan las dos redes; coincide con un armónico de otra nota (+8.6 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +3.8 dB aprox."
+    ],
+    [
+     10.3677,
+     10.8553,
+     59,
+     "guitar",
+     0.3348241691449775,
+     "la dan las dos redes; coincide con un armónico de otra nota (+4.7 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +4.5 dB aprox."
+    ],
+    [
+     13.6301,
+     13.7578,
+     88,
+     "other",
+     0.3309410624625904,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+14.2 dB aprox.); pico +6.0 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 3.4500787258148193,
+   "validador": 0.009021997451782227
+  }
+ },
+ "gm/cancion_07": {
+  "basic_pitch": {
+   "tp": 338,
+   "fp": 479,
+   "fn": 90,
+   "n_ref": 428,
+   "n_est": 817,
+   "precision": 0.41370869033047736,
+   "recall": 0.7897196261682243,
+   "f1": 0.5429718875502009,
+   "errores_octava": 38,
+   "duplicados": 236,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 329,
+   "fp": 163,
+   "fn": 99,
+   "n_ref": 428,
+   "n_est": 492,
+   "precision": 0.6686991869918699,
+   "recall": 0.7686915887850467,
+   "f1": 0.7152173913043479,
+   "errores_octava": 34,
+   "duplicados": 97,
+   "conserva_de_bp": 0.849112426035503,
+   "destruidas_de_bp": 51,
+   "recuperadas_sobre_bp": 42
+  },
+  "hibrido": {
+   "tp": 300,
+   "fp": 52,
+   "fn": 128,
+   "n_ref": 428,
+   "n_est": 352,
+   "precision": 0.8522727272727273,
+   "recall": 0.7009345794392523,
+   "f1": 0.7692307692307693,
+   "errores_octava": 10,
+   "duplicados": 7,
+   "conserva_de_bp": 0.834319526627219,
+   "destruidas_de_bp": 56,
+   "recuperadas_sobre_bp": 18
+  },
+  "propuestas": {
+   "n": 35,
+   "referencias_nuevas": 11,
+   "referencias_perdidas": 0,
+   "precision": 0.3142857142857143,
+   "recall_si_se_aceptaran_todas": 0.7266355140186916,
+   "ejemplos": [
+    [
+     22.2099,
+     23.6147,
+     74,
+     "piano",
+     0.34536564677625575,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+11.1 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.6 dB aprox."
+    ],
+    [
+     26.70802857142857,
+     26.77768843537415,
+     77,
+     "other",
+     0.3383914455815234,
+     "solo Basic Pitch; coincide con un armónico de otra nota (+13.6 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +1.8 dB aprox."
+    ],
+    [
+     11.1224,
+     11.836986394557824,
+     62,
+     "other",
+     0.3326451980215357,
+     "la dan las dos redes; posible capa de octava de otra nota del mismo stem; pico +4.7 dB aprox."
+    ],
+    [
+     21.8616,
+     22.2099,
+     59,
+     "piano",
+     0.32934697001974567,
+     "la dan las dos redes; posible capa de octava de otra nota del mismo stem; pico +2.5 dB aprox."
+    ],
+    [
+     27.0396,
+     27.439457142857144,
+     60,
+     "other",
+     0.32101701635834917,
+     "la dan las dos redes; coincide con un armónico de otra nota (+6.2 dB aprox.); posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico +5.7 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 7.7861998081207275,
+   "validador": 0.015161514282226562
+  }
+ },
+ "gm/cancion_08": {
+  "basic_pitch": {
+   "tp": 210,
+   "fp": 230,
+   "fn": 51,
+   "n_ref": 261,
+   "n_est": 440,
+   "precision": 0.4772727272727273,
+   "recall": 0.8045977011494253,
+   "f1": 0.5991440798858774,
+   "errores_octava": 22,
+   "duplicados": 69,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 208,
+   "fp": 56,
+   "fn": 53,
+   "n_ref": 261,
+   "n_est": 264,
+   "precision": 0.7878787878787878,
+   "recall": 0.7969348659003831,
+   "f1": 0.7923809523809524,
+   "errores_octava": 4,
+   "duplicados": 15,
+   "conserva_de_bp": 0.8904761904761904,
+   "destruidas_de_bp": 23,
+   "recuperadas_sobre_bp": 21
+  },
+  "hibrido": {
+   "tp": 210,
+   "fp": 28,
+   "fn": 51,
+   "n_ref": 261,
+   "n_est": 238,
+   "precision": 0.8823529411764706,
+   "recall": 0.8045977011494253,
+   "f1": 0.8416833667334669,
+   "errores_octava": 3,
+   "duplicados": 1,
+   "conserva_de_bp": 0.9142857142857143,
+   "destruidas_de_bp": 18,
+   "recuperadas_sobre_bp": 18
+  },
+  "propuestas": {
+   "n": 25,
+   "referencias_nuevas": 10,
+   "referencias_perdidas": 0,
+   "precision": 0.4,
+   "recall_si_se_aceptaran_todas": 0.842911877394636,
+   "ejemplos": [
+    [
+     21.3159,
+     21.6642,
+     69,
+     "other",
+     0.3404136516057093,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+5.2 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.8 dB aprox."
+    ],
+    [
+     16.521,
+     16.82151836734694,
+     67,
+     "other",
+     0.3328345472678349,
+     "la dan las dos redes; coincide con un armónico de otra nota (-5.5 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +4.5 dB aprox."
+    ],
+    [
+     12.6317,
+     12.8987,
+     74,
+     "other",
+     0.32854411112177223,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (-0.1 dB aprox.); pico +5.7 dB aprox."
+    ],
+    [
+     3.6107,
+     4.228599546485261,
+     70,
+     "other",
+     0.32612521528737387,
+     "la dan las dos redes; coincide con un armónico de otra nota (-12.4 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.4 dB aprox."
+    ],
+    [
+     4.8065,
+     5.71467664399093,
+     64,
+     "other",
+     0.32450198522187684,
+     "la dan las dos redes; posible capa de octava de otra nota del mismo stem; pico +4.7 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 5.449467182159424,
+   "validador": 0.010988950729370117
+  }
+ },
+ "gm/cancion_09": {
+  "basic_pitch": {
+   "tp": 146,
+   "fp": 222,
+   "fn": 23,
+   "n_ref": 169,
+   "n_est": 368,
+   "precision": 0.3967391304347826,
+   "recall": 0.863905325443787,
+   "f1": 0.5437616387337056,
+   "errores_octava": 6,
+   "duplicados": 67,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 133,
+   "fp": 71,
+   "fn": 36,
+   "n_ref": 169,
+   "n_est": 204,
+   "precision": 0.6519607843137255,
+   "recall": 0.7869822485207101,
+   "f1": 0.71313672922252,
+   "errores_octava": 10,
+   "duplicados": 24,
+   "conserva_de_bp": 0.8287671232876712,
+   "destruidas_de_bp": 25,
+   "recuperadas_sobre_bp": 12
+  },
+  "hibrido": {
+   "tp": 124,
+   "fp": 29,
+   "fn": 45,
+   "n_ref": 169,
+   "n_est": 153,
+   "precision": 0.8104575163398693,
+   "recall": 0.7337278106508875,
+   "f1": 0.7701863354037266,
+   "errores_octava": 8,
+   "duplicados": 0,
+   "conserva_de_bp": 0.7945205479452054,
+   "destruidas_de_bp": 30,
+   "recuperadas_sobre_bp": 8
+  },
+  "propuestas": {
+   "n": 21,
+   "referencias_nuevas": 10,
+   "referencias_perdidas": 0,
+   "precision": 0.47619047619047616,
+   "recall_si_se_aceptaran_todas": 0.7928994082840237,
+   "ejemplos": [
+    [
+     7.8135,
+     7.8483,
+     79,
+     "other",
+     0.3445029532916879,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+20.7 dB aprox.); pico +5.7 dB aprox."
+    ],
+    [
+     17.5659,
+     18.0651,
+     76,
+     "other",
+     0.3386249320992612,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+12.8 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +3.0 dB aprox."
+    ],
+    [
+     17.7981,
+     18.0535,
+     60,
+     "other",
+     0.3333937987432177,
+     "solo el transcriptor propio; también aparece en otro stem; pico +0.9 dB aprox."
+    ],
+    [
+     11.70927664399093,
+     12.209789569160998,
+     53,
+     "other",
+     0.33099304437077076,
+     "solo Basic Pitch; coincide con un armónico de otra nota (-9.1 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +4.8 dB aprox."
+    ],
+    [
+     18.5411,
+     19.0404,
+     69,
+     "other",
+     0.3265619700073579,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+8.5 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.7 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 6.0962300300598145,
+   "validador": 0.00951385498046875
+  }
+ },
+ "gm/cancion_10": {
+  "basic_pitch": {
+   "tp": 205,
+   "fp": 239,
+   "fn": 61,
+   "n_ref": 266,
+   "n_est": 444,
+   "precision": 0.4617117117117117,
+   "recall": 0.7706766917293233,
+   "f1": 0.5774647887323944,
+   "errores_octava": 10,
+   "duplicados": 55,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 201,
+   "fp": 122,
+   "fn": 65,
+   "n_ref": 266,
+   "n_est": 323,
+   "precision": 0.6222910216718266,
+   "recall": 0.7556390977443609,
+   "f1": 0.6825127334465194,
+   "errores_octava": 16,
+   "duplicados": 38,
+   "conserva_de_bp": 0.8634146341463415,
+   "destruidas_de_bp": 28,
+   "recuperadas_sobre_bp": 24
+  },
+  "hibrido": {
+   "tp": 183,
+   "fp": 48,
+   "fn": 83,
+   "n_ref": 266,
+   "n_est": 231,
+   "precision": 0.7922077922077922,
+   "recall": 0.6879699248120301,
+   "f1": 0.7364185110663984,
+   "errores_octava": 6,
+   "duplicados": 4,
+   "conserva_de_bp": 0.8292682926829268,
+   "destruidas_de_bp": 35,
+   "recuperadas_sobre_bp": 13
+  },
+  "propuestas": {
+   "n": 46,
+   "referencias_nuevas": 13,
+   "referencias_perdidas": 0,
+   "precision": 0.2826086956521739,
+   "recall_si_se_aceptaran_todas": 0.7368421052631579,
+   "ejemplos": [
+    [
+     13.247,
+     13.4908,
+     70,
+     "other",
+     0.34511877889304376,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+5.0 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.8 dB aprox."
+    ],
+    [
+     18.007019954648523,
+     18.506248979591835,
+     56,
+     "guitar",
+     0.3428581522964395,
+     "la dan las dos redes; coincide con un armónico de otra nota (+6.5 dB aprox.); posible capa de octava de otra nota del mismo stem; también aparece en otro stem; pico +5.4 dB aprox."
+    ],
+    [
+     13.0032,
+     13.765526530612245,
+     73,
+     "other",
+     0.3412093536736271,
+     "la dan las dos redes; coincide con un armónico de otra nota (+0.4 dB aprox.); posible capa de octava de otra nota del mismo stem; pico -2.4 dB aprox."
+    ],
+    [
+     16.4862,
+     16.73,
+     53,
+     "guitar",
+     0.3411145935928979,
+     "solo el transcriptor propio; posible capa de octava de otra nota del mismo stem; pico +0.2 dB aprox."
+    ],
+    [
+     2.2523,
+     2.4961,
+     80,
+     "other",
+     0.336319848107891,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+17.0 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +3.5 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 3.189601421356201,
+   "validador": 0.010905742645263672
+  }
+ },
+ "gm/cancion_11": {
+  "basic_pitch": {
+   "tp": 178,
+   "fp": 127,
+   "fn": 14,
+   "n_ref": 192,
+   "n_est": 305,
+   "precision": 0.5836065573770491,
+   "recall": 0.9270833333333334,
+   "f1": 0.7162977867203218,
+   "errores_octava": 8,
+   "duplicados": 18,
+   "conserva_de_bp": 1.0,
+   "destruidas_de_bp": 0,
+   "recuperadas_sobre_bp": 0
+  },
+  "propio": {
+   "tp": 180,
+   "fp": 90,
+   "fn": 12,
+   "n_ref": 192,
+   "n_est": 270,
+   "precision": 0.6666666666666666,
+   "recall": 0.9375,
+   "f1": 0.7792207792207793,
+   "errores_octava": 6,
+   "duplicados": 12,
+   "conserva_de_bp": 0.9550561797752809,
+   "destruidas_de_bp": 8,
+   "recuperadas_sobre_bp": 10
+  },
+  "hibrido": {
+   "tp": 180,
+   "fp": 42,
+   "fn": 12,
+   "n_ref": 192,
+   "n_est": 222,
+   "precision": 0.8108108108108109,
+   "recall": 0.9375,
+   "f1": 0.8695652173913043,
+   "errores_octava": 2,
+   "duplicados": 2,
+   "conserva_de_bp": 0.9606741573033708,
+   "destruidas_de_bp": 7,
+   "recuperadas_sobre_bp": 9
+  },
+  "propuestas": {
+   "n": 10,
+   "referencias_nuevas": 2,
+   "referencias_perdidas": 0,
+   "precision": 0.2,
+   "recall_si_se_aceptaran_todas": 0.9479166666666666,
+   "ejemplos": [
+    [
+     6.969838095238095,
+     7.283307482993197,
+     39,
+     "other",
+     0.33525237706760375,
+     "solo Basic Pitch; posible capa de octava de otra nota del mismo stem; pico +4.2 dB aprox."
+    ],
+    [
+     3.4958870748299318,
+     3.809356462585034,
+     71,
+     "other",
+     0.3202938274209444,
+     "solo Basic Pitch; pico -5.5 dB aprox."
+    ],
+    [
+     21.165,
+     21.4552,
+     83,
+     "other",
+     0.29460390293230454,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+9.2 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.1 dB aprox."
+    ],
+    [
+     6.966,
+     7.2678,
+     82,
+     "other",
+     0.2883924962465063,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+10.1 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +5.7 dB aprox."
+    ],
+    [
+     16.103,
+     16.4281,
+     70,
+     "other",
+     0.28502380282162715,
+     "solo el transcriptor propio; coincide con un armónico de otra nota (+17.1 dB aprox.); posible capa de octava de otra nota del mismo stem; pico +4.6 dB aprox."
+    ]
+   ]
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio": 3.692718267440796,
+   "validador": 0.008411884307861328
+  }
+ }
+}

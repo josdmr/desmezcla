@@ -1,0 +1,252 @@
+{
+ "sint": {
+  "canciones": 12,
+  "macro": "media por canción",
+  "sistemas": {
+   "basic_pitch": {
+    "micro_precision": 0.3244,
+    "micro_recall": 0.6957,
+    "micro_f1": 0.4425,
+    "macro_precision": 0.3308,
+    "macro_recall": 0.6898,
+    "macro_f1": 0.4449,
+    "tp": 6063,
+    "fp": 12627,
+    "fn": 2652,
+    "errores_octava": 753,
+    "duplicados": 5026,
+    "destruidas_vs_bp": 0,
+    "recuperadas_vs_bp": 0,
+    "destruidas_vs_propio": 985,
+    "recuperadas_vs_propio": 1196
+   },
+   "propio": {
+    "micro_precision": 0.6318,
+    "micro_recall": 0.6715,
+    "micro_f1": 0.651,
+    "macro_precision": 0.6394,
+    "macro_recall": 0.6621,
+    "macro_f1": 0.6442,
+    "tp": 5852,
+    "fp": 3411,
+    "fn": 2863,
+    "errores_octava": 409,
+    "duplicados": 1154,
+    "destruidas_vs_bp": 1196,
+    "recuperadas_vs_bp": 985,
+    "destruidas_vs_propio": 0,
+    "recuperadas_vs_propio": 0
+   },
+   "hibrido": {
+    "micro_precision": 0.8505,
+    "micro_recall": 0.6444,
+    "micro_f1": 0.7333,
+    "macro_precision": 0.8435,
+    "macro_recall": 0.6373,
+    "macro_f1": 0.7235,
+    "tp": 5616,
+    "fp": 987,
+    "fn": 3099,
+    "errores_octava": 186,
+    "duplicados": 30,
+    "destruidas_vs_bp": 1148,
+    "recuperadas_vs_bp": 701,
+    "destruidas_vs_propio": 779,
+    "recuperadas_vs_propio": 543
+   }
+  },
+  "canciones_donde_hibrido_empeora_f1": {
+   "vs_basic_pitch": 0,
+   "vs_propio": 0
+  },
+  "recall_por_instrumento": {
+   "bass": {
+    "basic_pitch": 0.9518,
+    "propio": 0.883,
+    "hibrido": 0.9344,
+    "notas": 2240
+   },
+   "guitar": {
+    "basic_pitch": 0.6336,
+    "propio": 0.5143,
+    "hibrido": 0.5086,
+    "notas": 1744
+   },
+   "other": {
+    "basic_pitch": 0.549,
+    "propio": 0.7036,
+    "hibrido": 0.6916,
+    "notas": 1164
+   },
+   "piano": {
+    "basic_pitch": 0.6425,
+    "propio": 0.6562,
+    "hibrido": 0.5503,
+    "notas": 2464
+   },
+   "vocals": {
+    "basic_pitch": 0.5476,
+    "propio": 0.4905,
+    "hibrido": 0.4306,
+    "notas": 1103
+   }
+  },
+  "recall_por_registro": {
+   "agudo (>=Do5)": {
+    "basic_pitch": 0.5869,
+    "propio": 0.619,
+    "hibrido": 0.5749,
+    "notas": 2491
+   },
+   "grave (<Do3)": {
+    "basic_pitch": 0.927,
+    "propio": 0.8727,
+    "hibrido": 0.9439,
+    "notas": 1123
+   },
+   "medio": {
+    "basic_pitch": 0.6979,
+    "propio": 0.6528,
+    "hibrido": 0.6124,
+    "notas": 5101
+   }
+  },
+  "propuestas": {
+   "propuestas": 852,
+   "que_recuperan_referencias_nuevas": 339,
+   "referencias_perdidas_por_desplazamiento": 0,
+   "canciones_con_perdidas": 0,
+   "recuperacion_neta": 339,
+   "precision_de_propuestas": 0.3979
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio_total": 154.5,
+   "validador_total": 0.35
+  }
+ },
+ "gm": {
+  "canciones": 12,
+  "macro": "media por canción",
+  "sistemas": {
+   "basic_pitch": {
+    "micro_precision": 0.4522,
+    "micro_recall": 0.7706,
+    "micro_f1": 0.5699,
+    "macro_precision": 0.4619,
+    "macro_recall": 0.7853,
+    "macro_f1": 0.5748,
+    "tp": 2557,
+    "fp": 3098,
+    "fn": 761,
+    "errores_octava": 225,
+    "duplicados": 873,
+    "destruidas_vs_bp": 0,
+    "recuperadas_vs_bp": 0,
+    "destruidas_vs_propio": 289,
+    "recuperadas_vs_propio": 388
+   },
+   "propio": {
+    "micro_precision": 0.6877,
+    "micro_recall": 0.7408,
+    "micro_f1": 0.7133,
+    "macro_precision": 0.6918,
+    "macro_recall": 0.7547,
+    "macro_f1": 0.7129,
+    "tp": 2458,
+    "fp": 1116,
+    "fn": 860,
+    "errores_octava": 153,
+    "duplicados": 340,
+    "destruidas_vs_bp": 388,
+    "recuperadas_vs_bp": 289,
+    "destruidas_vs_propio": 0,
+    "recuperadas_vs_propio": 0
+   },
+   "hibrido": {
+    "micro_precision": 0.8513,
+    "micro_recall": 0.6935,
+    "micro_f1": 0.7643,
+    "macro_precision": 0.8425,
+    "macro_recall": 0.7072,
+    "macro_f1": 0.763,
+    "tp": 2301,
+    "fp": 402,
+    "fn": 1017,
+    "errores_octava": 76,
+    "duplicados": 22,
+    "destruidas_vs_bp": 430,
+    "recuperadas_vs_bp": 174,
+    "destruidas_vs_propio": 304,
+    "recuperadas_vs_propio": 147
+   }
+  },
+  "canciones_donde_hibrido_empeora_f1": {
+   "vs_basic_pitch": 0,
+   "vs_propio": 1
+  },
+  "recall_por_instrumento": {
+   "bass": {
+    "basic_pitch": 0.9544,
+    "propio": 0.8721,
+    "hibrido": 0.8897,
+    "notas": 680
+   },
+   "guitar": {
+    "basic_pitch": 0.7129,
+    "propio": 0.6788,
+    "hibrido": 0.6242,
+    "notas": 1320
+   },
+   "other": {
+    "basic_pitch": 0.6647,
+    "propio": 0.7123,
+    "hibrido": 0.6548,
+    "notas": 504
+   },
+   "piano": {
+    "basic_pitch": 0.8406,
+    "propio": 0.8031,
+    "hibrido": 0.7453,
+    "notas": 640
+   },
+   "vocals": {
+    "basic_pitch": 0.5402,
+    "propio": 0.5517,
+    "hibrido": 0.3736,
+    "notas": 174
+   }
+  },
+  "recall_por_registro": {
+   "agudo (>=Do5)": {
+    "basic_pitch": 0.7191,
+    "propio": 0.7001,
+    "hibrido": 0.6793,
+    "notas": 1107
+   },
+   "grave (<Do3)": {
+    "basic_pitch": 0.9469,
+    "propio": 0.9165,
+    "hibrido": 0.9412,
+    "notas": 527
+   },
+   "medio": {
+    "basic_pitch": 0.7494,
+    "propio": 0.7126,
+    "hibrido": 0.6253,
+    "notas": 1684
+   }
+  },
+  "propuestas": {
+   "propuestas": 347,
+   "que_recuperan_referencias_nuevas": 156,
+   "referencias_perdidas_por_desplazamiento": 0,
+   "canciones_con_perdidas": 0,
+   "recuperacion_neta": 156,
+   "precision_de_propuestas": 0.4496
+  },
+  "latencia_s": {
+   "lecturas_bp_y_propio_total": 59.7,
+   "validador_total": 0.16
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "bancos": {
+  "principal": {
+   "canciones": 236,
+   "correctas": 236,
+   "con_problemas": 0
+  },
+  "principal+octavas": {
+   "canciones": 236,
+   "correctas": 236,
+   "con_problemas": 0
+  }
+ },
+ "problemas": {},
+ "avisos": {},
+ "esquema": "h316-v4-8-2d399dfac74c",
+ "misma_particion": [
+  "principal",
+  "principal+octavas"
+ ]
+}
