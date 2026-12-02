@@ -1,38 +1,36 @@
 #!/usr/bin/env python3
 """
 3.16 · Integridad de los bancos antes de la ejecución oficial. Registra cada problema por canción, sigue con las demás
-y termina con código 1 si hay alguno.
+y termina con código 1 si hay alguno (también si no puede escribir el informe pedido).
 
+Contratos (comun_316.py): verdad.json, notas, linea_base.json, batería = exactamente «drums».
 Por canción:
-  - verdad.json: objeto legible con notas, alturas enteras;
-  - stems (salvo batería, sin distinguir mayúsculas): frecuencia y canales válidos, >= 2048 cuadros, todas las muestras
-    finitas (leídas por bloques) y no todas cero (no se exige un nivel mínimo: hay stems legítimos muy flojos);
-  - linea_base.json: objeto con EXACTAMENTE una entrada por stem; cada entrada {"cat", "bp", "propio"} con listas de
-    notas [inicio, fin, altura, velocity] finitas (o "silencio": true con listas vacías), contrato de linea_base.py;
-  - con --rasgos: h316.npz vigente (esquema + huellas), claves X/cands/stems/esquema/huellas, X de 2 dimensiones con las
-    columnas del esquema y finito, y el mismo número de filas en X, cands y stems.
-Por partitura: la semilla y el uid se comprueban POR SEPARADO; ninguno puede aparecer en dos bancos distintos (el
-nombre de carpeta no cuenta como identidad: cancion_001 puede repetirse legítimamente).
-Con --esperadas banco=N comprueba el número de canciones.
+  - verdad.json válido (objeto, categorías conocidas, listas, notas finitas, inicio < fin, alturas 0..127);
+  - stems .wav (en minúsculas: el resto del proyecto solo lee «*.wav»; un «.WAV» se señala porque se ignoraría),
+    sin batería: frecuencia y canales válidos, >= 2048 cuadros, muestras finitas (por bloques) y no todas cero;
+  - linea_base.json: objeto con EXACTAMENTE una entrada por stem; «silencio», si está, es booleano; un stem en
+    silencio no tiene notas; notas de 4 campos válidas;
+  - con --rasgos: h316.npz vigente, claves, dimensiones, filas iguales en X/cands/stems, valores finitos, stems como
+    cadenas no vacías y existentes, candidatas con inicio >= 0, fin > inicio y altura 0..127.
+Identidad de las partituras: semilla y uid por separado; no pueden estar vacíos; no pueden repetirse en dos canciones
+(ni del mismo banco ni de bancos distintos), salvo con --misma-particion, que solo admite la repetición ENTRE bancos
+listados (p. ej. las dos verdades del mismo audio del piloto). El nombre de carpeta no es identidad.
 
-  python verificar_bancos.py banco1 [...] [--rasgos] [--esperadas ajuste=24 ...] [--json informe.json]
+  python verificar_bancos.py banco1 [...] [--rasgos] [--esperadas banco=N ...] [--misma-particion] [--json informe.json]
 """
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comun_316 import error_nota, es_bateria, leer_json, validar_verdad  # noqa: E402
+
 CLAVES_NPZ = ("X", "cands", "stems", "esquema", "huellas")
-
-
-def es_bateria(nombre: str) -> bool:
-    return nombre.lower().startswith("drums")
 
 
 def revisar_audio(p: Path) -> str | None:
@@ -53,14 +51,9 @@ def revisar_audio(p: Path) -> str | None:
         return f"no se puede leer ({e})"
 
 
-def nota_valida(n) -> bool:
-    return (isinstance(n, list) and len(n) >= 3 and all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
-                                                       for x in n) and n[1] > n[0] and float(n[2]) == int(n[2]))
-
-
 def revisar_linea_base(lb: Path, stems: set) -> list[str]:
     try:
-        d = json.loads(lb.read_text(encoding="utf-8"))
+        d = leer_json(lb)
     except Exception as e:
         return [f"linea_base.json ilegible ({e})"]
     if not isinstance(d, dict):
@@ -71,11 +64,13 @@ def revisar_linea_base(lb: Path, stems: set) -> list[str]:
     for st, x in d.items():
         if not isinstance(x, dict) or not isinstance(x.get("cat"), str) or not isinstance(x.get("bp"), list) or not isinstance(x.get("propio"), list):
             out.append(f"linea_base.json[{st}]: estructura no válida"); continue
-        if x.get("silencio") and (x["bp"] or x["propio"]):
+        if "silencio" in x and not isinstance(x["silencio"], bool):
+            out.append(f"linea_base.json[{st}]: «silencio» no es booleano ({x['silencio']!r})"); continue
+        if x.get("silencio") is True and (x["bp"] or x["propio"]):
             out.append(f"linea_base.json[{st}]: marcado como silencio pero con notas")
-        malas = sum(1 for n in x["bp"] + x["propio"] if not nota_valida(n))
+        malas = [e for n in x["bp"] + x["propio"] if (e := error_nota(n, con_velocity=True))]
         if malas:
-            out.append(f"linea_base.json[{st}]: {malas} notas no válidas")
+            out.append(f"linea_base.json[{st}]: {len(malas)} notas no válidas (p. ej. {malas[0]})")
     return out
 
 
@@ -95,6 +90,11 @@ def revisar_npz(d: Path, HB, esq) -> list[str]:
                 return ["h316.npz: X, cands y stems no tienen las mismas filas"]
             if not np.all(np.isfinite(X)) or not np.all(np.isfinite(C)):
                 return ["h316.npz: valores no finitos"]
+            if S.dtype.kind != "U" or any(str(s).strip() == "" for s in S):
+                return ["h316.npz: stems que no son cadenas o están vacíos"]
+            if len(C) and (np.any(C[:, 0] < 0) or np.any(C[:, 1] <= C[:, 0]) or np.any(C[:, 2] != np.round(C[:, 2]))
+                           or np.any((C[:, 2] < 0) | (C[:, 2] > 127))):
+                return ["h316.npz: candidatas con tiempos o alturas no válidos"]
             stems_wav = {p.stem for p in (d / "salida" / "stems").glob("*.wav")}
             ajenos = {str(s) for s in S} - stems_wav
             if ajenos:
@@ -106,18 +106,32 @@ def revisar_npz(d: Path, HB, esq) -> list[str]:
     return []
 
 
+def parse_esperadas(lista, ap):
+    out = {}
+    for x in lista:
+        if "=" not in x:
+            ap.error(f"--esperadas espera banco=N, no «{x}»")
+        b, n = x.split("=", 1)
+        if b in out:
+            ap.error(f"--esperadas repite el banco {b}")
+        if not n.isdigit():
+            ap.error(f"--esperadas: «{n}» no es un entero >= 0")
+        out[b] = int(n)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("bancos", nargs="+"); ap.add_argument("--rasgos", action="store_true"); ap.add_argument("--json")
     ap.add_argument("--esperadas", nargs="*", default=[], help="nombre_banco=N")
+    ap.add_argument("--misma-particion", action="store_true",
+                    help="los bancos son representaciones del MISMO material (p. ej. dos verdades del piloto)")
     a = ap.parse_args()
+    esperadas = parse_esperadas(a.esperadas, ap)
     import hibrido as HB
     esq = HB.esquema() if a.rasgos else None
-    esperadas = {}
-    for x in a.esperadas:
-        b, n = x.split("=", 1); esperadas[b] = int(n)
     problemas, resumen = {}, {}
-    vistos = {"semilla": {}, "uid": {}}
+    vistos = {"semilla": {}, "uid": {}}             # identidad -> (banco, canción)
     nombres = [Path(b).resolve().name for b in a.bancos]
     if len(set(nombres)) != len(nombres):
         problemas["(general)"] = ["dos bancos con el mismo nombre de carpeta: sus resultados se mezclarían"]
@@ -127,24 +141,31 @@ def main():
             canciones = sorted(d for d in b.iterdir() if d.is_dir() and d.name.startswith("cancion_"))
         except Exception as e:
             problemas.setdefault(str(b), []).append(f"no se puede leer el banco ({e})"); continue
+        if not canciones:
+            problemas.setdefault(str(b), []).append("banco sin canciones")
         ok = 0
         for d in canciones:
             pr = []
             try:
-                v = json.loads((d / "verdad.json").read_text(encoding="utf-8"))
-                notas = [n for c, x in v["verdad"].items() if not es_bateria(c) for n in x]
-                if not notas:
-                    pr.append("verdad sin notas")
-                if any(not nota_valida(list(n)) for n in notas):
-                    pr.append("verdad con notas no válidas")
+                v = leer_json(d / "verdad.json")
+                pr += validar_verdad(v)
                 for campo in ("semilla", "uid"):
-                    val = v.get(campo)
-                    if val is not None:
-                        clave = str(val)
-                        if clave in vistos[campo] and vistos[campo][clave] != nb:
-                            pr.append(f"{campo} {clave} también está en el banco {vistos[campo][clave]}")
-                        vistos[campo].setdefault(clave, nb)
-                stems = sorted(p for p in (d / "salida" / "stems").glob("*.wav") if not es_bateria(p.stem))
+                    if isinstance(v, dict) and v.get(campo) not in (None, "") and not isinstance(v.get(campo), bool):
+                        clave = str(v[campo])
+                        previo = vistos[campo].get(clave)
+                        if previo and previo != (nb, d.name):
+                            entre_bancos = previo[0] != nb
+                            if not (entre_bancos and a.misma_particion):
+                                pr.append(f"{campo} {clave} repetido: también en {previo[0]}/{previo[1]}")
+                        vistos[campo].setdefault(clave, (nb, d.name))
+                mayus = [p.name for p in (d / "salida" / "stems").glob("*") if p.suffix == ".WAV"]
+                if mayus:
+                    pr.append(f"stems con extensión en mayúsculas (el proyecto los ignoraría): {mayus}")
+                todos = sorted((d / "salida" / "stems").glob("*.wav"))
+                raras = [p.name for p in todos if p.stem.lower().startswith("drums") and not es_bateria(p.stem)]
+                if raras:
+                    pr.append(f"stems de batería con nombre no estándar: {raras}")
+                stems = [p for p in todos if not es_bateria(p.stem)]
                 if not stems:
                     pr.append("sin stems")
                 for p in stems:
@@ -164,13 +185,16 @@ def main():
         resumen[nb] = {"canciones": len(canciones), "correctas": ok, "con_problemas": len(canciones) - ok}
         if nb in esperadas and len(canciones) != esperadas[nb]:
             problemas.setdefault(str(b), []).append(f"se esperaban {esperadas[nb]} canciones y hay {len(canciones)}")
+    for b in esperadas:
+        if b not in nombres:
+            problemas.setdefault("(general)", []).append(f"--esperadas menciona el banco {b}, que no se ha revisado")
     salida = {"bancos": resumen, "problemas": problemas, "esquema": esq}
     if a.json:
         try:
             Path(a.json).write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception as e:
-            print("no se pudo escribir el informe:", e)
-    print(json.dumps({"bancos": resumen, "n_canciones_con_problemas": len(problemas),
+            problemas.setdefault("(general)", []).append(f"no se pudo escribir el informe {a.json}: {e}")
+    print(json.dumps({"bancos": resumen, "n_entradas_con_problemas": len(problemas),
                       "primeros": dict(list(problemas.items())[:5])}, ensure_ascii=False, indent=1))
     sys.exit(1 if problemas else 0)
 

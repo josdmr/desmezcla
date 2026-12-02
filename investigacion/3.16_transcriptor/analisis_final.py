@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
 """
 3.16 · Desgloses de la evaluación final. No ajusta nada: solo lee los resultados y las notas guardadas por
-«hibrido.py evaluar --notas». Cualquier inconsistencia detiene el análisis con un mensaje y código 1.
+«hibrido.py evaluar --notas». Cualquier error de lectura o inconsistencia detiene el análisis con un mensaje y
+código 1, sin dejar un informe parcial.
 
 Comprobaciones previas (obligatorias para el conjunto bloqueado):
-  - cada canción del banco tiene resultado y notas, con los tres sistemas y el bloque de propuestas;
-  - no hay resultados de canciones que no estén en el banco; no hay dos bancos con el mismo nombre;
-  - TP/FP/FN/errores de octava/duplicados son enteros >= 0;
-  - las notas guardadas reproducen las métricas: emparejamiento uno a uno (referencias y estimaciones únicas),
-    TP = parejas, FP = estimaciones no emparejadas, FN = referencias no emparejadas;
-  - alturas enteras; la batería se excluye sin distinguir mayúsculas.
-  (pruebas/metricas.emparejar devuelve pares (índice_referencia, índice_estimación); lo fija una prueba.)
+  - res.json es un objeto; cada entrada es un objeto; ningún banco vacío, repetido o no pedido;
+  - cada canción del banco tiene resultado y notas; no hay resultados de canciones ajenas;
+  - el archivo de notas es {"sistemas": {...}} con EXACTAMENTE los tres sistemas, cada uno una lista de notas válidas
+    (comun_316.error_nota: tiempos finitos, inicio >= 0, fin > inicio, altura 0..127; se admite un 4.º campo);
+  - la verdad es válida (comun_316.validar_verdad); la batería se excluye con comun_316.es_bateria;
+  - TP/FP/FN/errores de octava/duplicados/propuestas son enteros >= 0 (no booleanos); latencias numéricas finitas >= 0;
+  - emparejar() devuelve índices enteros (no booleanos, no decimales), dentro de rango y sin repetir; con ellos las
+    notas guardadas reproducen exactamente TP, FP y FN. (pruebas/metricas.emparejar(est, ref) devuelve
+    (índice_referencia, índice_estimación): lo fija la prueba test_emparejar_devuelve_referencia_y_estimacion.)
+  - piloto: el índice no tiene uid repetidos, cada familia es una cadena no vacía y cada clip del índice está en
+    cada banco del piloto analizado (y al revés).
 
-Para cada banco y sistema (basic_pitch, propio, hibrido):
-  - micro (sumando notas) y macro (media por canción) de precisión, recall y F1;
-  - destruidas / recuperadas respecto a Basic Pitch y al propio, por CONJUNTOS de referencias emparejadas (una nota
-    recuperada nunca oculta otra perdida);
-  - errores de octava y duplicados; recall por instrumento de la referencia y por registro;
-  - propuestas: total, las que recuperan referencias nuevas, referencias perdidas por desplazamiento, recuperación
-    neta, canciones con pérdidas y precisión de propuestas (= referencias nuevas / propuestas; no es la precisión del
-    híbrido).
-Para el piloto (con --indice-piloto): por familia y por grupo de escenario (experimentos_piloto.resumir).
+Métricas (macro = media POR CANCIÓN; no es macro por instrumento ni por stem):
+  - micro y macro de precisión, recall y F1;
+  - destruidas / recuperadas respecto a Basic Pitch y al propio por CONJUNTOS de referencias emparejadas;
+  - errores de octava y duplicados; recall por instrumento de la referencia y por registro (y por familia en el piloto);
+  - propuestas: total, las que recuperan referencias nuevas, referencias perdidas por desplazamiento, recuperación neta,
+    canciones con pérdidas y precisión de propuestas (= referencias nuevas / propuestas; no es la precisión del híbrido);
+  - piloto: grupos de escenario con experimentos_piloto.resumir.
 
   python analisis_final.py --res res.json --notas carpeta_notas --bancos b1 [...] [--indice-piloto indice.json] --json salida.json
 """
@@ -28,7 +31,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -36,6 +38,8 @@ import numpy as np
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI)); sys.path.insert(0, str(AQUI.parents[1] / "pruebas"))
+from comun_316 import error_nota, leer_json, notas_referencia, numero  # noqa: E402
+
 SISTEMAS = ("basic_pitch", "propio", "hibrido")
 CONTADORES = ("tp", "fp", "fn", "errores_octava", "duplicados")
 
@@ -55,44 +59,93 @@ def registro(p):
 
 
 def entero_no_negativo(x):
-    return isinstance(x, int) and not isinstance(x, bool) and x >= 0
+    return isinstance(x, (int, np.integer)) and not isinstance(x, bool) and x >= 0
 
 
-def leer_ref(d: Path):
-    v = json.loads((d / "verdad.json").read_text(encoding="utf-8"))
-    ref = []
-    for c, x in v["verdad"].items():
-        if c.lower() == "drums":
-            continue
-        for n in x:
-            if float(n[2]) != int(n[2]):
-                raise ErrorAnalisis(f"{d}: altura no entera {n[2]}")
-            ref.append([float(n[0]), float(n[1]), int(n[2]), c])
-    return ref
+def indices_validos(pares, n_ref, n_est, clave):
+    out = []
+    for par in pares:
+        if len(par) != 2:
+            raise ErrorAnalisis(f"{clave}: emparejar devolvió un par mal formado")
+        i, j = par
+        for x, n, que in ((i, n_ref, "referencia"), (j, n_est, "estimación")):
+            if isinstance(x, (bool, np.bool_)) or not isinstance(x, (int, np.integer)):
+                raise ErrorAnalisis(f"{clave}: índice de {que} no entero ({x!r})")
+            if not 0 <= int(x) < n:
+                raise ErrorAnalisis(f"{clave}: índice de {que} fuera de rango ({x} de {n})")
+        out.append((int(i), int(j)))
+    ri = [i for i, _ in out]; ej = [j for _, j in out]
+    if len(set(ri)) != len(ri) or len(set(ej)) != len(ej):
+        raise ErrorAnalisis(f"{clave}: emparejamiento no es uno a uno")
+    return out
 
 
 def emparejar_comprobado(est, ref, m, clave):
     from metricas import emparejar
-    pares = [(int(i), int(j)) for i, j in emparejar([list(e[:3]) for e in est], [x[:3] for x in ref])]
-    ri = [i for i, _ in pares]; ej = [j for _, j in pares]
-    if len(set(ri)) != len(ri) or len(set(ej)) != len(ej):
-        raise ErrorAnalisis(f"{clave}: emparejamiento no es uno a uno")
+    pares = indices_validos(emparejar([list(e[:3]) for e in est], [x[:3] for x in ref]), len(ref), len(est), clave)
     tp = len(pares)
     if (m["tp"], m["fp"], m["fn"]) != (tp, len(est) - tp, len(ref) - tp):
         raise ErrorAnalisis(f"{clave}: las notas guardadas no reproducen TP/FP/FN ({m['tp']}, {m['fp']}, {m['fn']}) != "
                             f"({tp}, {len(est) - tp}, {len(ref) - tp})")
-    return set(ri)
+    return {i for i, _ in pares}
+
+
+def leer_notas(f: Path, clave):
+    try:
+        doc = leer_json(f)
+    except Exception as e:
+        raise ErrorAnalisis(f"{clave}: notas ilegibles ({e})")
+    if not isinstance(doc, dict) or not isinstance(doc.get("sistemas"), dict):
+        raise ErrorAnalisis(f"{clave}: el archivo de notas no es {{'sistemas': {{...}}}}")
+    sis = doc["sistemas"]
+    if set(sis) != set(SISTEMAS):
+        raise ErrorAnalisis(f"{clave}: las notas deben tener exactamente {SISTEMAS}, tienen {sorted(sis)}")
+    for s, notas in sis.items():
+        if not isinstance(notas, list):
+            raise ErrorAnalisis(f"{clave}/{s}: las notas no son una lista")
+        for i, n in enumerate(notas):
+            e = error_nota(n)
+            if e:
+                raise ErrorAnalisis(f"{clave}/{s}[{i}]: nota no válida ({e})")
+    return sis
+
+
+def leer_familias(indice: Path):
+    try:
+        doc = leer_json(indice)                               # rechaza uid repetidos (claves JSON repetidas)
+    except Exception as e:
+        raise ErrorAnalisis(f"índice del piloto ilegible ({e})")
+    clips = doc.get("clips") if isinstance(doc, dict) else None
+    if not isinstance(clips, dict) or not clips:
+        raise ErrorAnalisis("índice del piloto sin clips")
+    fam = {}
+    for u, v in clips.items():
+        f = v.get("familia") if isinstance(v, dict) else None
+        if not isinstance(f, str) or not f.strip():
+            raise ErrorAnalisis(f"índice del piloto: familia no válida para {u}")
+        fam[u] = f
+    return fam
 
 
 def analizar_banco(b: Path, res: dict, notas_dir: Path, familias: dict | None):
     nb = b.name
-    canciones = sorted(d for d in b.iterdir() if d.is_dir() and d.name.startswith("cancion_"))
+    try:
+        canciones = sorted(d for d in b.iterdir() if d.is_dir() and d.name.startswith("cancion_"))
+    except Exception as e:
+        raise ErrorAnalisis(f"{nb}: no se puede leer el banco ({e})")
+    if not canciones:
+        raise ErrorAnalisis(f"{nb}: el banco no tiene canciones")
     claves_banco = {f"{nb}/{d.name}" for d in canciones}
     sin_res = sorted(k for k in claves_banco if k not in res)
     ajenas = sorted(k for k in res if k.startswith(nb + "/") and k not in claves_banco)
     if sin_res or ajenas:
         raise ErrorAnalisis(f"{nb}: {len(sin_res)} canciones sin resultado (p. ej. {sin_res[:2]}), "
                             f"{len(ajenas)} resultados ajenos al banco (p. ej. {ajenas[:2]})")
+    if familias is not None:
+        uids = {d.name[len("cancion_"):] for d in canciones}
+        if uids != set(familias):
+            raise ErrorAnalisis(f"{nb}: el índice del piloto y el banco no tienen los mismos clips "
+                                f"(solo en el banco: {sorted(uids - set(familias))[:2]}, solo en el índice: {sorted(set(familias) - uids)[:2]})")
     acc = {s: {"tp": 0, "fp": 0, "fn": 0, "oct": 0, "dup": 0, "por_cancion": [], "dest_bp": 0, "rec_bp": 0, "dest_pr": 0, "rec_pr": 0}
            for s in SISTEMAS}
     por_inst, por_reg, por_fam = {}, {}, {}
@@ -101,6 +154,8 @@ def analizar_banco(b: Path, res: dict, notas_dir: Path, familias: dict | None):
     lat = []
     for d in canciones:
         k = f"{nb}/{d.name}"; r = res[k]
+        if not isinstance(r, dict):
+            raise ErrorAnalisis(f"{k}: el resultado no es un objeto")
         for s in SISTEMAS:
             if not isinstance(r.get(s), dict) or not all(entero_no_negativo(r[s].get(c)) for c in CONTADORES):
                 raise ErrorAnalisis(f"{k}: el sistema {s} falta o tiene contadores no válidos")
@@ -109,24 +164,20 @@ def analizar_banco(b: Path, res: dict, notas_dir: Path, familias: dict | None):
             raise ErrorAnalisis(f"{k}: bloque de propuestas ausente o no válido")
         if pr["referencias_nuevas"] > pr["n"]:
             raise ErrorAnalisis(f"{k}: más referencias nuevas que propuestas")
-        la = r.get("latencia_s", {})
-        if not all(isinstance(la.get(c), (int, float)) and math.isfinite(la[c]) and la[c] >= 0 for c in ("lecturas_bp_y_propio", "validador")):
-            raise ErrorAnalisis(f"{k}: latencia ausente o no finita")
+        la = r.get("latencia_s")
+        if not isinstance(la, dict) or not all(numero(la.get(c)) and la[c] >= 0 for c in ("lecturas_bp_y_propio", "validador")):
+            raise ErrorAnalisis(f"{k}: latencia ausente, booleana o no finita")
         lat.append(la)
         fn_ = notas_dir / nb / f"{d.name}.json"
         if not fn_.exists():
             raise ErrorAnalisis(f"{k}: faltan sus notas guardadas")
-        notas = json.loads(fn_.read_text(encoding="utf-8"))["sistemas"]
-        if set(SISTEMAS) - set(notas):
-            raise ErrorAnalisis(f"{k}: las notas guardadas no tienen los tres sistemas")
-        ref = leer_ref(d)
+        notas = leer_notas(fn_, k)
+        try:
+            ref = notas_referencia(leer_json(d / "verdad.json"))
+        except Exception as e:
+            raise ErrorAnalisis(f"{k}: verdad no válida ({e})")
         emp = {s: emparejar_comprobado(notas[s], ref, r[s], f"{k}/{s}") for s in SISTEMAS}
-        fam = None
-        if familias is not None:
-            uid = d.name[len("cancion_"):]
-            if uid not in familias:
-                raise ErrorAnalisis(f"{k}: el clip {uid} no está en el índice del piloto")
-            fam = familias[uid]
+        fam = familias[d.name[len("cancion_"):]] if familias is not None else None
         for s in SISTEMAS:
             m = r[s]; t = acc[s]
             t["tp"] += m["tp"]; t["fp"] += m["fp"]; t["fn"] += m["fn"]; t["oct"] += m["errores_octava"]; t["dup"] += m["duplicados"]
@@ -140,9 +191,9 @@ def analizar_banco(b: Path, res: dict, notas_dir: Path, familias: dict | None):
         prop["propuestas"] += pr["n"]; prop["que_recuperan_referencias_nuevas"] += pr["referencias_nuevas"]
         prop["referencias_perdidas_por_desplazamiento"] += pr["referencias_perdidas"]
         prop["canciones_con_perdidas"] += int(pr["referencias_perdidas"] > 0)
-    sal = {"canciones": len(canciones), "sistemas": {}}
+    sal = {"canciones": len(canciones), "macro": "media por canción", "sistemas": {}}
     for s, t in acc.items():
-        p, rr, ff = prf(t["tp"], t["fp"], t["fn"]); pc = np.array(t["por_cancion"])
+        p, rr, ff = prf(t["tp"], t["fp"], t["fn"]); pc = np.array(t["por_cancion"], float).reshape(-1, 3)
         sal["sistemas"][s] = {"micro_precision": round(p, 4), "micro_recall": round(rr, 4), "micro_f1": round(ff, 4),
                               "macro_precision": round(float(pc[:, 0].mean()), 4), "macro_recall": round(float(pc[:, 1].mean()), 4),
                               "macro_f1": round(float(pc[:, 2].mean()), 4),
@@ -165,31 +216,46 @@ def analizar_banco(b: Path, res: dict, notas_dir: Path, familias: dict | None):
     return sal
 
 
+def analizar(res_path, notas, bancos, indice_piloto=None):
+    try:
+        res = leer_json(res_path)
+    except Exception as e:
+        raise ErrorAnalisis(f"resultados ilegibles ({e})")
+    if not isinstance(res, dict) or not res:
+        raise ErrorAnalisis("los resultados no son un objeto no vacío")
+    if any(not isinstance(k, str) or k.count("/") != 1 for k in res):
+        raise ErrorAnalisis("hay claves de resultado que no son «banco/cancion_x»")
+    nombres = [Path(b).name for b in bancos]
+    if len(set(nombres)) != len(nombres):
+        raise ErrorAnalisis("dos bancos con el mismo nombre de carpeta")
+    ajenos = sorted({k.split("/", 1)[0] for k in res} - set(nombres))
+    if ajenos:
+        raise ErrorAnalisis(f"resultados de bancos no pedidos: {ajenos}")
+    familias = leer_familias(Path(indice_piloto)) if indice_piloto else None
+    out = {Path(b).name: analizar_banco(Path(b), res, Path(notas), familias) for b in bancos}
+    if indice_piloto:
+        import experimentos_piloto as EP
+        try:
+            out["grupos_de_escenario"] = EP.resumir(Path(indice_piloto).parent, Path(res_path))
+        except ValueError as e:
+            raise ErrorAnalisis(f"grupos de escenario: {e}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--res", required=True); ap.add_argument("--notas", required=True)
     ap.add_argument("--bancos", nargs="+", required=True); ap.add_argument("--indice-piloto"); ap.add_argument("--json", required=True)
     a = ap.parse_args()
     try:
-        res = json.loads(Path(a.res).read_text(encoding="utf-8"))
-        nombres = [Path(b).name for b in a.bancos]
-        if len(set(nombres)) != len(nombres):
-            raise ErrorAnalisis("dos bancos con el mismo nombre de carpeta")
-        conocidos = set(nombres)
-        ajenos = sorted({k.split("/", 1)[0] for k in res} - conocidos)
-        if ajenos:
-            raise ErrorAnalisis(f"resultados de bancos no pedidos: {ajenos}")
-        familias = None
-        if a.indice_piloto:
-            familias = {u: v["familia"] for u, v in json.loads(Path(a.indice_piloto).read_text(encoding="utf-8"))["clips"].items()}
-        out = {Path(b).name: analizar_banco(Path(b), res, Path(a.notas), familias) for b in a.bancos}
-        if a.indice_piloto:
-            import experimentos_piloto as EP
-            # experimentos_piloto.resumir espera las carpetas «principal»/«principal+octavas» bajo una salida con indice.json
-            out["grupos_de_escenario"] = EP.resumir(Path(a.indice_piloto).parent, Path(a.res))
+        out = analizar(a.res, a.notas, a.bancos, a.indice_piloto)
+        tmp = Path(a.json + ".tmp")
+        tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(a.json)                                   # nunca queda un informe parcial con el nombre final
     except ErrorAnalisis as e:
         print("ANÁLISIS DETENIDO:", e); sys.exit(1)
-    Path(a.json).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    except OSError as e:
+        print("ANÁLISIS DETENIDO: no se pudo escribir el informe:", e); sys.exit(1)
     print(json.dumps({k: {s: (v["sistemas"][s]["micro_f1"], v["sistemas"][s]["micro_recall"]) for s in SISTEMAS}
                       for k, v in out.items() if "sistemas" in v}, ensure_ascii=False))
 
