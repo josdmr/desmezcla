@@ -1,0 +1,84 @@
+{
+ "modelo": "validador_h316.joblib",
+ "md5_modelo": "d45f38d44ca7acf100c85512e88304ca",
+ "esquema": "h316-v4-8-2d399dfac74c",
+ "u_alta": 0.35,
+ "u_baja": 0.25,
+ "dependencias": {
+  "combinador.py": "4258b59028c6c01bfd57f52eaa7ced8a",
+  "transcriptor.py": "d3726a4642eb3bb1307d15280ee319bb",
+  "ia_a_midi.py": "5a194b0b341420629329cf5cc0044e30",
+  "hibrido.py": "1db29c40811875786d45a98f16f8b8aa",
+  "transcriptor.joblib": "0f72bfb7cb30992139988b9148b26842",
+  "transcriptor.json": "c2cd570debdb8927b3739913d46924ac"
+ },
+ "entreno": [
+  "/home/user/bancos/ajuste_entreno/cancion_200",
+  "/home/user/bancos/ajuste_entreno/cancion_201",
+  "/home/user/bancos/ajuste_entreno/cancion_202",
+  "/home/user/bancos/ajuste_entreno/cancion_203",
+  "/home/user/bancos/ajuste_entreno/cancion_204",
+  "/home/user/bancos/ajuste_entreno/cancion_205",
+  "/home/user/bancos/ajuste_entreno/cancion_206",
+  "/home/user/bancos/ajuste_entreno/cancion_207",
+  "/home/user/bancos/ajuste_entreno/cancion_208",
+  "/home/user/bancos/ajuste_entreno/cancion_209",
+  "/home/user/bancos/ajuste_entreno/cancion_210",
+  "/home/user/bancos/ajuste_entreno/cancion_211",
+  "/home/user/bancos/ajuste_entreno/cancion_212",
+  "/home/user/bancos/ajuste_entreno/cancion_213",
+  "/home/user/bancos/ajuste_entreno/cancion_214",
+  "/home/user/bancos/ajuste_entreno/cancion_215"
+ ],
+ "validacion": [
+  "/home/user/bancos/ajuste_validacion/cancion_216",
+  "/home/user/bancos/ajuste_validacion/cancion_217",
+  "/home/user/bancos/ajuste_validacion/cancion_218",
+  "/home/user/bancos/ajuste_validacion/cancion_219",
+  "/home/user/bancos/ajuste_validacion/cancion_220",
+  "/home/user/bancos/ajuste_validacion/cancion_221",
+  "/home/user/bancos/ajuste_validacion/cancion_222",
+  "/home/user/bancos/ajuste_validacion/cancion_223"
+ ],
+ "cobertura_notas_reales": {
+  "asignadas": 14813,
+  "ambigua: dos stems con nivel parecido": 1488,
+  "posible armónico en el mejor stem y la nota en otro": 716
+ },
+ "candidatas_entreno": 33016,
+ "candidatas_excluidas_por_ambiguedad": 1646,
+ "f1_validacion_por_umbral": {
+  "0.2": 0.7558472415097305,
+  "0.25": 0.7658462992735633,
+  "0.3": 0.7700137962408653,
+  "0.35": 0.7718155334842745,
+  "0.4": 0.7700341902556526,
+  "0.45": 0.7675261731908598,
+  "0.5": 0.7614812732448808,
+  "0.55": 0.7518007169085816,
+  "0.6": 0.7433989747368802,
+  "0.65": 0.7318051159770411,
+  "0.7": 0.7160033530598662,
+  "0.75": 0.6941082697017866,
+  "0.8": 0.6686417359288518
+ },
+ "precision_propuestas_validacion": {
+  "0.05": 0.18398392652123996,
+  "0.1": 0.22878390201224846,
+  "0.15": 0.26830848995463386,
+  "0.2": 0.28846153846153844,
+  "0.25": 0.3230769230769231,
+  "0.3": 0.34317343173431736
+ },
+ "referencias_perdidas_validacion": {
+  "0.05": 0,
+  "0.1": 0,
+  "0.15": 0,
+  "0.2": 0,
+  "0.25": 0,
+  "0.3": 0
+ },
+ "sklearn": "1.9.1",
+ "python": "3.13.18",
+ "creado": "2026-12-02 18:06:18"
+}
