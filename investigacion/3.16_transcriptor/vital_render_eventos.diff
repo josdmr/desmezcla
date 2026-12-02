@@ -1,0 +1,116 @@
+diff --git a/src/common/synth_base.cpp b/src/common/synth_base.cpp
+index 80c64f0..80107de 100644
+--- a/src/common/synth_base.cpp
++++ b/src/common/synth_base.cpp
+@@ -365,7 +365,7 @@ bool SynthBase::loadFromFile(File preset, std::string& error) {
+     active_file_ = preset;
+   }
+   catch (const json::exception& e) {
+-    error = "Preset file is corrupted.";
++    error = std::string("Preset file is corrupted: ") + e.what();
+     return false;
+   }
+   
+@@ -768,3 +768,66 @@ void SynthBase::ValueChangedCallback::messageCallback() {
+     }
+   }
+ }
++
++
++// AI MIDI Studio (experimental, no forma parte de Vital): render de una lista de eventos.
++// Una línea por evento:  <segundo> <1=on|0=off> <nota> <velocity 0-127>
++bool SynthBase::renderEventsToFile(File events, File out, int sample_rate, float seconds) {
++  static constexpr int kPreProcessSamples = 44100;
++  static constexpr int kBufferSize = 64;
++  struct Ev { double t; int on; int note; float vel; };
++  std::vector<Ev> evs;
++  StringArray lines;
++  events.readLines(lines);
++  for (const String& l : lines) {
++    StringArray p;
++    p.addTokens(l.trim(), " ", "");
++    p.removeEmptyStrings();
++    if (p.size() < 4) continue;
++    evs.push_back({ p[0].getDoubleValue(), p[1].getIntValue(), p[2].getIntValue(), p[3].getFloatValue() / 127.0f });
++  }
++  std::stable_sort(evs.begin(), evs.end(), [](const Ev& a, const Ev& b) {
++    if (a.t != b.t) return a.t < b.t;
++    return a.on < b.on;
++  });
++  ScopedLock lock(getCriticalSection());
++  processModulationChanges();
++  engine_->setSampleRate(sample_rate);
++  engine_->setBpm(120.0f);
++  engine_->updateAllModulationSwitches();
++  double sample_time = 1.0 / sample_rate;
++  double current_time = -kPreProcessSamples * sample_time;
++  for (int samples = 0; samples < kPreProcessSamples; samples += kBufferSize) {
++    engine_->correctToTime(current_time);
++    current_time += kBufferSize * sample_time;
++    engine_->process(kBufferSize);
++  }
++  out.deleteFile();
++  std::unique_ptr<FileOutputStream> file_stream = out.createOutputStream();
++  WavAudioFormat wav_format;
++  std::unique_ptr<AudioFormatWriter> writer(wav_format.createWriterFor(file_stream.get(), sample_rate, 2, 24, {}, 0));
++  if (writer == nullptr) return false;
++  file_stream.release();
++  int total_samples = (int)(seconds * sample_rate);
++  std::unique_ptr<float[]> left_buffer = std::make_unique<float[]>(kBufferSize);
++  std::unique_ptr<float[]> right_buffer = std::make_unique<float[]>(kBufferSize);
++  float* buffers[2] = { left_buffer.get(), right_buffer.get() };
++  const vital::mono_float* engine_output = (const vital::mono_float*)engine_->output(0)->buffer;
++  size_t next = 0;
++  for (int samples = 0; samples < total_samples; samples += kBufferSize) {
++    while (next < evs.size() && (int)std::floor(evs[next].t * sample_rate) < samples + kBufferSize) {
++      int offset = std::max(0, (int)std::floor(evs[next].t * sample_rate) - samples);
++      if (evs[next].on) engine_->noteOn(evs[next].note, evs[next].vel, offset, 0);
++      else engine_->noteOff(evs[next].note, 0.5f, offset, 0);
++      ++next;
++    }
++    engine_->correctToTime(samples * sample_time);
++    engine_->process(kBufferSize);
++    for (int i = 0; i < kBufferSize; ++i) {
++      left_buffer[i] = engine_output[vital::poly_float::kSize * i];
++      right_buffer[i] = engine_output[vital::poly_float::kSize * i + 1];
++    }
++    writer->writeFromFloatArrays(buffers, 2, kBufferSize);
++  }
++  return true;
++}
+diff --git a/src/common/synth_base.h b/src/common/synth_base.h
+index 246c14b..17fed3f 100644
+--- a/src/common/synth_base.h
++++ b/src/common/synth_base.h
+@@ -84,6 +84,8 @@ class SynthBase : public MidiManager::Listener {
+     void loadInitPreset();
+     bool loadFromFile(File preset, std::string& error);
+     void renderAudioToFile(File file, float seconds, float bpm, std::vector<int> notes, bool render_images);
++    // AI MIDI Studio (experimental): renderiza una lista de eventos (segundo, on/off, nota, velocity) a WAV.
++    bool renderEventsToFile(File events, File out, int sample_rate, float seconds);
+     void renderAudioForResynthesis(float* data, int samples, int note);
+     bool saveToFile(File preset);
+     bool saveToActiveFile();
+diff --git a/src/headless/main.cpp b/src/headless/main.cpp
+index 38cc025..2529d7b 100644
+--- a/src/headless/main.cpp
++++ b/src/headless/main.cpp
+@@ -129,6 +129,18 @@ bool loadFromCommandLine(HeadlessSynth& synth, const String& command_line) {
+ 
+ int main(int argc, const char* argv[]) {
+   HeadlessSynth headless_synth;
++
++  // AI MIDI Studio (experimental): vital --render-events preset.vital eventos.txt salida.wav sr segundos
++  if (argc >= 7 && std::string(argv[1]) == "--render-events") {
++    std::string error;
++    File preset = File::getCurrentWorkingDirectory().getChildFile(String(argv[2]));
++    if (!headless_synth.loadFromFile(preset, error)) { std::cerr << "ERROR preset: " << error << std::endl; return 2; }
++    File eventos = File::getCurrentWorkingDirectory().getChildFile(String(argv[3]));
++    File salida = File::getCurrentWorkingDirectory().getChildFile(String(argv[4]));
++    if (!headless_synth.renderEventsToFile(eventos, salida, String(argv[5]).getIntValue(), String(argv[6]).getFloatValue())) {
++      std::cerr << "ERROR render" << std::endl; return 3; }
++    return 0;
++  }
+   
+   bool last_arg_was_option = false;
+   for (int i = 1; i < argc; ++i) {
