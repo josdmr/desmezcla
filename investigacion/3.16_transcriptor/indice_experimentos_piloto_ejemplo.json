@@ -1,5 +1,5 @@
 {
- "version": "piloto-v4/capa-v1",
+ "version": "piloto-v5/capa-v2",
  "clips": {
   "vital__Bass_Abyss_dinamica_mono": {
    "banco": "vital",
@@ -15,7 +15,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.0039,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -172,7 +174,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 24,
-   "ataque_medido_s": 0.0039,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -313,6 +317,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [
     {
@@ -527,6 +533,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": 0.0157,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -651,7 +659,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
-   "ataque_medido_s": 0.0041,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -808,7 +818,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 26,
-   "ataque_medido_s": 0.0049,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -948,7 +960,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
-   "ataque_medido_s": 0.0117,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 4.8,
@@ -1145,6 +1159,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 7,
    "ataque_medido_s": 0.0185,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -1268,7 +1284,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 7,
-   "ataque_medido_s": 0.0351,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -1295,7 +1313,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 29,
-   "ataque_medido_s": 0.0765,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -1321,6 +1341,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -1340,6 +1362,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
    "ataque_medido_s": 0.09825,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -1399,7 +1423,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 7,
-   "ataque_medido_s": 0.0039,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -1417,8 +1443,7 @@
    "clip": "Bass_Call_Me_Distorted_intervalos_sucesivos",
    "categoria": "bass",
    "grupos": [
-    "intervalo_amplio_sucesivo",
-    "ataques_lentos_medidos"
+    "intervalo_amplio_sucesivo"
    ],
    "familia": "Bass",
    "preset": "Call Me Distorted.vital",
@@ -1427,7 +1452,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 28,
-   "ataque_medido_s": 0.2369,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -1444,9 +1471,7 @@
    "banco": "vital",
    "clip": "Bass_Call_Me_Distorted_melodia",
    "categoria": "bass",
-   "grupos": [
-    "ataques_lentos_medidos"
-   ],
+   "grupos": [],
    "familia": "Bass",
    "preset": "Call Me Distorted.vital",
    "programa_gm": null,
@@ -1454,7 +1479,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
-   "ataque_medido_s": 0.248,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -1485,6 +1512,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": 0.0714,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -1546,7 +1575,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 7,
-   "ataque_medido_s": 0.0164,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -1703,7 +1734,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 25,
-   "ataque_medido_s": 0.0105,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -1844,6 +1877,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [
     {
@@ -2050,6 +2085,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
    "ataque_medido_s": 0.0112,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -2175,7 +2212,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 4,
-   "ataque_medido_s": 0.0176,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -2332,7 +2371,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 22,
-   "ataque_medido_s": 0.0074,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -2472,7 +2513,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
-   "ataque_medido_s": 0.1214,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 3.8,
@@ -2613,6 +2656,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
    "ataque_medido_s": 0.01585,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -2729,8 +2774,7 @@
    "clip": "Bass_Fat_Korgi_dinamica_mono",
    "categoria": "bass",
    "grupos": [
-    "capas_octava",
-    "ataques_lentos_medidos"
+    "capas_octava"
    ],
    "familia": "Bass",
    "preset": "Fat Korgi.vital",
@@ -2739,7 +2783,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 7,
-   "ataque_medido_s": 0.3178,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -2896,7 +2942,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 25,
-   "ataque_medido_s": 0.0855,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -3037,6 +3085,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 2,
    "ataques_por_nota": [
     {
      "inicio": 4.15,
@@ -3244,8 +3294,7 @@
    "clip": "Bass_Fat_Korgi_registros",
    "categoria": "bass",
    "grupos": [
-    "capas_octava",
-    "ataques_lentos_medidos"
+    "capas_octava"
    ],
    "familia": "Bass",
    "preset": "Fat Korgi.vital",
@@ -3254,7 +3303,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
-   "ataque_medido_s": 0.3044,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -3380,7 +3431,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
-   "ataque_medido_s": 0.1414,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -3537,7 +3590,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 28,
-   "ataque_medido_s": 0.0098,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -3677,7 +3732,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
-   "ataque_medido_s": 0.009300000000000001,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -3879,6 +3936,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
    "ataque_medido_s": 0.009850000000000001,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -4003,7 +4062,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
-   "ataque_medido_s": 0.0041,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -4160,7 +4221,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 26,
-   "ataque_medido_s": 0.0085,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -4301,6 +4364,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [
     {
@@ -4475,6 +4540,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": 0.01345,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -4598,7 +4665,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
-   "ataque_medido_s": 0.0034,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -4625,7 +4694,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 28,
-   "ataque_medido_s": 0.0046,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -4642,9 +4713,7 @@
    "banco": "vital",
    "clip": "Bass_Sub_melodia",
    "categoria": "bass",
-   "grupos": [
-    "ataques_lentos_medidos"
-   ],
+   "grupos": [],
    "familia": "Bass",
    "preset": "Sub.vital",
    "programa_gm": null,
@@ -4652,7 +4721,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
-   "ataque_medido_s": 0.36865000000000003,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 1.75,
@@ -4685,6 +4756,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": 0.27095,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -4744,7 +4817,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
-   "ataque_medido_s": 0.0029,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -4771,7 +4846,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 27,
-   "ataque_medido_s": 0.0024,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -4796,7 +4873,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 7,
-   "ataque_medido_s": 0.00545,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 1.5,
@@ -4827,6 +4906,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
    "ataque_medido_s": 0.0068000000000000005,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -4879,8 +4960,7 @@
    "clip": "Keys_Rhodeland_ataques_escalonados",
    "categoria": "piano",
    "grupos": [
-    "acordes_3_4",
-    "ataques_lentos_medidos"
+    "acordes_3_4"
    ],
    "familia": "Keys",
    "preset": "Rhodeland.vital",
@@ -4889,7 +4969,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.6707000000000001,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -4923,6 +5005,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -4942,6 +5026,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 5.25,
@@ -4969,6 +5055,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": 0.3483,
+   "ataques_validos": 3,
+   "ataques_descartados": 5,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -5030,7 +5118,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.0034,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -5315,7 +5405,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 24,
-   "ataque_medido_s": 0.0041,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -5558,8 +5650,7 @@
    "clip": "Lead_Blinded_by_the_Lead_melodia",
    "categoria": "other",
    "grupos": [
-    "capas_octava",
-    "ataques_lentos_medidos"
+    "capas_octava"
    ],
    "familia": "Lead",
    "preset": "Blinded by the Lead.vital",
@@ -5568,7 +5659,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
-   "ataque_medido_s": 0.2209,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -5932,7 +6025,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.0078,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6123,7 +6218,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.0054,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6157,6 +6254,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -6175,7 +6274,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 5,
-   "ataque_medido_s": 0.0064,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6201,6 +6302,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
    "ataque_medido_s": 0.0041,
+   "ataques_validos": 7,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6260,7 +6363,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
-   "ataque_medido_s": 0.0029,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6287,7 +6392,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 29,
-   "ataque_medido_s": 0.0027,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6313,6 +6420,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 3,
    "ataques_por_nota": [
     {
      "inicio": 1.85,
@@ -6347,7 +6456,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
-   "ataque_medido_s": 0.0037,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6407,7 +6518,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.0024,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6434,7 +6547,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 24,
-   "ataque_medido_s": 0.0023,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6460,6 +6575,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 3,
    "ataques_por_nota": [
     {
      "inicio": 3.3,
@@ -6494,7 +6611,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.0042,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6554,7 +6673,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 6,
-   "ataque_medido_s": 0.0197,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6581,7 +6702,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 24,
-   "ataque_medido_s": 0.0193,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6606,7 +6729,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
-   "ataque_medido_s": 0.0251,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 2,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6641,7 +6766,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
-   "ataque_medido_s": 0.0239,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6703,7 +6830,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.1485,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6731,7 +6860,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 24,
-   "ataque_medido_s": 0.0915,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6759,6 +6890,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 3,
    "ataques_por_nota": [
     {
      "inicio": 1.2,
@@ -6795,7 +6928,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
-   "ataque_medido_s": 0.0971,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6855,7 +6990,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.0058,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6873,8 +7010,7 @@
    "clip": "Lead_Hardest_Lead_intervalos_sucesivos",
    "categoria": "other",
    "grupos": [
-    "intervalo_amplio_sucesivo",
-    "ataques_lentos_medidos"
+    "intervalo_amplio_sucesivo"
    ],
    "familia": "Lead",
    "preset": "Hardest Lead.vital",
@@ -6883,7 +7019,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 30,
-   "ataque_medido_s": 0.2566,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6909,6 +7047,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 5.15,
@@ -6933,7 +7073,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
-   "ataque_medido_s": 0.0122,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -6995,7 +7137,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 7,
-   "ataque_medido_s": 0.0105,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7023,7 +7167,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 24,
-   "ataque_medido_s": 0.0105,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7051,6 +7197,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 3,
    "ataques_por_nota": [
     {
      "inicio": 1.95,
@@ -7087,7 +7235,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
-   "ataque_medido_s": 0.0141,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7147,7 +7297,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 6,
-   "ataque_medido_s": 0.0021,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7174,7 +7326,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 26,
-   "ataque_medido_s": 0.0021,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7200,6 +7354,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -7218,7 +7374,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
-   "ataque_medido_s": 0.002,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7278,7 +7436,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.0085,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7305,7 +7465,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 26,
-   "ataque_medido_s": 0.0115,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7330,7 +7492,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
-   "ataque_medido_s": 0.0086,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 2,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7365,7 +7529,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.01355,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 6,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7428,7 +7594,9 @@
    "max_alturas_simultaneas": 3,
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.0049,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 12,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7635,6 +7803,8 @@
    "intervalo_simultaneo_max": 28,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0049499999999999995,
+   "ataques_validos": 4,
+   "ataques_descartados": 4,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7763,6 +7933,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0047,
+   "ataques_validos": 3,
+   "ataques_descartados": 9,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -7941,7 +8113,9 @@
    "max_alturas_simultaneas": 2,
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.0053,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 6,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -8066,7 +8240,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 6,
-   "ataque_medido_s": 0.0048,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -8093,7 +8269,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 24,
-   "ataque_medido_s": 0.005,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -8118,7 +8296,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
-   "ataque_medido_s": 0.0039,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -8149,6 +8329,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
    "ataque_medido_s": 0.0043,
+   "ataques_validos": 7,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -8213,7 +8395,9 @@
    "max_alturas_simultaneas": 6,
    "intervalo_simultaneo_max": 21,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.0035,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 18,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -8499,6 +8683,8 @@
    "intervalo_simultaneo_max": 31,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.00345,
+   "ataques_validos": 4,
+   "ataques_descartados": 4,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -8628,6 +8814,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0056500000000000005,
+   "ataques_validos": 6,
+   "ataques_descartados": 6,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -8808,6 +8996,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.00375,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -8932,7 +9122,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
-   "ataque_medido_s": 0.021,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -8950,8 +9142,7 @@
    "clip": "Lead_Susan_intervalos_sucesivos",
    "categoria": "other",
    "grupos": [
-    "intervalo_amplio_sucesivo",
-    "ataques_lentos_medidos"
+    "intervalo_amplio_sucesivo"
    ],
    "familia": "Lead",
    "preset": "Susan.vital",
@@ -8960,7 +9151,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 29,
-   "ataque_medido_s": 0.3161,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -8977,9 +9170,7 @@
    "banco": "vital",
    "clip": "Lead_Susan_melodia",
    "categoria": "other",
-   "grupos": [
-    "ataques_lentos_medidos"
-   ],
+   "grupos": [],
    "familia": "Lead",
    "preset": "Susan.vital",
    "programa_gm": null,
@@ -8987,7 +9178,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
-   "ataque_medido_s": 0.2245,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 2,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -9014,9 +9207,7 @@
    "banco": "vital",
    "clip": "Lead_Susan_registros",
    "categoria": "other",
-   "grupos": [
-    "ataques_lentos_medidos"
-   ],
+   "grupos": [],
    "familia": "Lead",
    "preset": "Susan.vital",
    "programa_gm": null,
@@ -9024,7 +9215,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
-   "ataque_medido_s": 0.5047,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -9087,6 +9280,8 @@
    "intervalo_simultaneo_max": 16,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0039,
+   "ataques_validos": 11,
+   "ataques_descartados": 3,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -9179,6 +9374,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0052,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -9241,6 +9438,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.00415,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -9321,6 +9520,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.00395,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -9374,8 +9575,7 @@
    "categoria": "other",
    "grupos": [
     "acordes_3_4",
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "Blinded by the Pad.vital",
@@ -9384,7 +9584,9 @@
    "max_alturas_simultaneas": 3,
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.6364,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -9419,6 +9621,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -9440,6 +9644,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -9451,8 +9657,7 @@
    "clip": "Pad_Blinded_by_the_Pad_registros",
    "categoria": "other",
    "grupos": [
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "Blinded by the Pad.vital",
@@ -9461,7 +9666,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.4797,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -9518,8 +9725,7 @@
     "acordes_5_6",
     "intervalo_amplio_simultaneo",
     "capas_octava",
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "Fluuuuuuume.vital",
@@ -9528,7 +9734,9 @@
    "max_alturas_simultaneas": 6,
    "intervalo_simultaneo_max": 24,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.3286,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 18,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -9964,8 +10172,7 @@
    "grupos": [
     "intervalo_amplio_simultaneo",
     "capas_octava",
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "Fluuuuuuume.vital",
@@ -9974,7 +10181,9 @@
    "max_alturas_simultaneas": 2,
    "intervalo_simultaneo_max": 31,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.5207,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 6,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -10169,6 +10378,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.518,
+   "ataques_validos": 3,
+   "ataques_descartados": 9,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -10435,8 +10646,7 @@
    "categoria": "other",
    "grupos": [
     "capas_octava",
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "Fluuuuuuume.vital",
@@ -10445,7 +10655,9 @@
    "max_alturas_simultaneas": 2,
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.8563,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 6,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -10628,8 +10840,7 @@
    "categoria": "other",
    "grupos": [
     "acordes_3_4",
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "Hooke's Law.vital",
@@ -10638,7 +10849,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.9439,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -10673,6 +10886,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -10695,6 +10910,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
    "ataque_medido_s": 0.2819,
+   "ataques_validos": 3,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 3.8,
@@ -10738,6 +10955,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
    "ataque_medido_s": 0.22465,
+   "ataques_validos": 6,
+   "ataques_descartados": 2,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -10793,8 +11012,7 @@
     "acordes_6",
     "acordes_5_6",
     "intervalo_amplio_simultaneo",
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "I Let You Down.vital",
@@ -10803,7 +11021,9 @@
    "max_alturas_simultaneas": 6,
    "intervalo_simultaneo_max": 24,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.3541,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 18,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -10917,8 +11137,7 @@
    "categoria": "other",
    "grupos": [
     "intervalo_amplio_simultaneo",
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "I Let You Down.vital",
@@ -10927,7 +11146,9 @@
    "max_alturas_simultaneas": 2,
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.4511,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 6,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -10992,6 +11213,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.3155,
+   "ataques_validos": 3,
+   "ataques_descartados": 9,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11064,8 +11287,7 @@
    "clip": "Pad_I_Let_You_Down_octava_en_partitura",
    "categoria": "other",
    "grupos": [
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "I Let You Down.vital",
@@ -11074,7 +11296,9 @@
    "max_alturas_simultaneas": 2,
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.5888,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 6,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11137,7 +11361,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.0027,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11172,6 +11398,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -11192,7 +11420,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
-   "ataque_medido_s": 0.0027,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11219,7 +11449,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.0037999999999999996,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 6,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11285,6 +11517,8 @@
    "intervalo_simultaneo_max": 21,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.8864,
+   "ataques_validos": 13,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11408,6 +11642,8 @@
    "intervalo_simultaneo_max": 31,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0578,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11472,6 +11708,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.19665,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11555,6 +11793,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.56225,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11616,7 +11856,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.0033,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11650,6 +11892,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -11669,6 +11913,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -11679,9 +11925,7 @@
    "banco": "vital",
    "clip": "Pad_Odessy_registros",
    "categoria": "other",
-   "grupos": [
-    "ataques_lentos_medidos"
-   ],
+   "grupos": [],
    "familia": "Pad",
    "preset": "Odessy.vital",
    "programa_gm": null,
@@ -11689,7 +11933,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.5127,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11753,6 +11999,8 @@
    "intervalo_simultaneo_max": 21,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0404,
+   "ataques_validos": 14,
+   "ataques_descartados": 6,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11875,6 +12123,8 @@
    "intervalo_simultaneo_max": 31,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.12135,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -11937,6 +12187,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.148,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12017,6 +12269,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.1025,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12069,8 +12323,7 @@
    "clip": "Pad_Question_Mark_ataques_escalonados",
    "categoria": "other",
    "grupos": [
-    "acordes_3_4",
-    "ataques_lentos_medidos"
+    "acordes_3_4"
    ],
    "familia": "Pad",
    "preset": "Question Mark.vital",
@@ -12079,7 +12332,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.6573,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12113,6 +12368,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -12123,9 +12380,7 @@
    "banco": "vital",
    "clip": "Pad_Question_Mark_melodia",
    "categoria": "other",
-   "grupos": [
-    "ataques_lentos_medidos"
-   ],
+   "grupos": [],
    "familia": "Pad",
    "preset": "Question Mark.vital",
    "programa_gm": null,
@@ -12133,7 +12388,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
-   "ataque_medido_s": 0.35005,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12160,9 +12417,7 @@
    "banco": "vital",
    "clip": "Pad_Question_Mark_registros",
    "categoria": "other",
-   "grupos": [
-    "ataques_lentos_medidos"
-   ],
+   "grupos": [],
    "familia": "Pad",
    "preset": "Question Mark.vital",
    "programa_gm": null,
@@ -12170,7 +12425,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
-   "ataque_medido_s": 0.4193,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12235,6 +12492,8 @@
    "intervalo_simultaneo_max": 14,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.3941,
+   "ataques_validos": 19,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12353,6 +12612,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.20955000000000001,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12416,6 +12677,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.17885,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12496,6 +12759,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0742,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12558,7 +12823,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.0089,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12593,6 +12860,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -12604,8 +12873,7 @@
    "clip": "Pad_Waiting_for_You_melodia",
    "categoria": "other",
    "grupos": [
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "Waiting for You.vital",
@@ -12614,7 +12882,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
-   "ataque_medido_s": 0.384,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12646,7 +12916,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.0059,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12702,8 +12974,7 @@
     "acordes_6",
     "acordes_5_6",
     "intervalo_amplio_simultaneo",
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "Wop Patty.vital",
@@ -12712,7 +12983,9 @@
    "max_alturas_simultaneas": 6,
    "intervalo_simultaneo_max": 24,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.2923,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 18,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12837,6 +13110,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.4655,
+   "ataques_validos": 4,
+   "ataques_descartados": 4,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12901,6 +13176,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 1.0277,
+   "ataques_validos": 3,
+   "ataques_descartados": 9,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -12973,8 +13250,7 @@
    "clip": "Pad_Wop_Patty_octava_en_partitura",
    "categoria": "other",
    "grupos": [
-    "unison",
-    "ataques_lentos_medidos"
+    "unison"
    ],
    "familia": "Pad",
    "preset": "Wop Patty.vital",
@@ -12983,7 +13259,9 @@
    "max_alturas_simultaneas": 2,
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.9285,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 6,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13036,8 +13314,7 @@
    "clip": "Bajo_bajo_dedos_ataques_escalonados",
    "categoria": "bass",
    "grupos": [
-    "acordes_3_4",
-    "ataques_lentos_medidos"
+    "acordes_3_4"
    ],
    "familia": "Bajo",
    "preset": "GM 33 (bajo_dedos)",
@@ -13046,7 +13323,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.6249,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13080,6 +13359,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -13099,6 +13380,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -13118,6 +13401,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": 0.023149999999999997,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13182,6 +13467,8 @@
    "intervalo_simultaneo_max": 24,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.004,
+   "ataques_validos": 20,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13304,6 +13591,8 @@
    "intervalo_simultaneo_max": 31,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0293,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13366,6 +13655,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.00815,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13446,6 +13737,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0146,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13499,7 +13792,6 @@
    "categoria": "other",
    "grupos": [
     "acordes_3_4",
-    "ataques_lentos_medidos",
     "instrumentos_gm_cuerdas_pads"
    ],
    "familia": "Cuerdas",
@@ -13509,7 +13801,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.6396,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13544,6 +13838,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -13568,6 +13864,8 @@
    "intervalo_simultaneo_max": 21,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.2729,
+   "ataques_validos": 9,
+   "ataques_descartados": 11,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13692,6 +13990,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.40354999999999996,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13756,6 +14056,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.28285000000000005,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13839,6 +14141,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.2894,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13891,7 +14195,6 @@
    "clip": "Cuerdas_cuerdas_melodia",
    "categoria": "other",
    "grupos": [
-    "ataques_lentos_medidos",
     "instrumentos_gm_cuerdas_pads"
    ],
    "familia": "Cuerdas",
@@ -13901,7 +14204,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
-   "ataque_medido_s": 0.3248,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -13924,7 +14229,6 @@
    "clip": "Cuerdas_cuerdas_registros",
    "categoria": "other",
    "grupos": [
-    "ataques_lentos_medidos",
     "instrumentos_gm_cuerdas_pads"
    ],
    "familia": "Cuerdas",
@@ -13934,7 +14238,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
-   "ataque_medido_s": 0.1896,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14000,6 +14306,8 @@
    "intervalo_simultaneo_max": 24,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0157,
+   "ataques_validos": 20,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14123,6 +14431,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.03455,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14186,6 +14496,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0129,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14268,6 +14580,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.02375,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14333,6 +14647,8 @@
    "intervalo_simultaneo_max": 24,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.1119,
+   "ataques_validos": 20,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14456,6 +14772,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0797,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14519,6 +14837,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.1005,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14601,6 +14921,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.041650000000000006,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14663,7 +14985,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.0432,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14698,6 +15022,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -14719,6 +15045,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
    "ataque_medido_s": 0.012799999999999999,
+   "ataques_validos": 4,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.95,
@@ -14761,6 +15089,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": 0.02045,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14814,7 +15144,6 @@
    "categoria": "guitar",
    "grupos": [
     "acordes_3_4",
-    "ataques_lentos_medidos",
     "guitarras"
    ],
    "familia": "Guitarra",
@@ -14824,7 +15153,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.32315000000000005,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14859,6 +15190,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -14870,7 +15203,6 @@
    "clip": "Guitarra_guitarra_nylon_melodia",
    "categoria": "guitar",
    "grupos": [
-    "ataques_lentos_medidos",
     "guitarras"
    ],
    "familia": "Guitarra",
@@ -14880,7 +15212,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
-   "ataque_medido_s": 0.5112,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 4.45,
@@ -14908,6 +15242,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
    "ataque_medido_s": 0.01735,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -14971,6 +15307,8 @@
    "intervalo_simultaneo_max": 21,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0532,
+   "ataques_validos": 20,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15083,8 +15421,7 @@
    "clip": "Piano_piano_electrico_ataques_escalonados",
    "categoria": "piano",
    "grupos": [
-    "acordes_3_4",
-    "ataques_lentos_medidos"
+    "acordes_3_4"
    ],
    "familia": "Piano",
    "preset": "GM 4 (piano_electrico)",
@@ -15093,7 +15430,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.6047,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15127,6 +15466,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -15146,6 +15487,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -15165,6 +15508,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": 0.0049499999999999995,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15227,6 +15572,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.02685,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15289,6 +15636,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.06355,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15369,6 +15718,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.02005,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15432,6 +15783,8 @@
    "intervalo_simultaneo_max": 21,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0279,
+   "ataques_validos": 20,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15554,6 +15907,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.00455,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15616,6 +15971,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.01745,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15696,6 +16053,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.01395,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15749,7 +16108,6 @@
    "categoria": "other",
    "grupos": [
     "acordes_3_4",
-    "ataques_lentos_medidos",
     "instrumentos_gm_cuerdas_pads"
    ],
    "familia": "Sinte",
@@ -15759,7 +16117,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.8768,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15794,6 +16154,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -15815,6 +16177,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 11,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -15826,7 +16190,6 @@
    "clip": "Sinte_pad_calido_registros",
    "categoria": "other",
    "grupos": [
-    "ataques_lentos_medidos",
     "instrumentos_gm_cuerdas_pads"
    ],
    "familia": "Sinte",
@@ -15836,7 +16199,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
-   "ataque_medido_s": 0.558,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -15901,6 +16266,8 @@
    "intervalo_simultaneo_max": 21,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.4259,
+   "ataques_validos": 20,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16024,6 +16391,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.36035,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16087,6 +16456,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.44115,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16169,6 +16540,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.35085,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16221,8 +16594,7 @@
    "clip": "Viento_flauta_ataques_escalonados",
    "categoria": "other",
    "grupos": [
-    "acordes_3_4",
-    "ataques_lentos_medidos"
+    "acordes_3_4"
    ],
    "familia": "Viento",
    "preset": "GM 73 (flauta)",
@@ -16231,7 +16603,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.71595,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16265,6 +16639,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -16284,6 +16660,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": 0.0998,
+   "ataques_validos": 4,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16326,6 +16704,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
    "ataque_medido_s": 0.15425,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16387,7 +16767,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.09385,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16421,6 +16803,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -16440,6 +16824,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": 0.1028,
+   "ataques_validos": 3,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16475,6 +16861,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
    "ataque_medido_s": 0.091,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16538,6 +16926,8 @@
    "intervalo_simultaneo_max": 21,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0304,
+   "ataques_validos": 20,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16660,6 +17050,8 @@
    "intervalo_simultaneo_max": 31,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0493,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16722,6 +17114,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.026000000000000002,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16802,6 +17196,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.02935,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16865,6 +17261,8 @@
    "intervalo_simultaneo_max": 21,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0684,
+   "ataques_validos": 20,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -16987,6 +17385,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0759,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17049,6 +17449,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.1047,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17129,6 +17531,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.06955,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17182,7 +17586,6 @@
    "categoria": "vocals",
    "grupos": [
     "acordes_3_4",
-    "ataques_lentos_medidos",
     "voces"
    ],
    "familia": "Voz",
@@ -17192,7 +17595,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.8439,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17227,6 +17632,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -17249,6 +17656,8 @@
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 9,
    "ataque_medido_s": 0.2185,
+   "ataques_validos": 3,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17281,7 +17690,6 @@
    "clip": "Voz_coro_aahs_registros",
    "categoria": "vocals",
    "grupos": [
-    "ataques_lentos_medidos",
     "voces"
    ],
    "familia": "Voz",
@@ -17291,7 +17699,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 8,
-   "ataque_medido_s": 0.4794,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 7,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17357,6 +17767,8 @@
    "intervalo_simultaneo_max": 24,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0363,
+   "ataques_validos": 20,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17480,6 +17892,8 @@
    "intervalo_simultaneo_max": 31,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.045950000000000005,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17543,6 +17957,8 @@
    "intervalo_simultaneo_max": 7,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.0294,
+   "ataques_validos": 12,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17625,6 +18041,8 @@
    "intervalo_simultaneo_max": 12,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": 0.02935,
+   "ataques_validos": 8,
+   "ataques_descartados": 0,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17687,7 +18105,9 @@
    "max_alturas_simultaneas": 4,
    "intervalo_simultaneo_max": 11,
    "intervalo_sucesivo_max": 0,
-   "ataque_medido_s": 0.0313,
+   "ataque_medido_s": null,
+   "ataques_validos": 1,
+   "ataques_descartados": 1,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17722,6 +18142,8 @@
    "intervalo_simultaneo_max": 36,
    "intervalo_sucesivo_max": 0,
    "ataque_medido_s": null,
+   "ataques_validos": 0,
+   "ataques_descartados": 0,
    "ataques_por_nota": [],
    "capas_medidas": [],
    "capas_octava_incluidas": 0,
@@ -17733,7 +18155,6 @@
    "clip": "Voz_voz_sint_melodia",
    "categoria": "vocals",
    "grupos": [
-    "ataques_lentos_medidos",
     "voces"
    ],
    "familia": "Voz",
@@ -17743,7 +18164,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 12,
-   "ataque_medido_s": 0.21565,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 2,
    "ataques_por_nota": [
     {
      "inicio": 0.3,
@@ -17785,7 +18208,9 @@
    "max_alturas_simultaneas": 1,
    "intervalo_simultaneo_max": 0,
    "intervalo_sucesivo_max": 10,
-   "ataque_medido_s": 0.0544,
+   "ataque_medido_s": null,
+   "ataques_validos": 2,
+   "ataques_descartados": 6,
    "ataques_por_nota": [
     {
      "inicio": 0.3,

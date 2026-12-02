@@ -17,7 +17,7 @@ Dos verdades (dos representaciones del MISMO audio: nunca se reparten entre part
                      REGLA_CAPA (abajo), sin duplicados (misma altura y mismos tiempos = una nota). Cada capa guarda sus
                      medidas en indice.json para poder auditar la decisión.
 
-REGLA_CAPA «capa-v1»: en la ventana de la nota (de +50 ms a +450 ms, como mínimo 3 cuadros CQT válidos):
+REGLA_CAPA «capa-v2»: solo capas «C_» a 12 o 24 semitonos (OCTAVAS) de su altura principal; en la ventana de la nota (de +50 ms a +450 ms, como mínimo 3 cuadros CQT válidos):
   nivel de la capa >= nivel de su altura principal - 30 dB   (relativo a su propia nota, no al máximo del clip), y
   nivel de la capa >= ruido local de esa tecla + 6 dB        (ruido local = percentil 10 de la tecla en todo el clip)
 
@@ -27,7 +27,8 @@ Grupos (desde la partitura, el audio o datos estructurados; nunca desde el nombr
   intervalo_amplio_sucesivo     dos notas consecutivas que suenan solas a >= 19 semitonos
   capas_octava                  alguna capa de octava incluida en principal+octavas
   unison                        SOLO banco vital: preset con >= 5 voces de unison en una capa
-  ataques_lentos_medidos        mediana >= 0,15 s del tiempo de subida 10 %->90 % en notas aisladas y sin energía residual
+  ataques_lentos_medidos        mediana >= 0,15 s del tiempo de subida 10 %->90 % en notas aisladas y sin energía residual,
+                                con al menos MIN_ATAQUES notas válidas (si no, el clip no se clasifica por su ataque)
   instrumentos_gm_cuerdas_pads  programa GM 48, 49 u 89, leído del índice estructurado del banco (no implica ataque lento)
   guitarras / voces             por familia
 
@@ -44,7 +45,9 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION_PREPARACION = "piloto-v4/capa-v1"
+VERSION_PREPARACION = "piloto-v5/capa-v2"
+OCTAVAS = (12, 24)          # una capa «C_» solo se acepta si está a 12 o 24 semitonos de su altura principal
+MIN_ATAQUES = 3            # notas válidas necesarias para clasificar un clip por su ataque
 CAT_FAMILIA = {"Bass": "bass", "Bajo": "bass", "Lead": "other", "Pad": "other", "Keys": "piano", "Piano": "piano",
                "Teclados": "piano", "Guitarra": "guitar", "Voz": "vocals", "Cuerdas": "other", "Viento": "other", "Sinte": "other"}
 CAMPOS_ETIQUETA = ("clip", "escenario", "familia", "preset", "notas")
@@ -55,8 +58,17 @@ FPS = 22050 / 256
 PROGRAMAS_CUERDAS_PADS = {48, 49, 89}
 
 
+def _sin_claves_repetidas(pares):
+    d = {}
+    for k, v in pares:
+        if k in d:
+            raise ValueError(f"clave JSON repetida: {k!r}")
+        d[k] = v
+    return d
+
+
 def leer_json(p: Path):
-    return json.loads(Path(p).read_text(encoding="utf-8"))
+    return json.loads(Path(p).read_text(encoding="utf-8"), object_pairs_hook=_sin_claves_repetidas)
 
 
 def escribir_json(p: Path, d):
@@ -141,7 +153,7 @@ def medir_capa(db, s, e, altura_capa, altura_principal) -> dict:
     """REGLA_CAPA capa-v1. Devuelve las medidas y la decisión (o la razón para no decidir)."""
     nc = nivel_segmento(db, altura_capa, s, e); npri = nivel_segmento(db, altura_principal, s, e)
     k = int(altura_capa) - 21
-    ruido = float(np.percentile(db[k], 10)) if 0 <= k < db.shape[0] else None
+    ruido = float(np.percentile(db[k], 10)) if 0 <= k < db.shape[0] and db.shape[1] >= 3 else None
     if nc is None or npri is None or ruido is None:
         return {"audible": False, "razon": "segmento sin cuadros válidos o fuera de rango"}
     rel, sobre = nc - npri, nc - ruido
@@ -167,7 +179,11 @@ def ataques_medidos(y, notas, sr=22050) -> list[dict]:
         previo = env[max(0, i0 - int(0.06 * sr)):max(0, i0 - int(0.01 * sr))]
         if previo.size and float(previo.max()) > 0.1 * pico:
             out.append({"inicio": s, "altura": p, "descartada": "energía residual antes del inicio"}); continue
+        if not (np.any(seg >= 0.1 * pico) and np.any(seg >= 0.9 * pico)):
+            out.append({"inicio": s, "altura": p, "descartada": "no alcanza el 10 % o el 90 % del pico"}); continue
         t10 = int(np.argmax(seg >= 0.1 * pico)); t90 = int(np.argmax(seg >= 0.9 * pico))
+        if t90 < t10:
+            out.append({"inicio": s, "altura": p, "descartada": "el 90 % llega antes que el 10 %"}); continue
         out.append({"inicio": s, "altura": p, "subida_s": round((t90 - t10) / sr, 4)})
     return out
 
@@ -186,10 +202,26 @@ def validar_etiqueta(et: dict, origen: Path):
         raise ValueError(f"{origen}: el archivo no se llama como su clip ({et['clip']})")
     if not SEGURO.match(et["clip"]):
         raise ValueError(f"{origen}: el clip «{et['clip']}» tiene caracteres no permitidos")
-    for n in et["notas"]:
+    def altura_ok(x):
+        return isinstance(x, (int, float)) and not isinstance(x, bool) and np.isfinite(x) and float(x) == int(x) and 0 <= int(x) <= 127
+    if not isinstance(et["notas"], list) or not et["notas"]:
+        raise ValueError(f"{origen}: «notas» debe ser una lista no vacía")
+    for i, n in enumerate(et["notas"]):
         for c in ("inicio", "fin", "altura_principal", "capas"):
             if c not in n:
-                raise ValueError(f"{origen}: una nota no tiene «{c}»")
+                raise ValueError(f"{origen}: la nota {i} no tiene «{c}»")
+        s, e = n["inicio"], n["fin"]
+        if not all(isinstance(x, (int, float)) and not isinstance(x, bool) and np.isfinite(x) for x in (s, e)):
+            raise ValueError(f"{origen}: la nota {i} tiene inicio/fin no numérico o no finito")
+        if s < 0 or e <= s:
+            raise ValueError(f"{origen}: la nota {i} tiene inicio negativo o duración <= 0 ({s}, {e})")
+        if not altura_ok(n["altura_principal"]):
+            raise ValueError(f"{origen}: la nota {i} tiene una altura principal no válida ({n['altura_principal']})")
+        if not isinstance(n["capas"], list):
+            raise ValueError(f"{origen}: «capas» de la nota {i} no es una lista")
+        for c in n["capas"]:
+            if not isinstance(c, dict) or not isinstance(c.get("clase"), str) or not altura_ok(c.get("altura")):
+                raise ValueError(f"{origen}: la nota {i} tiene una capa mal formada ({c})")
 
 
 def programas_gm(ruta: Path) -> dict:
@@ -232,12 +264,18 @@ def preparar(pilotos: dict, salida: Path):
                       "md5_etiquetas": md5(f), "version": VERSION_PREPARACION}
             cat = CAT_FAMILIA.get(et["familia"], "other")
             y, _ = librosa.load(str(audio), sr=22050, mono=True)
+            if y.size < int(0.1 * 22050) or not np.all(np.isfinite(y)) or float(np.max(np.abs(y))) <= 0:
+                raise ValueError(f"audio vacío, demasiado corto, silencioso o no finito: {audio}")
             db = cqt_db(y)
             principal = sin_duplicados([[n["inicio"], n["fin"], n["altura_principal"]] for n in et["notas"]])
             capas, medidas = [], []
             for n in et["notas"]:
                 for c in n["capas"]:
                     if c["clase"].startswith("C_") and c["altura"] != n["altura_principal"]:
+                        if abs(int(c["altura"]) - int(n["altura_principal"])) not in OCTAVAS:
+                            medidas.append({"inicio": n["inicio"], "altura": c["altura"], "principal": n["altura_principal"],
+                                            "audible": False, "razon": "clase C_ pero no está a 12 ni a 24 semitonos"})
+                            continue
                         m = medir_capa(db, n["inicio"], n["fin"], c["altura"], n["altura_principal"])
                         medidas.append({"inicio": n["inicio"], "altura": c["altura"], "principal": n["altura_principal"], **m})
                         if m["audible"]:
@@ -262,7 +300,7 @@ def preparar(pilotos: dict, salida: Path):
             ms = max_simultaneas(principal); isim = intervalo_simultaneo_max(principal); isuc = intervalo_sucesivo_max(principal)
             ataques = ataques_medidos(y, principal)
             vals = [x["subida_s"] for x in ataques if "subida_s" in x]
-            att = float(np.median(vals)) if vals else None
+            att = float(np.median(vals)) if len(vals) >= MIN_ATAQUES else None
             programa = gm.get(et["clip"]) if banco == "fluidsynth" else None
             grupos = []
             if 3 <= ms <= 4: grupos.append("acordes_3_4")
@@ -281,7 +319,8 @@ def preparar(pilotos: dict, salida: Path):
             indice[uid] = {"banco": banco, "clip": et["clip"], "categoria": cat, "grupos": grupos, "familia": et["familia"],
                            "preset": et["preset"], "programa_gm": programa, "escenario": et["escenario"],
                            "max_alturas_simultaneas": ms, "intervalo_simultaneo_max": isim, "intervalo_sucesivo_max": isuc,
-                           "ataque_medido_s": att, "ataques_por_nota": ataques, "capas_medidas": medidas,
+                           "ataque_medido_s": att, "ataques_validos": len(vals),
+                           "ataques_descartados": sum(1 for x in ataques if "descartada" in x), "ataques_por_nota": ataques, "capas_medidas": medidas,
                            "capas_octava_incluidas": len(capas), "notas_principal": len(principal), "notas_con_octavas": len(con_octavas)}
     escribir_json(salida / "indice.json", {"version": VERSION_PREPARACION, "clips": indice})
     return indice
@@ -311,6 +350,9 @@ def resumir(salida: Path, res_json: Path, sistemas=SISTEMAS):
             m = r.get(sis)
             if not isinstance(m, dict) or not all(c in m for c in ("tp", "fp", "fn", "n_ref", "n_est")):
                 faltan.append((k, sis)); continue
+            if not all(isinstance(m[c], int) and not isinstance(m[c], bool) and m[c] >= 0
+                       for c in ("tp", "fp", "fn", "n_ref", "n_est", "errores_octava", "duplicados") if c in m):
+                incoherentes.append((k, sis)); continue
             if m["tp"] + m["fn"] != m["n_ref"] or m["tp"] + m["fp"] != m["n_est"]:
                 incoherentes.append((k, sis)); continue
             for g in indice[uid]["grupos"] + ["TODOS"]:

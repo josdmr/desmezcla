@@ -289,20 +289,21 @@ def test_decidir_valida_entradas():
 def test_etiquetas_por_stem_y_uno_a_uno(tmp_path):
     d = carpeta(tmp_path, [(1.0, 1.5, 60)], {"piano": tono([(1.0, 1.5, 60)])})
     C = np.array([[1.0, 1.5, 60, 1, 1], [1.02, 1.5, 60, 1, 0], [1.0, 1.5, 62, 1, 0]], float)
-    assert HB.etiquetas(d, C, np.array(["piano"] * 3)).tolist() == [1, 0, 0]
+    assert HB.etiquetas(d, C, np.array(["piano"] * 3))[0].tolist() == [1, 0, 0]
 
 
 def test_etiquetas_rechaza_el_stem_equivocado(tmp_path):
     d = carpeta(tmp_path, [(1.0, 1.5, 60)], {"bass": tono([(1.0, 1.5, 60)], amp=0.4), "guitar": tono([(1.0, 1.5, 72)], amp=0.4)})
     C = np.array([[1.0, 1.5, 60, 1, 0], [1.01, 1.5, 60, 1, 0]], float)
-    assert HB.etiquetas(d, C, np.array(["guitar", "bass"])).tolist() == [0, 1]
+    assert HB.etiquetas(d, C, np.array(["guitar", "bass"]))[0].tolist() == [0, 1]
 
 
 def test_nota_real_en_un_stem_sin_candidatas(tmp_path):
     """La nota suena en el bajo; el bajo NO genera candidatas; la guitarra propone esa altura: debe ser negativa."""
     d = carpeta(tmp_path, [(1.0, 1.5, 60)], {"bass": tono([(1.0, 1.5, 60)], amp=0.4), "guitar": tono([(1.0, 1.5, 72)], amp=0.4)})
     C = np.array([[1.01, 1.5, 60, 1, 0]], float)
-    assert HB.etiquetas(d, C, np.array(["guitar"])).tolist() == [0]
+    y, ignorar = HB.etiquetas(d, C, np.array(["guitar"]))
+    assert y.tolist() == [0] and ignorar.tolist() == [False]
 
 
 def test_emparejamiento_optimo_supera_al_voraz():
@@ -314,7 +315,7 @@ def test_emparejamiento_optimo_supera_al_voraz():
 def test_etiquetas_usan_el_emparejamiento_optimo(tmp_path):
     d = carpeta(tmp_path, [(1.02, 1.5, 60), (0.97, 1.5, 60)], {"piano": tono([(0.97, 1.5, 60)])})
     C = np.array([[1.00, 1.5, 60, 1, 0], [1.06, 1.5, 60, 0, 1]], float)
-    assert HB.etiquetas(d, C, np.array(["piano", "piano"])).tolist() == [1, 1]
+    assert HB.etiquetas(d, C, np.array(["piano", "piano"]))[0].tolist() == [1, 1]
 
 
 def test_capa_de_octava_exige_solape():
@@ -356,6 +357,160 @@ def test_particiones_detectan_fuga(tmp_path):
         HB.comprobar_particiones(entreno=[(a,)], validacion=[(b,)])
 
 
-def test_esquema_incluye_huella_del_combinador():
-    e = HB.esquema()
-    assert e.startswith("h316-v3-") and len(e.split("-")[-1]) == 10
+def test_esquema_cambia_si_cambia_cualquier_dependencia(tmp_path):
+    deps = [tmp_path / "combinador.py", tmp_path / "transcriptor.py", tmp_path / "ia_a_midi.py", tmp_path / "modelo.joblib"]
+    for f in deps:
+        f.write_text("version 1")
+    e0 = HB.esquema(deps)
+    for f in deps:                                       # cambiar CUALQUIERA de ellas (también una auxiliar) cambia el esquema
+        f.write_text("version 2"); assert HB.esquema(deps) != e0; f.write_text("version 1")
+    assert HB.esquema(deps) == e0
+    nombres = {p.name for p in HB.archivos_dependencias()}
+    assert {"combinador.py", "transcriptor.py", "ia_a_midi.py", "transcriptor.joblib"} <= nombres
+
+
+# ----------------------------------------------------------------------------- tercera ronda
+def test_capa_c_que_no_es_octava_no_se_incluye(tmp_path):
+    b = tmp_path / "v"; (b / "audio").mkdir(parents=True); (b / "etiquetas").mkdir()
+    sf.write(str(b / "audio" / "c.wav"), tono([(0.2, 1.5, 48), (0.2, 1.5, 55), (0.2, 1.5, 72)]), SR)
+    capas = [{"altura": 55, "clase": "C_capa_de_octava"}, {"altura": 72, "clase": "C_capa_de_octava"}]   # +7 (no) y +24 (sí)
+    et = {"clip": "c", "escenario": "melodia", "familia": "Lead", "preset": "x", "preset_capas": {"capas": []},
+          "notas": [{"inicio": 0.2, "fin": 1.5, "altura_principal": 48, "capas": [{"altura": 48, "clase": "A_principal"}] + capas}]}
+    (b / "etiquetas" / "c.json").write_text(json.dumps(et))
+    idx = EP.preparar({"vital": b}, tmp_path / "out")
+    v = json.loads((tmp_path / "out/principal+octavas/cancion_vital__c/verdad.json").read_text())
+    assert sorted(n[2] for n in v["verdad"]["other"]) == [48, 72]
+    assert any(m.get("razon", "").startswith("clase C_ pero no") for m in idx["vital__c"]["capas_medidas"])
+
+
+@pytest.mark.parametrize("cambio", [
+    {"inicio": -0.1}, {"fin": 0.2}, {"fin": 0.1}, {"altura_principal": 60.5}, {"altura_principal": 200},
+    {"inicio": float("nan")}, {"capas": "no es una lista"}, {"capas": [{"clase": "C_capa_de_octava"}]},
+    {"capas": [{"altura": 72.3, "clase": "C_capa_de_octava"}]}, {"altura_principal": True}])
+def test_valida_etiquetas_numericamente(tmp_path, cambio):
+    v = banco(tmp_path, "v", {"c": (UNA, {}, "Lead", "a.vital", "melodia", UNA)})
+    et = json.loads((v / "etiquetas" / "c.json").read_text()); et["notas"][0].update(cambio)
+    (v / "etiquetas" / "c.json").write_text(json.dumps(et))
+    with pytest.raises(ValueError):
+        EP.preparar({"vital": v}, tmp_path / "out")
+
+
+def test_audio_vacio_detiene_y_cqt_sin_columnas_no_falla(tmp_path):
+    v = banco(tmp_path, "v", {"c": (UNA, {}, "Lead", "a.vital", "melodia", UNA)})
+    sf.write(str(v / "audio" / "c.wav"), np.zeros((10, 2), np.float32), SR)
+    with pytest.raises(ValueError, match="vacío"):
+        EP.preparar({"vital": v}, tmp_path / "out")
+    assert EP.medir_capa(np.zeros((88, 0)), 0.0, 1.0, 72, 60)["audible"] is False
+
+
+def test_ataques_cuentan_validos_y_exigen_minimo(tmp_path):
+    lento = [(0.3, 1.8, 60)]
+    v = banco(tmp_path, "v", {"c": (lento, {}, "Pad", "a.vital", "melodia", lento)})
+    sf.write(str(v / "audio" / "c.wav"), tono(lento, ataque=0.6), SR)
+    idx = EP.preparar({"vital": v}, tmp_path / "out")
+    assert idx["vital__c"]["ataques_validos"] == 1 and idx["vital__c"]["ataque_medido_s"] is None   # 1 nota < MIN_ATAQUES
+    assert "ataques_lentos_medidos" not in idx["vital__c"]["grupos"]
+
+
+def test_json_con_claves_repetidas_se_rechaza(tmp_path):
+    f = tmp_path / "r.json"; f.write_text('{"a": 1, "a": 2}')
+    with pytest.raises(ValueError, match="repetida"):
+        EP.leer_json(f)
+
+
+@pytest.mark.parametrize("malo", [{"tp": -1, "fn": 7, "n_ref": 6}, {"fp": 2.5, "n_est": 7.5}, {"tp": True}])
+def test_resumir_rechaza_valores_no_enteros_o_negativos(tmp_path, malo):
+    out = tmp_path / "out"; out.mkdir()
+    (out / "indice.json").write_text(json.dumps({"clips": {"vital__a": {"grupos": ["g"]}}}))
+    res = _resultado_completo(["vital__a"], ["s"], lambda u: _m(5, 1, 1))
+    res["principal/cancion_vital__a"]["s"].update(malo)
+    (tmp_path / "r.json").write_text(json.dumps(res))
+    with pytest.raises(ValueError):
+        EP.resumir(out, tmp_path / "r.json", ("s",))
+
+
+def test_unico_stem_silencioso_no_recibe_notas(tmp_path):
+    d = carpeta(tmp_path, [(1.0, 1.5, 60)], {"bass": tono([(1.0, 1.5, 40)])})
+    assert HB.reparto_verdad(d)[0][3] is None
+    d2 = carpeta(tmp_path / "b", [(1.0, 1.5, 60)], {"bass": np.zeros((SR, 2), np.float32)})          # stem en silencio total
+    assert HB.reparto_verdad(d2)[0][3] is None
+
+
+def test_reparto_claro_ambiguo_y_armonico(tmp_path):
+    claro = carpeta(tmp_path / "a", [(1.0, 1.5, 60)], {"bass": tono([(1.0, 1.5, 60)], amp=0.4), "guitar": tono([(1.0, 1.5, 60)], amp=0.02)})
+    assert HB.reparto_verdad(claro)[0][3] == "bass"
+    igual = carpeta(tmp_path / "b", [(1.0, 1.5, 60)], {"bass": tono([(1.0, 1.5, 60)], amp=0.3), "guitar": tono([(1.0, 1.5, 60)], amp=0.3)})
+    r = HB.reparto_verdad(igual)[0]
+    assert r[3] is None and "ambigua" in r[4]["razon"]
+    # en el bajo, la tecla de Do4 es el 2.º armónico de un Do3 mucho más fuerte; en la guitarra el Do4 es un pico real algo más débil
+    arm = carpeta(tmp_path / "c", [(1.0, 1.5, 60)], {"bass": tono([(1.0, 1.5, 48)], amp=0.5) + tono([(1.0, 1.5, 60)], amp=0.12),
+                                                     "guitar": tono([(1.0, 1.5, 60)], amp=0.06)})
+    r = HB.reparto_verdad(arm)[0]
+    assert r[3] is None and "armónico" in r[4]["razon"]
+
+
+def test_candidatas_de_notas_ambiguas_no_se_usan_para_entrenar(tmp_path):
+    igual = carpeta(tmp_path, [(1.0, 1.5, 60)], {"bass": tono([(1.0, 1.5, 60)], amp=0.3), "guitar": tono([(1.0, 1.5, 60)], amp=0.3)})
+    y, ignorar = HB.etiquetas(igual, np.array([[1.0, 1.5, 60, 1, 0], [1.0, 1.5, 64, 1, 0]], float), np.array(["bass", "guitar"]))
+    assert y.tolist() == [0, 0] and ignorar.tolist() == [True, False]
+
+
+def test_contrato_de_entradas_y_energia_en_db():
+    X = np.zeros((12, 50, 88), np.float32); X[5, 10:20, 39] = 0.5; X[5, 10:20, 40] = 0.4
+    en = HB.validar_entradas(X, 12, 88)
+    assert en.shape == (50, 88)                                          # (tiempo, tecla)
+    for malo in (np.zeros((12, 88, 50)), np.zeros((50, 88)), np.zeros((11, 50, 88))):
+        with pytest.raises(ValueError, match="forma"):
+            HB.validar_entradas(malo, 12, 88)
+    X2 = X.copy(); X2[5, 0, 0] = 3.0
+    with pytest.raises(ValueError, match="escala"):
+        HB.validar_entradas(X2, 12, 88)
+    fps = 22050 / 256; s, e = 10 / fps, 20 / fps
+    dif = (HB.energia_nota(en, s, e, 60, fps, 21, 88) - HB.energia_nota(en, s, e, 61, fps, 21, 88)) * HB.ESCALA_DB
+    assert dif == pytest.approx(8.0, abs=1e-3)                            # 0,1 en el canal = 8 dB
+    assert HB.fraccion_recortada(en, s, e, 60, fps, 21, 88) == 0.0 and HB.fraccion_recortada(en, s, e, 70, fps, 21, 88) == 1.0
+
+
+def test_relaciones_en_db_y_sin_relacion():
+    r = HB.relaciones([1.0, 1.0], [1.5, 1.5], [48, 60], [0.6, 0.5])        # 60 = 2.º armónico de 48
+    assert r[1, 0] == pytest.approx(0.1 * HB.ESCALA_DB) and r[0, 0] == HB.SIN_RELACION_DB
+
+
+def test_aporte_de_propuestas_por_conjuntos_de_referencias(tmp_path):
+    d = carpeta(tmp_path, [(1.0, 1.5, 60), (2.0, 2.5, 64)], {})
+    ac = [[1.0, 1.5, 60]]
+    a = HB.aporte_propuestas(ac, [[1.01, 1.5, 60]], d)                 # repite una referencia ya acertada: no aporta nada
+    assert (a["referencias_nuevas"], a["referencias_perdidas"], a["precision"]) == (0, 0, 0.0)
+    b = HB.aporte_propuestas(ac, [[2.0, 2.5, 64], [3.0, 3.5, 70]], d)  # una nueva y una falsa
+    assert (b["referencias_nuevas"], b["precision"]) == (1, 0.5)
+
+
+def test_aporte_detecta_intercambio_de_emparejamientos(tmp_path, monkeypatch):
+    """Si al añadir propuestas el emparejamiento cambia de referencia, restar TP daría 0; por conjuntos se ve 1 nueva y 1 perdida."""
+    d = carpeta(tmp_path, [(1.0, 1.5, 60), (1.08, 1.5, 60)], {})
+    respuestas = iter([{"ref_emparejadas": [0]}, {"ref_emparejadas": [1]}])
+    monkeypatch.setattr(HB, "metricas", lambda est, dd: next(respuestas))
+    a = HB.aporte_propuestas([[1.04, 1.5, 60]], [[1.2, 1.5, 61]], d)
+    assert (a["referencias_nuevas"], a["referencias_perdidas"]) == (1, 1)
+
+
+def test_rasgos_obsoletos_si_cambian_stems_o_verdad(tmp_path):
+    d = carpeta(tmp_path, [(1.0, 1.5, 60)], {"piano": tono([(1.0, 1.5, 60)])})
+    np.savez_compressed(d / "salida" / "h316.npz", X=np.zeros((0, HB.n_rasgos())), cands=np.zeros((0, 5)),
+                        stems=np.asarray([], dtype=str), tiempos="{}", esquema="E", huellas=json.dumps(HB.huellas_datos(d)))
+    assert HB.rasgos_vigentes(d, "E") and not HB.rasgos_vigentes(d, "OTRO")
+    sf.write(str(d / "salida" / "stems" / "piano.wav"), tono([(1.0, 1.5, 62)])[:, 0], SR)
+    assert not HB.rasgos_vigentes(d, "E")
+    np.savez_compressed(d / "salida" / "h316.npz", X=np.zeros((0, HB.n_rasgos())), cands=np.zeros((0, 5)),
+                        stems=np.asarray([], dtype=str), tiempos="{}", esquema="E", huellas=json.dumps(HB.huellas_datos(d)))
+    (d / "verdad.json").write_text(json.dumps({"verdad": {"piano": [[1.0, 1.5, 61]]}}))
+    assert not HB.rasgos_vigentes(d, "E")
+
+
+def test_nombres_de_stem_largos_no_se_truncan(tmp_path):
+    largo = "other_" + "x" * 40
+    np.savez_compressed(tmp_path / "z.npz", stems=np.asarray([largo, "bass"], dtype=str))
+    assert str(np.load(tmp_path / "z.npz", allow_pickle=False)["stems"][0]) == largo
+    import re
+    fuente = Path(HB.__file__).read_text(encoding="utf-8")
+    assert not re.search(r'dtype\s*=\s*"U\d+"', fuente)               # hibrido.py no fija una longitud máxima de nombre

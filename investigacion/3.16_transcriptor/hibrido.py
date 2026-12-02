@@ -5,20 +5,24 @@
 1. Candidatas por stem: unión de Basic Pitch (como en la app) y del transcriptor propio con umbrales bajos
    (combinador.lecturas y combinador.candidatas, sin cambios).
 2. Rasgos: las 28 medidas de combinador.rasgos y además (EXTRA):
-     pico_db_aprox            (energía de la tecla - la mayor de sus vecinas ±1, ±2) × 80. El canal 5 de las entradas del
+     pico_db_aprox            (energía de la tecla - la mayor de sus vecinas ±1, ±2) × 80 (ESCALA_DB). El canal 5 de las entradas del
                               transcriptor es (dB - dB_ref + 80) / 80 recortado a [0, 1,2]: la diferencia × 80 son dB
                               salvo donde hay recorte (por eso «aprox»).
      energia                  canal 5 (dB normalizados), primeros 120 ms
-     dif_vs_fundamental       max(energía(q) - energía propia) entre candidatas q que suenan al empezar esta y p - q en ARMONICOS (si no, -2)
-     dif_vs_armonico          max(energía propia - energía(q)) entre candidatas q que suenan y q - p en ARMONICOS (si no, -2)
+     fraccion_recortada       fracción de cuadros de la nota en el recorte (0 o 1,2): ahí las diferencias × 80 no son dB exactos
+     dif_vs_fundamental_db    max(energía(q) - energía propia) × 80 entre candidatas q que suenan y p - q en ARMONICOS (si no, -200)
+     dif_vs_armonico_db       max(energía propia - energía(q)) × 80 entre candidatas q que suenan y q - p en ARMONICOS (si no, -200)
      capa_octava              otra candidata del MISMO stem a ±12/±24, con inicio a ±50 ms y que sigue sonando (solape > 0)
      duplicada_otro_stem      misma altura y mismo evento (inicio a ±50 ms y solape >= 50 % de la más corta) en OTRO stem
      mas_fuerte_que_duplicada 1 si hay duplicada y esta es la más fuerte; 0 si no hay duplicada o es más débil
    La coincidencia de altura con un armónico es una pista, no una prueba.
-   ESQUEMA incluye una huella del código de combinador.rasgos/candidatas/lecturas: si cambian, los rasgos guardados se rechazan.
+   El esquema es una huella de combinador.py, transcriptor.py, ia_a_midi.py, este archivo, el modelo propio y la versión de
+   Basic Pitch; cada h316.npz guarda además el MD5 de sus stems y de verdad.json. Si algo cambia, los rasgos se rechazan.
 3. Etiqueta de entrenamiento: cada nota real se asigna al stem separado donde más suena (todos los stems de
-   salida/stems salvo batería, tengan candidatas o no). Dentro de cada stem, emparejamiento bipartito ÓPTIMO (máximo
-   número de pares; a igualdad, menor error de inicio) entre candidatas y notas reales de la misma altura a ±50 ms.
+   salida/stems salvo batería, tengan candidatas o no); las notas ambiguas o no medibles quedan sin asignar y las
+   candidatas que coinciden con ellas se EXCLUYEN del entrenamiento (reparto_verdad). Dentro de cada stem, emparejamiento
+   bipartito ÓPTIMO (máximo número de pares; a igualdad, menor error de inicio) entre candidatas y notas reales.
+   Las propuestas se valoran por las referencias NUEVAS que recuperan (y las que se pierden), no restando TP.
 4. Salida: aceptadas (p >= u_alta), propuestas (u_baja <= p < u_alta, con motivos; nunca se incorporan solas), descartadas.
    Entre stems distintos, el mismo evento se queda una sola vez.
 5. Evaluación por canción: TP, FP, FN explícitos (mir_eval uno a uno, sin mirar el stem); errores de octava = emparejamiento
@@ -44,15 +48,31 @@ BASE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE)); sys.path.insert(0, str(BASE / "pruebas")); sys.path.insert(0, str(Path(__file__).resolve().parent))
 ARMONICOS = (12, 19, 24, 28, 31)
 CATS = ("bass", "piano", "guitar", "vocals", "other")
-EXTRA = ("pico_db_aprox", "energia", "dif_vs_fundamental", "dif_vs_armonico", "capa_octava", "duplicada_otro_stem",
-         "mas_fuerte_que_duplicada")
+EXTRA = ("pico_db_aprox", "energia", "fraccion_recortada", "dif_vs_fundamental_db", "dif_vs_armonico_db", "capa_octava",
+         "duplicada_otro_stem", "mas_fuerte_que_duplicada")
 TOL = 0.05
+SIN_RELACION_DB = -200.0          # valor de dif_vs_* cuando no hay ninguna candidata con esa relación
+MARGEN_STEM_DB = 3.0              # si el 2.º stem está a menos de 3 dB del 1.º, la nota real es ambigua
+ESCALA_DB = 80.0                  # canal 5 = (dB - dB_ref + 80) / 80  ->  diferencia × 80 = dB (si no hay recorte)
+RECORTE = (0.0, 1.2)              # límites del recorte del canal 5 en transcriptor.entradas
 
 
-def esquema() -> str:
-    import combinador as CB
-    src = "".join(inspect.getsource(f) for f in (CB.rasgos, CB.candidatas, CB.lecturas))
-    return f"h316-v3-{CB.N_RASGOS}+{len(EXTRA)}-{hashlib.md5(src.encode()).hexdigest()[:10]}"
+def archivos_dependencias() -> list[Path]:
+    """Todo lo que influye en los rasgos: los módulos completos (no solo tres funciones) y el modelo propio."""
+    return [BASE / "combinador.py", BASE / "transcriptor.py", BASE / "ia_a_midi.py", Path(__file__).resolve(),
+            BASE / "modelos" / "transcriptor.joblib", BASE / "modelos" / "transcriptor.json"]
+
+
+def esquema(archivos=None) -> str:
+    h = hashlib.md5()
+    for f in (archivos if archivos is not None else archivos_dependencias()):
+        h.update(Path(f).name.encode()); h.update(Path(f).read_bytes() if Path(f).exists() else b"<falta>")
+    try:
+        import importlib.metadata as md
+        h.update(md.version("basic-pitch").encode())
+    except Exception:
+        h.update(b"basic-pitch-?")
+    return f"h316-v4-{len(EXTRA)}-{h.hexdigest()[:12]}"
 
 
 def n_comb():
@@ -80,21 +100,48 @@ def sanear(X):
     return np.nan_to_num(np.asarray(X, np.float32), nan=0.0, posinf=0.0, neginf=0.0)
 
 
-def energia_nota(en, s, e, p, fps, p0, n_teclas):
-    """Media del canal de energía para la tecla p en los primeros 120 ms de la nota; 0 si no hay datos. Nunca NaN."""
+def validar_entradas(X, c_entrada, n_teclas):
+    """Contrato de transcriptor.entradas(): X tiene forma (C_ENTRADA, T, 88) y X[5] es (tiempo, tecla) en dB normalizados
+    recortados a [0, 1,2]. Se comprueba antes de calcular nada."""
+    X = np.asarray(X)
+    if X.ndim != 3 or X.shape[0] != c_entrada or X.shape[2] != n_teclas or X.shape[1] < 1:
+        raise ValueError(f"entradas con forma inesperada {X.shape}; se esperaba ({c_entrada}, T, {n_teclas})")
+    en = X[5].astype(np.float32)
+    if not np.all(np.isfinite(en)):
+        raise ValueError("el canal de energía tiene valores no finitos")
+    if en.min() < RECORTE[0] - 1e-3 or en.max() > RECORTE[1] + 1e-3:
+        raise ValueError(f"el canal de energía sale de {RECORTE}: ¿cambió su escala?")
+    return en
+
+
+def segmento_energia(en, s, e, p, fps, p0, n_teclas):
+    """Cuadros del canal de energía (tiempo, tecla) para la tecla p en los primeros 120 ms de la nota (vacío si no hay)."""
     k = int(p) - p0
     T = en.shape[0]
     a = int(np.floor(max(0.0, s) * fps))
     b = max(a + 1, int(np.ceil(min(e, s + 0.12) * fps)))
     if not 0 <= k < n_teclas or a >= T:
-        return 0.0
+        return np.zeros(0, np.float32)
     seg = en[a:min(T, b), k]
-    v = float(np.mean(seg)) if seg.size else 0.0
-    return v if np.isfinite(v) else 0.0
+    return seg[np.isfinite(seg)]
+
+
+def energia_nota(en, s, e, p, fps, p0, n_teclas):
+    """Media (canal 5, dB normalizados) en los primeros 120 ms; 0 si no hay datos. Nunca NaN."""
+    seg = segmento_energia(en, s, e, p, fps, p0, n_teclas)
+    return float(np.mean(seg)) if seg.size else 0.0
+
+
+def fraccion_recortada(en, s, e, p, fps, p0, n_teclas):
+    """Fracción de cuadros en el recorte (0 o 1,2): ahí la diferencia × 80 NO son dB exactos."""
+    seg = segmento_energia(en, s, e, p, fps, p0, n_teclas)
+    if not seg.size:
+        return 1.0
+    return float(np.mean((seg <= RECORTE[0] + 1e-4) | (seg >= RECORTE[1] - 1e-4)))
 
 
 def relaciones(S, E, P, ener):
-    """Columnas dif_vs_fundamental, dif_vs_armonico y capa_octava para candidatas de UN stem."""
+    """Columnas dif_vs_fundamental_db, dif_vs_armonico_db (× ESCALA_DB) y capa_octava para candidatas de UN stem."""
     S, E, P, ener = map(np.asarray, (S, E, P, ener))
     out = np.zeros((len(S), 3), np.float32)
     for i in range(len(S)):
@@ -103,8 +150,8 @@ def relaciones(S, E, P, ener):
         dif = P[i] - P
         fund = son & np.isin(dif, ARMONICOS)
         arm = son & np.isin(-dif, ARMONICOS)
-        out[i, 0] = float(np.max(ener[fund] - ener[i])) if fund.any() else -2.0
-        out[i, 1] = float(np.max(ener[i] - ener[arm])) if arm.any() else -2.0
+        out[i, 0] = float(np.max(ener[fund] - ener[i])) * ESCALA_DB if fund.any() else SIN_RELACION_DB
+        out[i, 1] = float(np.max(ener[i] - ener[arm])) * ESCALA_DB if arm.any() else SIN_RELACION_DB
         a_la_vez = (np.abs(S - s) <= TOL) & (np.minimum(E, E[i]) - np.maximum(S, s) > 0); a_la_vez[i] = False
         out[i, 2] = float(np.any(a_la_vez & np.isin(np.abs(dif), (12, 24))))
     return out
@@ -120,16 +167,30 @@ def duplicados_entre_stems(C, st, ener):
     return dup, fuerte
 
 
+def huellas_datos(d: Path) -> dict:
+    """MD5 de cada stem y de verdad.json: si cambian, los rasgos guardados dejan de valer."""
+    out = {}
+    for f in sorted((d / "salida" / "stems").glob("*.wav")) + [d / "verdad.json"]:
+        out[f.name] = hashlib.md5(f.read_bytes()).hexdigest() if f.exists() else None
+    return out
+
+
+def rasgos_vigentes(d: Path, esq=None) -> bool:
+    f = d / "salida" / "h316.npz"
+    if not f.exists():
+        return False
+    z = np.load(f, allow_pickle=False)
+    return str(z["esquema"]) == (esq or esquema()) and json.loads(str(z["huellas"])) == huellas_datos(d)
+
+
 def rasgos_cancion(d: Path, forzar=False):
     import combinador as CB
     import ia_a_midi
     import transcriptor as T
     dest = d / "salida" / "h316.npz"
     ESQ = esquema()
-    if dest.exists() and not forzar:
-        z = np.load(dest, allow_pickle=False)
-        if str(z["esquema"]) == ESQ:
-            return
+    if not forzar and rasgos_vigentes(d, ESQ):
+        return
     filas, cands, stems, tiempos = [], [], [], {}
     for st in sorted((d / "salida" / "stems").glob("*.wav")):
         if st.stem.startswith("drums") or ia_a_midi.es_silencio(st):
@@ -144,26 +205,28 @@ def rasgos_cancion(d: Path, forzar=False):
         F = CB.rasgos(c, X, on, fr, cat)
         if F.shape[1] != n_comb():
             raise ValueError("combinador.rasgos cambió de tamaño")
-        en = sanear(X[5])
+        en = validar_entradas(X, T.C_ENTRADA, T.NP)
         S = np.array([x[0] for x in c], float); E = np.array([x[1] for x in c], float); P = np.array([x[2] for x in c], int)
         ener = np.array([energia_nota(en, s, e, p, T.FPS, T.P0, T.NP) for s, e, p in zip(S, E, P)])
-        pico = []
+        pico, recorte = [], []
         for i, (s, e, p) in enumerate(zip(S, E, P)):
             vec = [energia_nota(en, s, e, q, T.FPS, T.P0, T.NP) for q in (p - 2, p - 1, p + 1, p + 2) if 0 <= q - T.P0 < T.NP]
-            pico.append((ener[i] - max(vec)) * 80.0 if vec else 0.0)
-        ext = np.column_stack([pico, ener, relaciones(S, E, P, ener)])
+            pico.append((ener[i] - max(vec)) * ESCALA_DB if vec else 0.0)
+            recorte.append(fraccion_recortada(en, s, e, p, T.FPS, T.P0, T.NP))
+        ext = np.column_stack([pico, ener, recorte, relaciones(S, E, P, ener)])
         filas.append(np.hstack([F, ext]))
         cands += [[x[0], x[1], x[2], x[4], x[5]] for x in c]; stems += [st.stem] * len(c)
     if filas:
-        Xall = sanear(np.vstack(filas)); C = np.array(cands, float); st_arr = np.array(stems, dtype="U32")
+        Xall = sanear(np.vstack(filas)); C = np.array(cands, float); st_arr = np.asarray(stems, dtype=str)
         dup, fuerte = duplicados_entre_stems(C, st_arr, Xall[:, n_comb() + EXTRA.index("energia")])
         Xall = np.hstack([Xall, dup[:, None], fuerte[:, None]])
     else:
-        Xall = np.zeros((0, n_rasgos()), np.float32); C = np.zeros((0, 5)); st_arr = np.zeros(0, dtype="U32")
+        Xall = np.zeros((0, n_rasgos()), np.float32); C = np.zeros((0, 5)); st_arr = np.asarray([], dtype=str)
     Xall = sanear(Xall)
     if Xall.shape[1] != n_rasgos():
         raise ValueError((Xall.shape, n_rasgos()))
-    np.savez_compressed(dest, X=Xall, cands=C, stems=st_arr, tiempos=json.dumps(tiempos), esquema=ESQ)
+    np.savez_compressed(dest, X=Xall, cands=C, stems=st_arr, tiempos=json.dumps(tiempos), esquema=ESQ,
+                        huellas=json.dumps(huellas_datos(d)))
 
 
 # ----------------------------------------------------------------------------- etiquetas
@@ -171,32 +234,58 @@ def stems_separados(d: Path) -> list[str]:
     return sorted(p.stem for p in (d / "salida" / "stems").glob("*.wav") if not p.stem.startswith("drums"))
 
 
+def _nivel(db, k, s, e, fps, min_cuadros=2):
+    T = db.shape[1]
+    a = max(0, int(np.floor(s * fps))); b = min(T, int(np.ceil(min(e, s + 0.2) * fps)))
+    if not 0 <= k < db.shape[0] or b - a < min_cuadros:
+        return None
+    v = float(np.mean(db[k, a:b]))
+    return v if np.isfinite(v) else None
+
+
 def reparto_verdad(d: Path, stems: list[str] | None = None) -> list:
-    """Cada nota real -> stem separado donde más suena su tecla (primeros 200 ms, al menos 2 cuadros válidos). Se miran
-    TODOS los stems separados (salvo batería), tengan candidatas o no. Si ninguno es medible, stem = None."""
+    """Cada nota real -> stem separado donde suena (todos los stems salvo batería, tengan candidatas o no).
+    Devuelve [s, e, p, stem o None, info]. Queda SIN asignar (None, con su razón en info) si:
+      - ningún stem es medible (audio vacío o demasiado corto, nota fuera del audio o de rango, valores no finitos) o
+        el mejor nivel está más de 60 dB por debajo del máximo de su stem (no suena);
+      - el 2.º stem está a menos de MARGEN_STEM_DB del 1.º (ambigua);
+      - en el mejor stem la tecla puede ser un armónico (alguna tecla k - 12/19/24/28/31 está >= 6 dB por encima) y en otro
+        stem hay un pico no armónico en esa tecla a menos de 20 dB (contaminación armónica posible)."""
     import librosa
     stems = stems if stems is not None else stems_separados(d)
     v = json.loads((d / "verdad.json").read_text(encoding="utf-8"))
     ref = [[float(n[0]), float(n[1]), int(n[2])] for c, x in v["verdad"].items() if c != "drums" for n in x]
-    if len(stems) == 1:
-        return [r + [stems[0]] for r in ref]
+    fps = 22050 / 256
     dbs = {}
     for st in stems:
         y, _ = librosa.load(str(d / "salida" / "stems" / f"{st}.wav"), sr=22050, mono=True)
+        if y.size < 2048 or not np.all(np.isfinite(y)) or float(np.max(np.abs(y))) <= 0:
+            continue                                   # stem vacío, demasiado corto o silencioso: no es medible
         dbs[st] = 20 * np.log10(np.abs(librosa.cqt(y, sr=22050, hop_length=256, fmin=librosa.midi_to_hz(21), n_bins=88)) + 1e-6)
-    fps = 22050 / 256
     out = []
     for s, e, p in ref:
         k = p - 21
-        niveles = {}
+        niv, armonico, pico = {}, {}, {}
         for st, db in dbs.items():
-            T = db.shape[1]
-            a = max(0, int(np.floor(s * fps))); b = min(T, int(np.ceil(min(e, s + 0.2) * fps)))
-            if 0 <= k < 88 and b - a >= 2:
-                val = float(np.mean(db[k, a:b]))
-                if np.isfinite(val):
-                    niveles[st] = val
-        out.append([s, e, p, max(niveles, key=niveles.get) if niveles else None])
+            x = _nivel(db, k, s, e, fps)
+            if x is None or x < float(db.max()) - 60:
+                continue
+            niv[st] = x
+            armonico[st] = any((y := _nivel(db, k - h, s, e, fps)) is not None and y >= x + 6 for h in ARMONICOS)
+            vec = [y for j in (k - 2, k - 1, k + 1, k + 2) if (y := _nivel(db, j, s, e, fps)) is not None]
+            pico[st] = (not vec) or x > max(vec)
+        orden = sorted(niv, key=niv.get, reverse=True)
+        info = {"niveles_db": {st: round(niv[st], 1) for st in orden}}
+        if not orden:
+            out.append([s, e, p, None, dict(info, razon="ningún stem medible")]); continue
+        if len(orden) >= 2:
+            info["margen_db"] = round(niv[orden[0]] - niv[orden[1]], 1)
+            if info["margen_db"] < MARGEN_STEM_DB:
+                out.append([s, e, p, None, dict(info, razon="ambigua: dos stems con nivel parecido")]); continue
+        mejor = orden[0]
+        if armonico[mejor] and any(not armonico[st] and pico[st] and niv[st] >= niv[mejor] - 20 for st in orden[1:]):
+            out.append([s, e, p, None, dict(info, razon="posible armónico en el mejor stem y la nota en otro")]); continue
+        out.append([s, e, p, mejor, info])
     return out
 
 
@@ -217,29 +306,44 @@ def emparejar_optimo(t_est, p_est, t_ref, p_ref, tol=TOL, relacion=lambda a, b: 
     return [(int(i), int(j)) for i, j in zip(fi, co) if valido[i, j]]
 
 
-def etiquetas(d: Path, C, stems_cand) -> np.ndarray:
+def etiquetas(d: Path, C, stems_cand):
+    """(y, ignorar). y: 1 si la candidata empareja (bipartito óptimo) con una nota real asignada a SU stem.
+    ignorar: candidatas que coinciden (misma altura, ±50 ms) con una nota real que quedó SIN asignar (ambigua o no medible):
+    no se usan para entrenar, porque no se sabe si son positivas."""
     ref = reparto_verdad(d)
-    y = np.zeros(len(C), np.int8)
+    y = np.zeros(len(C), np.int8); ignorar = np.zeros(len(C), bool)
+    sin_asignar = [r for r in ref if r[3] is None]
+    for i in range(len(C)):
+        ignorar[i] = any(int(C[i, 2]) == r[2] and abs(C[i, 0] - r[0]) <= TOL for r in sin_asignar)
     for st in sorted({str(x) for x in stems_cand}):
         ic = [i for i in range(len(C)) if str(stems_cand[i]) == st]
         ir = [j for j, r in enumerate(ref) if r[3] == st]
         pares = emparejar_optimo([C[i, 0] for i in ic], [C[i, 2] for i in ic], [ref[j][0] for j in ir], [ref[j][2] for j in ir])
         for a, _ in pares:
-            y[ic[a]] = 1
-    return y
+            y[ic[a]] = 1; ignorar[ic[a]] = False
+    return y, ignorar
+
+
+def aporte_propuestas(ac, pr, d: Path) -> dict:
+    """Qué referencias recuperan las propuestas: por CONJUNTOS de referencias emparejadas, no restando TP (añadir notas
+    puede cambiar qué referencia empareja cada estimación)."""
+    a = set(metricas(ac, d)["ref_emparejadas"]); t = set(metricas(ac + pr, d)["ref_emparejadas"])
+    nuevas, perdidas = t - a, a - t
+    return {"n": len(pr), "referencias_nuevas": len(nuevas), "referencias_perdidas": len(perdidas),
+            "precision": len(nuevas) / len(pr) if pr else None}
 
 
 # ----------------------------------------------------------------------------- decisión
 def motivo(x, nombres):
     f = dict(zip(nombres, x))
     m = ["la dan las dos redes" if f["c00"] and f["c01"] else "solo Basic Pitch" if f["c00"] else "solo el transcriptor propio"]
-    if f["dif_vs_fundamental"] > -2:
-        m.append(f"coincide con un armónico de otra nota (dif. {f['dif_vs_fundamental']:+.2f})")
+    if f["dif_vs_fundamental_db"] > SIN_RELACION_DB:
+        m.append(f"coincide con un armónico de otra nota ({f['dif_vs_fundamental_db']:+.1f} dB aprox.)")
     if f["capa_octava"]:
         m.append("posible capa de octava de otra nota del mismo stem")
     if f["duplicada_otro_stem"]:
         m.append("también aparece en otro stem")
-    m.append(f"pico {f['pico_db_aprox']:+.1f} dB aprox.")
+    m.append(f"pico {f['pico_db_aprox']:+.1f} dB aprox." + (" (con recorte)" if f["fraccion_recortada"] > 0.5 else ""))
     return "; ".join(m)
 
 
@@ -298,8 +402,8 @@ def cargar(bancos):
             f = d / "salida" / "h316.npz"
             if f.exists():
                 z = np.load(f, allow_pickle=False)
-                if str(z["esquema"]) != ESQ or z["X"].shape[1] != n_rasgos():
-                    raise ValueError(f"{f}: rasgos de otro esquema ({z['esquema']} != {ESQ}); recalcular con «rasgos --forzar»")
+                if not rasgos_vigentes(d, ESQ) or z["X"].shape[1] != n_rasgos():
+                    raise ValueError(f"{f}: rasgos obsoletos (código, modelo, stems o verdad cambiaron); recalcular con «rasgos»")
                 out.append((d, sanear(z["X"]), z["cands"], z["stems"], json.loads(str(z["tiempos"]))))
     return out
 
@@ -338,7 +442,9 @@ def main():
         if not tr or not va:
             ap.error("hacen falta canciones de entrenamiento Y de validación")
         comprobar_particiones(entreno=tr, validacion=va)
-        X = np.vstack([x[1] for x in tr]); y = np.concatenate([etiquetas(x[0], x[2], x[3]) for x in tr])
+        et = [etiquetas(x[0], x[2], x[3]) for x in tr]
+        usar = np.concatenate([~ig for _, ig in et])
+        X = np.vstack([x[1] for x in tr])[usar]; y = np.concatenate([yy for yy, _ in et])[usar]
         if len(np.unique(y)) < 2:
             raise ValueError("el entrenamiento solo tiene una clase")
         m = HistGradientBoostingClassifier(max_iter=400, learning_rate=0.05, max_leaf_nodes=31, l2_regularization=1.0, random_state=0).fit(X, y)
@@ -346,17 +452,17 @@ def main():
         f1 = {float(u): float(np.mean([metricas(decidir(x[2], x[3], p, float(u), float(u))[0], x[0])["f1"] for x, p in zip(va, pv)]))
               for u in np.round(np.arange(0.2, 0.81, 0.05), 2)}
         u_alta = max(f1, key=f1.get)
-        prec = {}
+        prec, perdidas = {}, {}
         for u in np.round(np.arange(0.05, u_alta, 0.05), 2):
-            tp_ac = tp_tot = n_pr = 0
+            nuevas = n_pr = perd = 0
             for x, p in zip(va, pv):
                 ac, pr = decidir(x[2], x[3], p, u_alta, float(u))
-                tp_ac += metricas(ac, x[0])["tp"]; tp_tot += metricas(ac + pr, x[0])["tp"]; n_pr += len(pr)
-            prec[float(u)] = (tp_tot - tp_ac) / n_pr if n_pr else None
+                a_ = aporte_propuestas(ac, pr, x[0]); nuevas += a_["referencias_nuevas"]; perd += a_["referencias_perdidas"]; n_pr += len(pr)
+            prec[float(u)] = nuevas / n_pr if n_pr else None; perdidas[float(u)] = perd
         validos = [u for u, v in prec.items() if v is not None and v >= 0.30]
         u_baja = min(validos) if validos else u_alta
         joblib.dump({"modelo": m, "esquema": esquema(), "u_alta": u_alta, "u_baja": u_baja, "f1_validacion_por_umbral": f1,
-                     "precision_propuestas_validacion": prec, "entreno": [str(x[0]) for x in tr],
+                     "precision_propuestas_validacion": prec, "referencias_perdidas_validacion": perdidas, "entreno": [str(x[0]) for x in tr],
                      "validacion": [str(x[0]) for x in va]}, a.modelo)
         print(f"u_alta {u_alta:.2f} (F1 de AJUSTE en validación {f1[u_alta]:.3f}; no es una estimación de prueba) · u_baja {u_baja:.2f}")
     elif a.orden == "evaluar":
@@ -384,10 +490,8 @@ def main():
                 r[k]["conserva_de_bp"] = len(bp_ok & mio) / max(1, len(bp_ok))
                 r[k]["destruidas_de_bp"] = len(bp_ok - mio); r[k]["recuperadas_sobre_bp"] = len(mio - bp_ok)
                 r[k].pop("ref_emparejadas")
-            con = metricas([x[:3] for x in ac + pr], d)
-            r["propuestas"] = {"n": len(pr), "aciertos_que_anaden": con["tp"] - r["hibrido"]["tp"],
-                               "precision": (con["tp"] - r["hibrido"]["tp"]) / len(pr) if pr else None,
-                               "recall_si_se_aceptaran_todas": con["recall"], "ejemplos": pr[:5]}
+            r["propuestas"] = dict(aporte_propuestas([x[:3] for x in ac], [x[:3] for x in pr], d),
+                                   recall_si_se_aceptaran_todas=metricas([x[:3] for x in ac + pr], d)["recall"], ejemplos=pr[:5])
             r["latencia_s"] = {"lecturas_bp_y_propio": float(sum(tiempos.values())), "validador": t_val}
             res[f"{d.parent.name}/{d.name}"] = r
             print(d.parent.name, d.name, " · ".join(f"{k} F1 {v['f1']:.3f} R {v['recall']:.2f}" for k, v in r.items() if "f1" in v), flush=True)
