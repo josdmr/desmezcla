@@ -3,9 +3,14 @@
 
 Contratos:
   verdad.json        {"verdad": {categoria: [[inicio, fin, altura] o [inicio, fin, altura, velocity], ...]}, ...}
+                     identidad (comprobado en los 520 verdad.json reales): pruebas/generar.py y generar2.py escriben
+                     «semilla» (entero); experimentos_piloto.py escribe «uid» (cadena). Se exige AL MENOS UNA, con ese tipo
+                     exacto (semilla: int no booleano; uid: str no vacía). Otros campos adicionales se permiten.
                      categorías permitidas: CATEGORIAS (la batería es exactamente «drums», como en hibrido.metricas)
   nota               lista de 3 o 4 números finitos (no booleanos); inicio >= 0; fin > inicio; altura entera 0..127;
-                     velocity (si está) entera 0..127
+                     velocity (si está) entera 0..127. Quién valida qué: la verdad admite 3 o 4 campos
+                     (con_velocity=None); linea_base.json exige 4 (con_velocity=True); las notas guardadas por
+                     «hibrido.py evaluar» tienen 3 (con_velocity=False).
   linea_base.json    {stem: {"cat": str, "bp": [nota4...], "propio": [nota4...], "silencio": bool opcional, ...}}
 """
 from __future__ import annotations
@@ -52,6 +57,10 @@ def entero_en(x, lo, hi) -> bool:
 def error_nota(n, con_velocity=None, tolerancia_inicio=0.0) -> str | None:
     """None si la nota es válida; si no, el motivo. con_velocity: True exige 4 campos, False exige 3, None admite ambos.
     tolerancia_inicio: se admite un inicio en [-tolerancia_inicio, 0) (solo para la verdad, ver TOLERANCIA_INICIO_S)."""
+    if not numero(tolerancia_inicio) or tolerancia_inicio < 0:
+        return "tolerancia de inicio no válida"
+    if con_velocity not in (None, True, False):
+        return "modo con_velocity no válido"
     if not isinstance(n, (list, tuple)):
         return "no es una lista"
     if con_velocity is True and len(n) != 4 or con_velocity is False and len(n) != 3 or len(n) not in (3, 4):
@@ -68,11 +77,22 @@ def error_nota(n, con_velocity=None, tolerancia_inicio=0.0) -> str | None:
 
 
 def inicios_negativos_tolerados(v) -> int:
-    """Cuántas notas de la verdad empiezan en [-TOLERANCIA_INICIO_S, 0) (aviso, no error)."""
-    try:
-        return sum(1 for c, x in v["verdad"].items() for n in x if isinstance(n, list) and n and -TOLERANCIA_INICIO_S <= n[0] < 0)
-    except Exception:
-        return 0
+    """Cuántas notas de la verdad empiezan en [-TOLERANCIA_INICIO_S, 0) (aviso, no error). Exige una verdad YA VÁLIDA:
+    si no lo es, lanza ValueError en lugar de devolver 0."""
+    errores = validar_verdad(v)
+    if errores:
+        raise ValueError("verdad no válida: " + "; ".join(errores[:3]))
+    return sum(1 for c, x in v["verdad"].items() for n in x if -TOLERANCIA_INICIO_S <= n[0] < 0)
+
+
+def categorias_vacias(v) -> list[str]:
+    """Categorías presentes pero sin notas (información, no error: un instrumento puede no tocar)."""
+    return sorted(c for c, x in v["verdad"].items() if isinstance(x, list) and not x)
+
+
+def identidad(v) -> dict:
+    """{"semilla": int} y/o {"uid": str} de una verdad válida."""
+    return {c: v[c] for c in ("semilla", "uid") if c in v}
 
 
 def validar_verdad(v) -> list[str]:
@@ -94,9 +114,12 @@ def validar_verdad(v) -> list[str]:
             n_notas += len(x)
     if n_notas == 0:
         out.append("verdad sin notas melódicas")
-    for campo in ("semilla", "uid"):
-        if campo in v and (v[campo] is None or isinstance(v[campo], bool) or str(v[campo]).strip() == ""):
-            out.append(f"{campo} vacío o no válido")
+    if "semilla" in v and (isinstance(v["semilla"], bool) or not isinstance(v["semilla"], int)):
+        out.append(f"semilla no es un entero ({v['semilla']!r})")
+    if "uid" in v and (not isinstance(v["uid"], str) or not v["uid"].strip()):
+        out.append(f"uid no es una cadena no vacía ({v['uid']!r})")
+    if "semilla" not in v and "uid" not in v:
+        out.append("sin identidad: falta «semilla» (entero) y «uid» (cadena)")
     return out
 
 

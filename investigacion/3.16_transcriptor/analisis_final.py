@@ -8,7 +8,9 @@ Comprobaciones previas (obligatorias para el conjunto bloqueado):
   - res.json es un objeto; cada entrada es un objeto; ningún banco vacío, repetido o no pedido;
   - cada canción del banco tiene resultado y notas; no hay resultados de canciones ajenas;
   - el archivo de notas es {"sistemas": {...}} con EXACTAMENTE los tres sistemas, cada uno una lista de notas válidas
-    (comun_316.error_nota: tiempos finitos, inicio >= 0, fin > inicio, altura 0..127; se admite un 4.º campo);
+    de 3 campos, que es lo que guarda «hibrido.py evaluar» (comun_316.error_nota con con_velocity=False);
+  - ninguna identidad de partitura (semilla o uid) se repite entre canciones; solo se admite entre los bancos listados
+    en --misma-particion y para la misma carpeta de canción (mismo material, otra verdad: el piloto);
   - la verdad es válida (comun_316.validar_verdad); la batería se excluye con comun_316.es_bateria;
   - TP/FP/FN/errores de octava/duplicados/propuestas son enteros >= 0 (no booleanos); latencias numéricas finitas >= 0;
   - emparejar() devuelve índices enteros (no booleanos, no decimales), dentro de rango y sin repetir; con ellos las
@@ -38,7 +40,7 @@ import numpy as np
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI)); sys.path.insert(0, str(AQUI.parents[1] / "pruebas"))
-from comun_316 import error_nota, leer_json, notas_referencia, numero  # noqa: E402
+from comun_316 import error_nota, identidad, leer_json, notas_referencia, numero  # noqa: E402
 
 SISTEMAS = ("basic_pitch", "propio", "hibrido")
 CONTADORES = ("tp", "fp", "fn", "errores_octava", "duplicados")
@@ -104,7 +106,7 @@ def leer_notas(f: Path, clave):
         if not isinstance(notas, list):
             raise ErrorAnalisis(f"{clave}/{s}: las notas no son una lista")
         for i, n in enumerate(notas):
-            e = error_nota(n)
+            e = error_nota(n, con_velocity=False)
             if e:
                 raise ErrorAnalisis(f"{clave}/{s}[{i}]: nota no válida ({e})")
     return sis
@@ -216,7 +218,24 @@ def analizar_banco(b: Path, res: dict, notas_dir: Path, familias: dict | None):
     return sal
 
 
-def analizar(res_path, notas, bancos, indice_piloto=None):
+def comprobar_identidades(bancos, autorizados=()):
+    vistos = {}
+    for b in bancos:
+        b = Path(b)
+        for d in sorted(x for x in b.iterdir() if x.is_dir() and x.name.startswith("cancion_")):
+            try:
+                ident = identidad(leer_json(d / "verdad.json"))
+            except Exception as e:
+                raise ErrorAnalisis(f"{d}: verdad ilegible ({e})")
+            for campo, val in ident.items():
+                previo = vistos.get((campo, val))
+                if previo and previo != (b.name, d.name):
+                    if not (previo[0] != b.name and {previo[0], b.name} <= set(autorizados) and previo[1] == d.name):
+                        raise ErrorAnalisis(f"{campo} {val!r} repetido en {previo[0]}/{previo[1]} y {b.name}/{d.name}")
+                vistos.setdefault((campo, val), (b.name, d.name))
+
+
+def analizar(res_path, notas, bancos, indice_piloto=None, misma_particion=()):
     try:
         res = leer_json(res_path)
     except Exception as e:
@@ -231,6 +250,9 @@ def analizar(res_path, notas, bancos, indice_piloto=None):
     ajenos = sorted({k.split("/", 1)[0] for k in res} - set(nombres))
     if ajenos:
         raise ErrorAnalisis(f"resultados de bancos no pedidos: {ajenos}")
+    if misma_particion and not set(misma_particion) <= set(nombres):
+        raise ErrorAnalisis("--misma-particion solo puede nombrar bancos analizados")
+    comprobar_identidades(bancos, misma_particion)
     familias = leer_familias(Path(indice_piloto)) if indice_piloto else None
     out = {Path(b).name: analizar_banco(Path(b), res, Path(notas), familias) for b in bancos}
     if indice_piloto:
@@ -246,9 +268,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--res", required=True); ap.add_argument("--notas", required=True)
     ap.add_argument("--bancos", nargs="+", required=True); ap.add_argument("--indice-piloto"); ap.add_argument("--json", required=True)
+    ap.add_argument("--misma-particion", nargs="*", default=[], help="bancos que comparten material (p. ej. las dos verdades del piloto)")
     a = ap.parse_args()
     try:
-        out = analizar(a.res, a.notas, a.bancos, a.indice_piloto)
+        out = analizar(a.res, a.notas, a.bancos, a.indice_piloto, a.misma_particion)
         tmp = Path(a.json + ".tmp")
         tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         tmp.replace(a.json)                                   # nunca queda un informe parcial con el nombre final

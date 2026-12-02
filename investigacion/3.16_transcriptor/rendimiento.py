@@ -20,11 +20,17 @@ Tiempos (time.perf_counter):
   preparacion_s        descubrir stems y, en el híbrido, copiarlos a una carpeta temporal
   inferencia_s         trabajo del sistema (en el híbrido: lecturas + candidatas + rasgos)
   carga_datos_s, carga_modelo_s, validador_s, decidir_s   solo híbrido, por separado; decision_total_s = su suma
+  pipeline_total_s     coste completo de la tubería: inferencia_s (+ decision_total_s en el híbrido); es la cifra para
+                       comparar sistemas. Ojo: «propio» INCLUYE Basic Pitch (alcance en el informe), no son tres
+                       modelos independientes
+Cada hijo importa SOLO los módulos de su sistema; el informe guarda cuáles de los otros quedaron cargados.
+El informe incluye el entorno (Python, SO, arquitectura, procesador, versiones de numpy/torch/basic-pitch/joblib/...)
+y la huella del modelo (SHA-256, tamaño, fecha, esquema, umbrales), que se comprueba igual al terminar.
 Memoria: PICO de memoria residente del hijo. Windows: psutil peak_wset; Linux: resource ru_maxrss (KB); macOS:
 ru_maxrss (bytes). Si no hay forma de obtener el pico, None con el motivo: nunca se usa la memoria actual como pico.
 VRAM: este contenedor no tiene GPU; se informa «no disponible», nunca 0.
 Minutos de audio (contrato): mezcla.wav o <nombre_de_la_carpeta>.wav/.mp3 en la carpeta de la canción; si no, el
-stem PROCESADO más largo (no silencioso, sin batería); se dice cuál se usó. Si hay varios audios candidatos ambiguos
+stem PROCESADO más largo (no silencioso, sin batería), marcado como APROXIMACIÓN; se dice cuál se usó. Si hay varios audios candidatos ambiguos
 en la carpeta, se detiene en lugar de elegir uno.
 Las canciones se identifican por <banco>/<canción> para que dos «cancion_001» de bancos distintos no se pisen.
 
@@ -46,7 +52,65 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
 SISTEMAS = ("basic_pitch", "propio", "hibrido")
 CAMPOS_TIEMPO = ("observado_s", "total_hijo_s", "preparacion_s", "inferencia_s", "carga_datos_s", "carga_modelo_s",
-                 "validador_s", "decidir_s", "decision_total_s", "memoria_pico_MB")
+                 "validador_s", "decidir_s", "decision_total_s", "pipeline_total_s", "memoria_pico_MB")
+ALCANCE = {"basic_pitch": "Basic Pitch de producción en cada stem",
+           "propio": "tubería propia COMPLETA: incluye la inferencia de Basic Pitch que usa como entrada",
+           "hibrido": "Basic Pitch + propio (lecturas), candidatas, rasgos H316, validador congelado y decisión"}
+CATS = ("bass", "piano", "guitar", "vocals", "other")
+
+
+def categoria_de(stem: str) -> str:
+    """La misma regla que hibrido.cat_de y linea_base.cat_de (bass_2 -> bass), sin importar esos módulos."""
+    b = stem.split("_")[0]
+    return b if b in CATS else "other"
+
+
+def huella_modelo(ruta: Path) -> dict:
+    import hashlib
+    import joblib
+    h = hashlib.sha256(ruta.read_bytes()).hexdigest()
+    M = joblib.load(ruta)
+    st = ruta.stat()
+    return {"ruta": str(ruta), "sha256": h, "bytes": st.st_size, "modificado": st.st_mtime, "esquema": M.get("esquema"),
+            "u_alta": M.get("u_alta"), "u_baja": M.get("u_baja")}
+
+
+def entorno() -> dict:
+    import importlib.metadata as md
+    import platform
+    out = {"python": platform.python_version(), "so": platform.platform(), "arquitectura": platform.machine(),
+           "procesador": platform.processor() or "no informado"}
+    for paquete in ("numpy", "torch", "basic-pitch", "joblib", "onnxruntime", "scikit-learn", "librosa"):
+        try:
+            out[paquete] = md.version(paquete)
+        except Exception:
+            out[paquete] = None
+    return out
+
+
+def extraer_resultado(stdout: str) -> dict:
+    lineas = [x for x in stdout.splitlines() if x.startswith("@@RESULTADO@@")]
+    if len(lineas) != 1:
+        raise RuntimeError(f"el subproceso devolvió {len(lineas)} resultados (se esperaba 1)")
+    return json.loads(lineas[0][len("@@RESULTADO@@"):])
+
+
+def metodo_unico(ms: list[dict]) -> str:
+    metodos = {m.get("memoria_metodo") for m in ms}
+    if len(metodos) != 1:
+        raise ValueError(f"la memoria se midió con métodos distintos en un mismo sistema: {sorted(map(str, metodos))}")
+    return metodos.pop()
+
+
+def fila_sistema(sis: str, ms: list[dict], mins: float, aproximada: bool) -> dict:
+    fila = resumir_mediciones(ms)
+    fila["alcance"] = ALCANCE[sis]
+    fila["pipeline_s_por_minuto_audio"] = round(fila["pipeline_total_s"]["mediana"] / mins, 3)
+    fila["por_minuto_es_aproximado"] = aproximada
+    fila["memoria_metodo"] = metodo_unico(ms)
+    fila["vram"] = "no disponible (sin GPU en este entorno)"
+    fila["mediciones"] = ms
+    return fila
 
 HIJO = r'''
 import time
@@ -55,11 +119,14 @@ import sys, json, shutil, tempfile, platform
 from pathlib import Path
 sys.path.insert(0, %(raiz)r); sys.path.insert(0, %(aqui)r)
 sistema, d, modelo = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
-import ia_a_midi, hibrido as HB
+# solo se importa lo que necesita el sistema medido (su coste de importación sí cuenta, el de los demás no)
+import ia_a_midi
 from comun_316 import es_bateria
-from linea_base import propio
-import joblib, numpy as np
-from rendimiento import memoria_pico_mb
+from rendimiento import memoria_pico_mb, categoria_de
+if sistema == "propio":
+    from linea_base import propio
+elif sistema == "hibrido":
+    import hibrido as HB, joblib, numpy as np
 
 med = {}
 tmp = None
@@ -75,9 +142,9 @@ try:
     med["preparacion_s"] = time.perf_counter() - t
     t = time.perf_counter()
     if sistema == "basic_pitch":
-        for p in stems: ia_a_midi.transcribir_melodico(p, HB.cat_de(p.stem), 1.0)
+        for p in stems: ia_a_midi.transcribir_melodico(p, categoria_de(p.stem), 1.0)
     elif sistema == "propio":
-        for p in stems: propio(p, HB.cat_de(p.stem))
+        for p in stems: propio(p, categoria_de(p.stem))
     else:
         HB.rasgos_cancion(raiz, forzar=True)
     med["inferencia_s"] = time.perf_counter() - t
@@ -93,11 +160,13 @@ try:
         HB.decidir(C, S, p_, M["u_alta"], M["u_baja"], X)
         med["decidir_s"] = time.perf_counter() - t
         med["decision_total_s"] = med["carga_datos_s"] + med["carga_modelo_s"] + med["validador_s"] + med["decidir_s"]
+    med["pipeline_total_s"] = med["inferencia_s"] + med.get("decision_total_s", 0.0)
 finally:
     if tmp is not None:
         tmp.cleanup()
 med["total_hijo_s"] = time.perf_counter() - T0
 med["memoria_pico_MB"], med["memoria_metodo"] = memoria_pico_mb()
+med["modulos_otros_sistemas_cargados"] = sorted(m for m in ("hibrido", "linea_base", "combinador") if m in sys.modules)
 print("@@RESULTADO@@" + json.dumps(med))
 '''
 
@@ -134,7 +203,7 @@ def minutos_audio(d: Path):
         dur = sf.info(str(f)).duration
         if not (math.isfinite(dur) and dur > 0):
             raise ValueError(f"{f}: duración no válida")
-        return dur / 60, f.name
+        return dur / 60, f.name, False
     sys.path.insert(0, str(AQUI)); sys.path.insert(0, str(RAIZ))
     import ia_a_midi
     from comun_316 import es_bateria
@@ -145,7 +214,7 @@ def minutos_audio(d: Path):
     dur, nombre = max(durs)
     if not (math.isfinite(dur) and dur > 0):
         raise ValueError(f"{d}: duración no válida")
-    return dur / 60, f"stem procesado más largo: {nombre}"
+    return dur / 60, f"stem procesado más largo: {nombre} (aproximación)", True
 
 
 def ordenes(repeticiones: int, semilla: int):
@@ -174,8 +243,17 @@ def comprobar_mismos_stems(stems_por_sistema: dict):
     return list(next(iter(distintos)))
 
 
+def stems_procesables(d: Path) -> list[str]:
+    sys.path.insert(0, str(AQUI)); sys.path.insert(0, str(RAIZ))
+    import ia_a_midi
+    from comun_316 import es_bateria
+    return [p.name for p in sorted((d / "salida" / "stems").glob("*.wav")) if not es_bateria(p.stem) and not ia_a_midi.es_silencio(p)]
+
+
 def medir_cancion(d: Path, modelo: str, repeticiones: int, semilla: int, codigo: str) -> dict:
-    mins, fuente = minutos_audio(d)
+    if not stems_procesables(d):
+        raise ValueError(f"{d}: ningún stem procesable (todos en silencio o de batería): no hay nada que medir")
+    mins, fuente, aproximada = minutos_audio(d)
     crudo = {s: [] for s in SISTEMAS}
     stems = {}
     for vuelta, orden in enumerate(ordenes(repeticiones, semilla)):
@@ -185,22 +263,14 @@ def medir_cancion(d: Path, modelo: str, repeticiones: int, semilla: int, codigo:
             observado = time.perf_counter() - t
             if r.returncode:
                 raise RuntimeError(f"{d.name}/{sis} (vuelta {vuelta}): {r.stderr[-1500:]}")
-            lineas = [x for x in r.stdout.splitlines() if x.startswith("@@RESULTADO@@")]
-            if not lineas:
-                raise RuntimeError(f"{d.name}/{sis}: el subproceso no devolvió resultado")
-            m = json.loads(lineas[-1][len("@@RESULTADO@@"):])
+            m = extraer_resultado(r.stdout)
             m["observado_s"] = observado; m["vuelta"] = vuelta; m["primera_medicion"] = len(crudo[sis]) == 0
             stems[f"{sis}#{vuelta}"] = m.pop("stems")
             crudo[sis].append(m)
     lista = comprobar_mismos_stems(stems)
-    resumen = {}
-    for sis, ms in crudo.items():
-        fila = resumir_mediciones(ms)
-        fila["inferencia_s_por_minuto_audio"] = round(fila["inferencia_s"]["mediana"] / mins, 3)
-        fila["memoria_metodo"] = ms[0]["memoria_metodo"]; fila["vram"] = "no disponible (sin GPU en este entorno)"
-        fila["mediciones"] = ms
-        resumen[sis] = fila
-    return {"minutos_audio": round(mins, 4), "duracion_de": fuente, "stems": lista, "repeticiones": repeticiones,
+    resumen = {sis: fila_sistema(sis, ms, mins, aproximada) for sis, ms in crudo.items()}
+    return {"minutos_audio": round(mins, 4), "duracion_de": fuente, "duracion_aproximada": aproximada, "stems": lista,
+            "n_stems": len(lista), "repeticiones": repeticiones,
             "ordenes": ordenes(repeticiones, semilla), "sistemas": resumen}
 
 
@@ -217,13 +287,16 @@ def main():
         if not (Path(d) / "salida" / "stems").is_dir():
             ap.error(f"{d} no tiene salida/stems")
     codigo = HIJO % {"raiz": str(RAIZ), "aqui": str(AQUI)}
-    res = {}
+    modelo_antes = huella_modelo(Path(a.modelo))
+    res = {"_metadatos": {"entorno": entorno(), "modelo": modelo_antes, "repeticiones": a.repeticiones, "semilla": a.semilla}}
     for d in a.canciones:
         d = Path(d); clave = f"{d.resolve().parent.name}/{d.name}"
         if clave in res:
             ap.error(f"canción repetida: {clave}")
         res[clave] = medir_cancion(d, a.modelo, a.repeticiones, a.semilla, codigo)
-        print(clave, {s: (v["inferencia_s"]["mediana"], (v.get("memoria_pico_MB") or {}).get("mediana")) for s, v in res[clave]["sistemas"].items()}, flush=True)
+        print(clave, {s: (v["pipeline_total_s"]["mediana"], (v.get("memoria_pico_MB") or {}).get("mediana")) for s, v in res[clave]["sistemas"].items()}, flush=True)
+    if huella_modelo(Path(a.modelo))["sha256"] != modelo_antes["sha256"]:
+        raise RuntimeError("el modelo cambió durante la medición: resultados no comparables")
     Path(a.json).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
